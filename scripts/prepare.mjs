@@ -30,6 +30,14 @@ const TECHNICAL = new Set([
 const EDITORIAL = {
   '/start/': { section: 'Start here', order: 0 },
   '/start/manifesto/': { section: 'Start here', order: 1 },
+  '/build/': {
+    layout: 'src/layouts/Experience.astro',
+    experience: 'chapters',
+    chapterLabel: 'Build',
+    eyebrow: 'Build / from principles to working technology',
+    heroNote: 'An entry point for implementers: what to build, and how it will be judged.',
+    art: false,
+  },
   '/start/entities/': { section: 'Start here', order: 2 },
   '/start/behaviour/': { section: 'Start here', order: 3 },
   '/start/structure/': { section: 'Start here', order: 4 },
@@ -97,6 +105,14 @@ const SEQUENCE = {
  * trees, so a clean build cannot remove it.
  */
 const EXPERIENCE = {
+  '/build/': {
+    layout: 'src/layouts/Experience.astro',
+    experience: 'chapters',
+    chapterLabel: 'Build',
+    eyebrow: 'Build / from principles to working technology',
+    heroNote: 'An entry point for implementers: what to build, and how it will be judged.',
+    art: false,
+  },
   '/start/entities/': {
     layout: 'src/layouts/ExperienceIdentity.astro',
     experience: 'chapters',
@@ -334,7 +350,7 @@ async function main() {
           `chapterLabel: ${JSON.stringify(experience.chapterLabel)}`,
           `eyebrow: ${JSON.stringify(experience.eyebrow)}`,
           experience.heroNote ? `heroNote: ${JSON.stringify(experience.heroNote)}` : null,
-          experience.art ? `art: ${JSON.stringify(experience.art)}` : null,
+          'art' in experience ? `art: ${JSON.stringify(experience.art)}` : null,
           lead ? `lead: ${JSON.stringify(lead)}` : null,
         ].filter(Boolean) : []),
         prev ? `prevHref: ${JSON.stringify(prev)}` : 'prevHref: null',

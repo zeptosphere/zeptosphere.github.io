@@ -265,6 +265,47 @@ html[data-theme='light'] .xp {
   padding: 4px 0;
 }
 
+/* A hero without a drawing: the statement carries the page, so the column is narrower
+   and the block is not held open to the height of an illustration that is not there. */
+.xp-hero:not(:has(.xp-hero-art)) {
+  display: block;
+  min-height: 0;
+  padding: 75px 0 45px;
+  max-width: 980px;
+}
+/* With a contents column, the hero keeps its two-column rhythm: statement left, route right. */
+.xp-hero:not(:has(.xp-hero-art)):has(.xp-contents) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: start;
+  max-width: none;
+  padding-top: 65px;
+}
+.xp-hero:not(:has(.xp-hero-art)):has(.xp-contents) .xp-contents { margin-top: 0; }
+.xp-hero:not(:has(.xp-hero-art)):has(.xp-contents) .xp-contents ol { margin-top: 6px; }
+.xp-hero:not(:has(.xp-hero-art)) h1 { margin-bottom: 18px; }
+.xp-hero-lead { font-size: 21px; max-width: 56ch; }
+
+/* A contents column for pages that open as a pathway rather than an essay. */
+.xp-contents { margin-top: 45px; border-top: 1px solid var(--xp-line); padding-top: 25px; }
+.xp-contents ol { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 0; }
+.xp-contents li { border-bottom: 1px solid var(--xp-line); }
+.xp-contents a {
+  display: flex;
+  gap: 18px;
+  align-items: baseline;
+  padding: 14px 0;
+  font-size: 17px;
+  color: var(--xp-body);
+}
+.xp-contents a:hover { color: var(--xp-accent); }
+.xp-contents-num {
+  font: 12px/1.4 var(--xp-mono);
+  color: var(--xp-muted);
+  min-width: 28px;
+}
+
 /* ---------- drawn diagrams ---------- */
 .xp .signal {
   stroke-dasharray: 3 10;
@@ -557,6 +598,7 @@ html[data-theme='light'] .xp {
   .xp-chapter { grid-template-columns: 1fr; gap: 10px; }
   .xp-lab-grid { grid-template-columns: 1fr; }
   .xp-hero { grid-template-columns: 1fr; gap: 20px; min-height: 0; padding-top: 35px; }
+  .xp-hero:not(:has(.xp-hero-art)):has(.xp-contents) { grid-template-columns: 1fr; gap: 25px; padding-top: 35px; }
   .xp-hero-art svg { max-height: 430px; }
   .xp-intro, .xp-essay { grid-template-columns: 1fr; gap: 20px; }
   .xp-atlas { grid-template-columns: 1fr; }
