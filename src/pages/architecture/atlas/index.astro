@@ -3,7 +3,6 @@ import '../../../styles/tokens.css';
 import '../../../styles/experience.css';
 import '../../../styles/experience-lab.css';
 import ExperienceShell from '../../../components/experience/ExperienceShell.astro';
-import ThemeInit from '../../../components/ThemeInit.astro';
 import { withBase } from '../../../lib/url';
 import { NODES, LINKS, MODES, byId, related } from '../../../data/atlas.mjs';
 
@@ -39,7 +38,7 @@ const edges = LINKS.map(([from, to]) => ({
 }));
 ---
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -48,7 +47,6 @@ const edges = LINKS.map(([from, to]) => ({
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={withBase('/assets/brand/mark.svg')} type="image/svg+xml" />
     <meta name="theme-color" content="#0b1e2a" />
-    <ThemeInit />
   </head>
   <body class="xp" data-base={withBase('/')}>
     <a class="skip-link" href="#main">Skip to content</a>

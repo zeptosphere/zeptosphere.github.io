@@ -30,10 +30,12 @@
     "/start/behaviour/",
     "/start/entities/",
     "/start/manifesto/",
+    "/start/positioning/",
     "/start/structure/"
   ],
   "notes": [
     "Approved by the owner in conversation on 9 December 2026: \"I want to deploy the Zepto site on GitHub\".",
-    "Publication is GitHub Pages at https://zeptosphere.github.io/; no DNS record is changed."
+    "Publication is GitHub Pages at https://zeptosphere.github.io/; no DNS record is changed.",
+    "Added 2026-12-09: /start/positioning/ \u2014 the POSITIONING document published as a page, because links from the manifesto, principles and glossary were sending readers to raw Markdown."
   ]
 }

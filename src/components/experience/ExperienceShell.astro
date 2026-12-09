@@ -8,7 +8,6 @@
  * theme control, which every page in the publication shares.
  */
 import Wordmark from '../Wordmark.astro';
-import ThemeToggle from '../ThemeToggle.astro';
 import { NAV, withBase, isCurrent } from '../../lib/url';
 
 interface Props {
@@ -42,7 +41,6 @@ const year = new Date().getFullYear();
 
   <div class="xp-utilities">
     <a href={withBase('/search/')} aria-label="Search this site">Search</a>
-    <ThemeToggle />
   </div>
 </header>
 

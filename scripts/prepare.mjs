@@ -59,6 +59,13 @@ const EDITORIAL = {
   '/start/entities/': { section: 'Start here', order: 2 },
   '/start/behaviour/': { section: 'Start here', order: 3 },
   '/start/structure/': { section: 'Start here', order: 4 },
+  '/start/positioning/': {
+    layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'Positioning',
+    eyebrow: 'Start here / positioning',
+    heroNote: 'Why the initiative exists, what it claims and what it does not: the proposition, the scope and the comparisons.',
+    art: false,
+  },
+  '/start/positioning/': { section: 'Start here', order: 1.5 },
   '/start/ai/': { section: 'Start here', order: 5 },
   '/explore/': { section: 'Explore', order: 0 },
   '/explore/notes/': { section: 'Explore', order: 1 },
@@ -119,8 +126,8 @@ const EYEBROWS = {
 /** Reading sequence per section, as the brief's editorial order. */
 const SEQUENCE = {
   Architecture: ['/architecture/'],
-  'Start here': ['/start/', '/start/manifesto/', '/start/entities/', '/start/behaviour/',
-                 '/start/structure/', '/start/ai/'],
+  'Start here': ['/start/', '/start/manifesto/', '/start/positioning/', '/start/entities/',
+                 '/start/behaviour/', '/start/structure/', '/start/ai/'],
   Explore: ['/explore/', '/explore/notes/', '/explore/collector/', '/explore/reconstruction/',
             '/explore/research/'],
   Build: ['/build/', '/build/morpheus/', '/build/morpheus/conformance/'],
@@ -190,6 +197,12 @@ const EXPERIENCE = {
     eyebrow: 'Start here / 01 — The manifesto',
     heroNote: 'The anchor essay: why begin with entities rather than applications.',
     art: 'space',
+  },
+  '/start/positioning/': {
+    layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'Positioning',
+    eyebrow: 'Start here / positioning',
+    heroNote: 'Why the initiative exists, what it claims and what it does not: the proposition, the scope and the comparisons.',
+    art: false,
   },
   '/start/ai/': {
     layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'Intelligence',
@@ -310,11 +323,17 @@ function rewriteAssets(body) {
  * where that document actually lives. The source files are not edited: the mapping happens here,
  * when the page is generated.
  */
+// Routes the construction package does not publish, added here rather than in content-source,
+// which is hash-verified and must stay exactly as supplied.
+const LOCAL_ROUTES = {
+  '/start/positioning/': 'foundations/POSITIONING.md',
+};
+
 const MD_LINKS = {
   'MANIFESTO.md': '/start/manifesto/',
   'PRINCIPLES.md': '/architecture/principles/',
   'GLOSSARY.md': '/architecture/glossary/',
-  'POSITIONING.md': '/downloads/foundations/POSITIONING.md',
+  'POSITIONING.md': '/start/positioning/',
   'Morpheus-SPEC-5.md': '/build/morpheus/spec/5/',
   'DESIGN.md': '/build/morpheus/design/',
   'ARCHITECTURE.md': '/architecture/',
@@ -364,7 +383,10 @@ async function main() {
   }
   console.log(`sources: ${sums.length} files verified against SHA256SUMS`);
 
-  const routes = JSON.parse(await readFile(path.join(SRC, 'ROUTES.json'), 'utf8'));
+  const routes = {
+    ...JSON.parse(await readFile(path.join(SRC, 'ROUTES.json'), 'utf8')),
+    ...LOCAL_ROUTES,
+  };
 
   // 1 — clean generated trees.
   // Only remove the generated Architecture index; preserve the hand-built atlas.

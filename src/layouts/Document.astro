@@ -14,7 +14,6 @@ import '../styles/tokens.css';
 import '../styles/experience.css';
 import '../styles/document.css';
 import ExperienceShell from '../components/experience/ExperienceShell.astro';
-import ThemeInit from '../components/ThemeInit.astro';
 import { withBase } from '../lib/url';
 
 const { doc, headings, prev, next, siblings } = Astro.props;
@@ -42,7 +41,7 @@ const groups = siblings.reduce((accumulator, item) => {
 }, {});
 ---
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -51,7 +50,6 @@ const groups = siblings.reduce((accumulator, item) => {
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={withBase('/assets/brand/mark.svg')} type="image/svg+xml" />
     <meta name="theme-color" content="#0b1e2a" />
-    <ThemeInit />
   </head>
   <body class="xp">
     <a class="skip-link" href="#main">Skip to content</a>

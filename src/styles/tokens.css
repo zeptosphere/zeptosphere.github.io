@@ -4,7 +4,7 @@
    supplied with the package, and the design system forbids fetching a font at runtime. */
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
   --surface: #F8F7F3;
   --panel: #FFFFFF;

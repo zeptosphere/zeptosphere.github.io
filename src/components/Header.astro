@@ -1,6 +1,5 @@
 ---
 import Wordmark from './Wordmark.astro';
-import ThemeToggle from './ThemeToggle.astro';
 import { NAV, withBase, isCurrent } from '../lib/url';
 
 interface Props { current?: string }
@@ -38,7 +37,6 @@ const { current } = Astro.props;
         </svg>
         <span>Search</span>
       </a>
-      <ThemeToggle />
     </div>
   </div>
 </header>

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-09T20:53:28.156Z",
-  "origin": "http://127.0.0.1:52740",
+  "generatedAt": "2026-12-09T22:33:13.463Z",
+  "origin": "http://127.0.0.1:56526",
   "build": "/Users/henkmulder/dev/activepec/website/dist",
   "counts": {
     "PASS": 16
@@ -10,37 +10,37 @@
       "id": "AC01",
       "name": "All 23 content routes plus the atlas render with exactly one H1",
       "status": "PASS",
-      "detail": "24 routes, one H1 each"
+      "detail": "25 routes, one H1 each"
     },
     {
       "id": "AC04",
       "name": "Internal links, anchors and assets resolve",
       "status": "PASS",
-      "detail": "24 pages crawled, no broken targets"
+      "detail": "25 pages crawled, no broken targets"
     },
     {
       "id": "AC05",
       "name": "No page-wide horizontal overflow at five widths",
       "status": "PASS",
-      "detail": "120 page/width combinations"
+      "detail": "125 page/width combinations"
     },
     {
       "id": "AC06",
-      "name": "Automated accessibility scan, six pages, both themes",
+      "name": "Automated accessibility scan, six pages",
       "status": "PASS",
       "detail": "no violations at WCAG 2.0/2.1 A and AA tags"
     },
     {
       "id": "AC06k",
-      "name": "Keyboard: skip link, menu disclosure, theme control",
+      "name": "Keyboard: skip link and menu disclosure",
       "status": "PASS",
-      "detail": "skip link first, menu toggles with Escape, theme applies"
+      "detail": "skip link first, menu toggles with Escape"
     },
     {
       "id": "AC06t",
-      "name": "The theme choice survives moving between templates",
+      "name": "The publication is dark, with no theme control",
       "status": "PASS",
-      "detail": "dark chosen on /build/ holds on /architecture/; light chosen there holds on /start/manifesto/; Auto clears the key"
+      "detail": "every sampled route is dark even when the system prefers light; no theme control remains"
     },
     {
       "id": "V03",

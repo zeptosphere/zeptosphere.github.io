@@ -19,7 +19,7 @@ Status: proposed architectural principles; non-normative with respect to existin
 
 We explore a computational model in which persistent digital entities are the primary organizing units of a digital environment. This document states the principles of that model, independently of any particular server, storage format, programming language, application or AI system.
 
-[POSITIONING.md](/downloads/foundations/POSITIONING.md) explains why the initiative exists. This document explains what its architecture is intended to preserve. The component specifications establish exactly what particular implementations must do.
+[POSITIONING.md](/start/positioning/) explains why the initiative exists. This document explains what its architecture is intended to preserve. The component specifications establish exactly what particular implementations must do.
 
 The principles are deliberately few. They are architectural commitments, not mathematical axioms from which every implementation detail can be deduced. Their value lies in the design decisions they help us make and the experiments they allow us to formulate.
 
@@ -344,7 +344,7 @@ These principles are a proposed synthesis of Zeptosphere's positioning and the S
 
 ### Source basis
 
-- [POSITIONING.md](/downloads/foundations/POSITIONING.md), draft 0.1, 9 December 2026.
+- [POSITIONING.md](/start/positioning/), draft 0.1, 9 December 2026.
 - [Morpheus architecture](/architecture/), 8 December 2026.
 - [Morpheus SPEC-5](/build/morpheus/spec/5/), server-only reconstruction contract, especially §§0, 2–8, 11 and 13.
 - Project discussions concerning entity versus object terminology, application independence and the reported independent reconstruction experiments.

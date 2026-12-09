@@ -14,7 +14,6 @@ import EntityField from '../components/experience/EntityField.astro';
 import IdentityLab from '../components/experience/IdentityLab.astro';
 import CollectorLab from '../components/experience/CollectorLab.astro';
 import StructureLab from '../components/experience/StructureLab.astro';
-import ThemeInit from '../components/ThemeInit.astro';
 import { withBase } from '../lib/url';
 
 interface Props {
@@ -53,7 +52,7 @@ const before = parts[0];
 const after = parts.slice(1).join('<!--xp-lab-->');
 ---
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -62,7 +61,6 @@ const after = parts.slice(1).join('<!--xp-lab-->');
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={withBase('/assets/brand/mark.svg')} type="image/svg+xml" />
     <meta name="theme-color" content="#0b1e2a" />
-    <ThemeInit />
   </head>
   <body class="xp">
     <a class="skip-link" href="#main">Skip to content</a>

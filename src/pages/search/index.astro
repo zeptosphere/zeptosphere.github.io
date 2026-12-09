@@ -2,7 +2,6 @@
 import '../../styles/tokens.css';
 import '../../styles/experience.css';
 import ExperienceShell from '../../components/experience/ExperienceShell.astro';
-import ThemeInit from '../../components/ThemeInit.astro';
 import { withBase } from '../../lib/url';
 
 const title = 'Search';
@@ -10,7 +9,7 @@ const description = 'Search the Zeptosphere publication: essays, examples, princ
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://activepec.org').href;
 ---
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -19,7 +18,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://activepec.o
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={withBase('/assets/brand/mark.svg')} type="image/svg+xml" />
     <meta name="theme-color" content="#0b1e2a" />
-    <ThemeInit />
   </head>
   <body class="xp">
     <a class="skip-link" href="#main">Skip to content</a>

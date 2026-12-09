@@ -23,7 +23,7 @@ const PORT = 0;
 let ORIGIN = '';
 
 const ROUTES = [
-  '/', '/start/', '/start/manifesto/', '/start/entities/', '/start/behaviour/', '/start/structure/',
+  '/', '/start/', '/start/manifesto/', '/start/positioning/', '/start/entities/', '/start/behaviour/', '/start/structure/',
   '/start/ai/', '/explore/', '/explore/notes/', '/explore/collector/', '/explore/reconstruction/',
   '/explore/research/', '/architecture/', '/architecture/principles/', '/architecture/glossary/',
   '/build/', '/build/morpheus/', '/build/morpheus/architecture/', '/build/morpheus/design/',
@@ -163,11 +163,11 @@ const page = await context.newPage();
   await page.setViewportSize({ width: 1440, height: 900 });
 }
 
-/* ---------------- AC06/AC07: accessibility scans, both themes ---------------- */
+/* ---------------- AC06: accessibility scan, the one theme ---------------- */
 {
   const samplePages = ['/', '/start/entities/', '/start/manifesto/', '/architecture/atlas/', '/architecture/', '/build/morpheus/spec/5/'];
   const findings = [];
-  for (const theme of ['light', 'dark']) {
+  for (const theme of ['dark']) {
     for (const route of samplePages) {
       await page.emulateMedia({ colorScheme: theme });
       await page.goto(ORIGIN + route, { waitUntil: 'domcontentloaded' });
@@ -178,7 +178,7 @@ const page = await context.newPage();
       }
     }
   }
-  record('AC06', 'Automated accessibility scan, six pages, both themes', findings.length ? 'FAIL' : 'PASS',
+  record('AC06', 'Automated accessibility scan, six pages', findings.length ? 'FAIL' : 'PASS',
     findings.length ? [...new Set(findings)].slice(0, 12).join('; ') : 'no violations at WCAG 2.0/2.1 A and AA tags');
 }
 
@@ -202,54 +202,29 @@ const page = await context.newPage();
     if ((await toggle.getAttribute('aria-expanded')) !== 'false') problems.push('Escape did not close the menu');
   }
 
-  await page.locator('[data-theme-value="dark"]').first().click();
-  const applied = await page.evaluate(() => document.documentElement.dataset.theme);
-  if (applied !== 'dark') problems.push('dark theme button did not set data-theme');
-  record('AC06k', 'Keyboard: skip link, menu disclosure, theme control', problems.length ? 'FAIL' : 'PASS',
-    problems.length ? problems.join('; ') : 'skip link first, menu toggles with Escape, theme applies');
+  record('AC06k', 'Keyboard: skip link and menu disclosure', problems.length ? 'FAIL' : 'PASS',
+    problems.length ? problems.join('; ') : 'skip link first, menu toggles with Escape');
   await page.setViewportSize({ width: 1440, height: 900 });
 }
 
-/* ---------------- AC06t: the theme choice survives crossing templates ---------------- */
+/* ---------------- AC06t: one theme, and no control offering another ---------------- */
 {
   const problems = [];
   await page.setViewportSize({ width: 1440, height: 900 });
+  // A reader whose system prefers light must still receive the dark publication.
   await page.emulateMedia({ colorScheme: 'light' });
-
-  // Choose dark on an editorial page…
-  await page.goto(ORIGIN + '/build/', { waitUntil: 'networkidle' });
-  await page.evaluate(() => localStorage.removeItem('starlight-theme'));
-  await page.reload({ waitUntil: 'networkidle' });
-  await page.locator('[data-theme-value="dark"]').click();
-  const stored = await page.evaluate(() => localStorage.getItem('starlight-theme'));
-  if (stored !== 'dark') problems.push(`editorial toggle stored "${stored}"`);
-
-  // …and it must still be dark in a technical document.
-  await page.goto(ORIGIN + '/architecture/', { waitUntil: 'networkidle' });
-  const afterCrossing = await page.evaluate(() => ({
-    theme: document.documentElement.dataset.theme,
-    background: getComputedStyle(document.body).backgroundColor,
-  }));
-  if (afterCrossing.theme !== 'dark') {
-    problems.push(`technical page opened in "${afterCrossing.theme}" after choosing dark`);
+  const routes = ['/', '/start/manifesto/', '/architecture/', '/build/morpheus/spec/5/', '/search/'];
+  for (const route of routes) {
+    await page.goto(ORIGIN + route, { waitUntil: 'domcontentloaded' });
+    const state = await page.evaluate(() => ({
+      theme: document.documentElement.dataset.theme,
+      controls: document.querySelectorAll('[data-theme-value], starlight-theme-select, .theme').length,
+    }));
+    if (state.theme !== 'dark') problems.push(`${route}: theme is ${state.theme}`);
+    if (state.controls) problems.push(`${route}: ${state.controls} theme controls still present`);
   }
-
-  // Choose light there, with the same control every other page has, and return to the editorial page.
-  const technicalControl = page.locator('[data-theme-value="light"]');
-  if ((await technicalControl.count()) === 0) problems.push('the technical page has no theme control');
-  else await technicalControl.first().click();
-  await page.waitForTimeout(200);
-  await page.goto(ORIGIN + '/start/manifesto/', { waitUntil: 'networkidle' });
-  const returning = await page.evaluate(() => ({
-    theme: document.documentElement.dataset.theme,
-    pressed: document.querySelector('[data-theme-value="light"]')?.getAttribute('aria-pressed'),
-  }));
-  if (returning.theme !== 'light') problems.push(`editorial page opened in "${returning.theme}" after choosing light in a technical page`);
-  if (returning.pressed !== 'true') problems.push('the theme control does not show the active choice');
-
-  await page.evaluate(() => localStorage.removeItem('starlight-theme'));
-  record('AC06t', 'The theme choice survives moving between templates', problems.length ? 'FAIL' : 'PASS',
-    problems.length ? problems.join('; ') : 'dark chosen on /build/ holds on /architecture/; light chosen there holds on /start/manifesto/; Auto clears the key');
+  record('AC06t', 'The publication is dark, with no theme control', problems.length ? 'FAIL' : 'PASS',
+    problems.length ? problems.slice(0, 6).join('; ') : 'every sampled route is dark even when the system prefers light; no theme control remains');
 }
 
 /* ---------------- V03: the identity lab ---------------- */
@@ -576,7 +551,7 @@ const page = await context.newPage();
   ];
   for (const [route, name] of shots) {
     for (const [width, height, label] of [[1440, 900, 'desktop'], [768, 1024, 'tablet'], [390, 844, 'mobile']]) {
-      for (const theme of ['light', 'dark']) {
+      for (const theme of ['dark']) {
         await page.setViewportSize({ width, height });
         await page.emulateMedia({ colorScheme: theme });
         await page.goto(ORIGIN + route, { waitUntil: 'networkidle' });

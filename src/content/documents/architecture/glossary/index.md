@@ -17,7 +17,7 @@ Status: proposed canonical vocabulary; explanatory, not a component conformance 
 
 ## 1. Purpose and conventions
 
-This glossary establishes the vocabulary of persistent entity computing. It complements [POSITIONING.md](/downloads/foundations/POSITIONING.md) and [PRINCIPLES.md](/architecture/principles/), and provides a linguistic foundation for the manifesto, architecture and public website.
+This glossary establishes the vocabulary of persistent entity computing. It complements [POSITIONING.md](/start/positioning/) and [PRINCIPLES.md](/architecture/principles/), and provides a linguistic foundation for the manifesto, architecture and public website.
 
 Its purpose is not to redefine established computer science terminology universally. It specifies how terms are used within this initiative. Where an existing implementation uses a term differently, its versioned specification remains authoritative for its interfaces. In particular, changing the conceptual vocabulary from object to entity does not rename existing HTTP routes, JSON fields, identifiers or stored references.
 
@@ -400,7 +400,7 @@ This glossary proposes a controlled vocabulary for subsequent Zeptosphere docume
 
 Source basis:
 
-- [POSITIONING.md](/downloads/foundations/POSITIONING.md), draft 0.1, especially §§3–9 and 12.
+- [POSITIONING.md](/start/positioning/), draft 0.1, especially §§3–9 and 12.
 - [PRINCIPLES.md](/architecture/principles/), draft 0.1, P01–P10 and the conceptual model in §2.
 - [Morpheus SPEC-5](/build/morpheus/spec/5/), especially §§0, 2–8, 10–11 and 13.
 

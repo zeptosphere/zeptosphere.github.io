@@ -27,7 +27,7 @@ Status: proposed logical architecture; explanatory, not a component conformance 
 
 We explore a computing environment in which persistent digital entities are the primary organizing units of information and associated behaviour. Applications, conventional programs and AI agents participate in that environment rather than defining the lifetime of everything within it.
 
-This document describes the architecture of that environment, not the architecture of a particular server. It follows [POSITIONING.md](/downloads/foundations/POSITIONING.md), [PRINCIPLES.md](/architecture/principles/) and [GLOSSARY.md](/architecture/glossary/). The [manifesto](/start/manifesto/) provides the accessible introduction. The existing Morpheus architecture and functional design describe a concrete realization; [Morpheus SPEC-5](/build/morpheus/spec/5/) governs its compatibility profile.
+This document describes the architecture of that environment, not the architecture of a particular server. It follows [POSITIONING.md](/start/positioning/), [PRINCIPLES.md](/architecture/principles/) and [GLOSSARY.md](/architecture/glossary/). The [manifesto](/start/manifesto/) provides the accessible introduction. The existing Morpheus architecture and functional design describe a concrete realization; [Morpheus SPEC-5](/build/morpheus/spec/5/) governs its compatibility profile.
 
 The architectural question is: **what must be sustained by the environment so that an entity remains meaningful and usable when its creator, representation or implementation changes?**
 

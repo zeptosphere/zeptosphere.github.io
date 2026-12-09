@@ -11,7 +11,6 @@ import '../styles/tokens.css';
 import '../styles/experience.css';
 import ExperienceShell from '../components/experience/ExperienceShell.astro';
 import EntityField from '../components/experience/EntityField.astro';
-import ThemeInit from '../components/ThemeInit.astro';
 import { withBase } from '../lib/url';
 
 interface Props {
@@ -34,6 +33,9 @@ const {
   art = 'identity', nextHref, nextLabel, footerNote,
 } = source as Record<string, any>;
 
+// A one-word title can carry the landing scale; a four-word one cannot, or it fills the screen.
+const longTitle = String(title).length > 24;
+
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site ?? 'https://activepec.org').href;
 
@@ -47,7 +49,7 @@ const sections = [...rendered.matchAll(/<h2[^>]*\sid="([^"]+)"[^>]*>([\s\S]*?)<\
   }));
 ---
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -63,12 +65,11 @@ const sections = [...rendered.matchAll(/<h2[^>]*\sid="([^"]+)"[^>]*>([\s\S]*?)<\
       description,
       isPartOf: { '@type': 'WebSite', name: 'Zeptosphere', url: new URL('/', Astro.site ?? Astro.url).href },
     })} />
-    <ThemeInit />
   </head>
   <body class="xp">
     <a class="skip-link" href="#main">Skip to content</a>
     <ExperienceShell current={path} nextHref={nextHref ?? undefined} nextLabel={nextLabel ?? undefined} footerNote={footerNote}>
-      <div class="xp-hero">
+      <div class={`xp-hero${longTitle ? ' xp-hero-long' : ''}`}>
         <div>
           <p class="eyebrow">{eyebrow ?? section ?? 'Zeptosphere'}</p>
           <h1>{title}</h1>

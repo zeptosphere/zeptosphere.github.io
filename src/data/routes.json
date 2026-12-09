@@ -131,6 +131,12 @@
       "kind": "editorial",
       "source": "editorial/start/structure.md",
       "title": "Structure through use"
+    },
+    {
+      "route": "/start/positioning/",
+      "kind": "editorial",
+      "source": "foundations/POSITIONING.md",
+      "title": "Positioning: persistent entity computing"
     }
   ],
   "downloads": [

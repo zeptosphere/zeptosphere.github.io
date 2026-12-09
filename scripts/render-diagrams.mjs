@@ -25,9 +25,13 @@ const MMDC = path.join(ROOT, 'node_modules/.bin/mmdc');
 const CONFIG = path.join(ROOT, 'scripts/puppeteer.json');
 const force = process.argv.includes('--force');
 
-/** Only the sources that become pages; the internal briefs are not rendered. */
-const routes = JSON.parse(await readFile(path.join(ROOT, 'content-source/ROUTES.json'), 'utf8'));
-const sources = [...new Set(Object.values(routes))];
+/** Only the sources that become pages; the internal briefs are not rendered.
+ *
+ * The list comes from the generated route table rather than from the package's ROUTES.json, so a
+ * page added outside the package — /start/positioning/ — has its diagrams rendered too.
+ */
+const { routes } = JSON.parse(await readFile(path.join(ROOT, 'src/data/routes.json'), 'utf8'));
+const sources = [...new Set(routes.map((entry) => entry.source))];
 
 const blocks = [];
 for (const source of sources) {

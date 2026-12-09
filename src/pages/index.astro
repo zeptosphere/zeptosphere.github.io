@@ -4,7 +4,6 @@ import '../styles/experience.css';
 import ExperienceShell from '../components/experience/ExperienceShell.astro';
 import EntityField from '../components/experience/EntityField.astro';
 import PortalMotif from '../components/experience/PortalMotif.astro';
-import ThemeInit from '../components/ThemeInit.astro';
 import { withBase } from '../lib/url';
 
 const title = 'Zeptosphere — Computing beyond applications';
@@ -48,7 +47,7 @@ const portals = [
 ];
 ---
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -68,7 +67,6 @@ const portals = [
       url: new URL('/', Astro.site ?? Astro.url).href,
       description,
     })} />
-    <ThemeInit />
   </head>
   <body class="xp">
     <a class="skip-link" href="#main">Skip to content</a>
