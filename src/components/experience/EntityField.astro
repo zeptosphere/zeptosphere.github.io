@@ -35,28 +35,6 @@ function satellites(cx: number, cy: number, defs: [number, number, number][]) {
   }).join('\n');
 }
 
-
-
-function orbitEllipses(cx: number, cy: number) {
-  return [
-    { rx: 200, ry: 78, rotate: -18 },
-    { rx: 214, ry: 96, rotate: 22 },
-    { rx: 182, ry: 64, rotate: 54 },
-  ].map(({ rx, ry, rotate }) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="var(--xp-accent)" stroke-opacity=".45" transform="rotate(${rotate} ${cx} ${cy})" class="signal orbit"/>`).join('\n');
-}
-
-function orbitalNodes(cx: number, cy: number, defs: [number, number, number][]) {
-  return defs.map(([angleDeg, distance, radius]) => {
-    const angle = (angleDeg * Math.PI) / 180;
-    const x = round(cx + distance * Math.cos(angle));
-    const y = round(cy + distance * Math.sin(angle));
-    const labelDot = round(radius * 0.42);
-    return `<path d="M${cx} ${cy} L${x} ${y}" stroke="var(--xp-accent)" stroke-opacity=".34" stroke-dasharray="4 7" class="signal"/>
-<circle cx="${x}" cy="${y}" r="${radius}" fill="none" stroke="var(--xp-accent)" stroke-opacity=".78"/>
-<circle cx="${x}" cy="${y}" r="${labelDot}" fill="var(--xp-accent-soft)"/>`;
-  }).join('\n');
-}
-
 /** The diagonal drift of single pixels behind the field. */
 function dust(width: number, height: number, count: number) {
   const cells = [];
@@ -92,7 +70,7 @@ const structureDots = Array.from({ length: 54 }, (_, index) => {
 }).join('');
 
 const rings = space
-  ? [56, 92, 136].map((r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--xp-accent)" opacity="${r === 56 ? '.32' : '.18'}"/>`).join('')
+  ? [55, 91, 135, 190, 228].map((r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--xp-accent)" opacity="0.14"/>`).join('')
   : [
       `<circle cx="${cx}" cy="${cy}" r="55" stroke="var(--xp-accent)" stroke-opacity=".24" fill="none"/>`,
       `<circle cx="${cx}" cy="${cy}" r="91" stroke="var(--xp-accent)" stroke-opacity=".24" fill="none"/>`,
@@ -100,21 +78,10 @@ const rings = space
       `<circle cx="${cx}" cy="${cy}" r="176" stroke="var(--xp-accent)" stroke-opacity=".24" fill="none"/>`,
     ].join('\n');
 
-const orbitalGlobe = [188, 165, 140].map((r, index) => {
-  const opacity = index === 0 ? '.48' : index === 1 ? '.22' : '.16';
-  return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--xp-accent-soft)" stroke-opacity="${opacity}"/>`;
-}).join('\n') + [
-  `<ellipse cx="${cx}" cy="${cy}" rx="188" ry="188" fill="none" stroke="var(--xp-accent-soft)" stroke-opacity=".18"/>`,
-  `<ellipse cx="${cx}" cy="${cy}" rx="188" ry="72" fill="none" stroke="var(--xp-accent)" stroke-opacity=".16"/>`,
-  `<ellipse cx="${cx}" cy="${cy}" rx="150" ry="188" fill="none" stroke="var(--xp-accent)" stroke-opacity=".14"/>`,
-  `<ellipse cx="${cx}" cy="${cy}" rx="114" ry="188" fill="none" stroke="var(--xp-accent)" stroke-opacity=".08"/>`,
-].join('\n');
-
-const spaceSatellites = orbitalNodes(cx, cy, [
-  [210, 222, 22], [335, 226, 17], [150, 222, 18], [20, 230, 20],
-  [270, 198, 16], [90, 208, 18], [180, 236, 14], [0, 236, 14],
+const spaceSatellites = satellites(cx, cy, [
+  [205, 240, 22], [343, 240, 28], [150, 250, 31], [20, 240, 21],
+  [270, 190, 15], [90, 200, 20], [180, 233, 14], [0, 232, 18],
 ]);
-const orbitalTrails = orbitEllipses(cx, cy);
 const identitySpokes = Array.from({ length: 18 }, (_, index) => {
   const angle = ((index * 20 + 8) * Math.PI) / 180;
   const distance = 150 + (index % 4) * 12;
@@ -147,12 +114,10 @@ const description = label ?? descriptions[variant];
 
   <circle cx={cx} cy={cy} r={space ? 220 : 210} fill={`url(#halo-${variant})`}/>
   {(variant === 'space' || variant === 'identity') && <g set:html={rings}/>}
-  {variant === 'space' && <g set:html={orbitalGlobe}/>}
-  {variant === 'space' && <g set:html={orbitalTrails}/>}
   {variant === 'space' && <g set:html={spaceSatellites}/>}
   {variant === 'identity' && <g set:html={identitySpokes}/>}
 
-  {space && <g set:html={dust(width, height, 80)}/>}
+  {space && <g set:html={dust(width, height, 60)}/>}
 
   {variant === 'capability' && (
     <g>
@@ -177,11 +142,14 @@ const description = label ?? descriptions[variant];
 
   {space ? (
     <g>
-      <circle cx={cx} cy={cy} r="52" fill="none" stroke="var(--xp-accent)" opacity="0.85"/>
-      <circle cx={cx} cy={cy} r="72" fill="none" stroke="var(--xp-accent)" opacity="0.32"/>
-      <circle cx={cx} cy={cy} r="12" fill="var(--xp-node)"/>
-      <circle cx={cx} cy={cy} r="188" fill="url(#halo-${variant})" opacity="0.42"/>
-      <text x={cx} y="336" fill="var(--xp-soft)" font-size="12" text-anchor="middle" font-family="var(--xp-mono)" letter-spacing="1.6">PERSISTENT IDENTITY</text>
+      <circle cx={cx} cy={cy} r="48" fill="none" stroke="var(--xp-accent)" opacity="0.9"/>
+      <circle cx={cx} cy={cy} r="64" fill="none" stroke="var(--xp-accent)" opacity="0.35"/>
+      <circle cx={cx} cy={cy} r="10" fill="var(--xp-accent-soft)"/>
+      {[0, 72, 144, 216, 288].map((angle) => {
+        const radians = (angle * Math.PI) / 180;
+        return `<rect x="${round(cx + 34 * Math.cos(radians) - 4)}" y="${round(cy + 34 * Math.sin(radians) - 4)}" width="8" height="8" fill="none" stroke="var(--xp-accent)"/>`;
+      })}
+      <text x={cx} y="320" fill="var(--xp-muted)" font-size="11" text-anchor="middle" font-family="var(--xp-mono)">PERSISTENT IDENTITY</text>
     </g>
   ) : variant === 'identity' ? (
     <g>

@@ -254,13 +254,6 @@ html[data-theme='light'] .xp {
 .xp-hero-note { margin-top: 14px; }
 
 .xp-hero-art { position: relative; background: radial-gradient(ellipse, var(--xp-glow), transparent 70%); }
-.xp-hero-art::before {
-  content: '';
-  position: absolute;
-  inset: 11% 8% 13%;
-  background: radial-gradient(circle at center, color-mix(in srgb, var(--xp-accent) 20%, transparent), transparent 66%);
-  pointer-events: none;
-}
 .xp-hero-art svg { display: block; width: 100%; height: auto; }
 
 .xp a.xp-cta {
