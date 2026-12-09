@@ -123,40 +123,106 @@ const SEQUENCE = {
  * trees, so a clean build cannot remove it.
  */
 const EXPERIENCE = {
+  // ---- landing pages: a statement and a contents column, no drawing ----
+  '/start/': {
+    layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'Start here',
+    eyebrow: 'Start here / the reading sequence',
+    heroNote: 'Five essays, in order, or begin with the question that interests you.',
+    art: false,
+  },
+  '/explore/': {
+    layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'Explore',
+    eyebrow: 'Explore / examples and experiments',
+    heroNote: 'Illustrative scenarios and reported experiments, each with what it does not establish.',
+    art: false,
+  },
+  '/participate/': {
+    layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'Participate',
+    eyebrow: 'Participate / ways in',
+    heroNote: 'No contribution channel is established yet; this describes how participation is intended to work.',
+    art: false,
+  },
+  '/participate/about/': {
+    layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'About',
+    eyebrow: 'Participate / about',
+    heroNote: 'Origins, scope, status and the questions governance still has to answer.',
+    art: false,
+  },
   '/build/': {
-    layout: 'src/layouts/Experience.astro',
-    experience: 'chapters',
-    chapterLabel: 'Build',
+    layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'Build',
     eyebrow: 'Build / from principles to working technology',
     heroNote: 'An entry point for implementers: what to build, and how it will be judged.',
     art: false,
   },
-  '/start/behaviour/': {
-    layout: 'src/layouts/ExperienceLab.astro',
-    experience: 'chapters',
-    chapterLabel: 'Behaviour',
-    eyebrow: 'Start here / 03 — Behaviour',
-    heroNote: 'A 5-minute exploration of capability without an application.',
-    art: 'capability',
-    takeLead: true,
+  '/build/morpheus/': {
+    layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'Morpheus',
+    eyebrow: 'Build / Morpheus',
+    heroNote: 'An experimental entity server, and one realization of these ideas rather than a standard.',
+    art: false,
   },
-  '/start/structure/': {
-    layout: 'src/layouts/ExperienceLab.astro',
-    experience: 'chapters',
-    chapterLabel: 'Structure',
-    eyebrow: 'Start here / 04 — Structure',
-    heroNote: 'A 5-minute exploration of structure discovered through use.',
+  '/build/morpheus/conformance/': {
+    layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'Conformance',
+    eyebrow: 'Build / conformance',
+    heroNote: 'What a reconstruction is judged against, and what that judgement does not establish.',
+    art: false,
+  },
+
+  // ---- essays: a drawing, and the article in numbered chapters ----
+  '/start/manifesto/': {
+    layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'Manifesto',
+    eyebrow: 'Start here / 01 — The manifesto',
+    heroNote: 'The anchor essay: why begin with entities rather than applications.',
+    art: 'space',
+  },
+  '/start/ai/': {
+    layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'Intelligence',
+    eyebrow: 'Start here / 05 — Artificial intelligence',
+    heroNote: 'What an intelligent participant can leave behind when the session ends.',
+    art: 'capability', takeLead: true,
+  },
+  '/explore/notes/': {
+    layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'Note',
+    eyebrow: 'Explore / 01 — A note beyond its application',
+    heroNote: 'An annotated record: what was observed, and what it does not establish.',
+    art: 'identity', takeLead: true,
+  },
+  '/explore/collector/': {
+    layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'Collector',
+    eyebrow: 'Explore / 02 — An entity that keeps looking',
+    heroNote: 'An annotated record: behaviour that outlives the application that started it.',
+    art: 'capability', takeLead: true,
+  },
+  '/explore/reconstruction/': {
+    layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'Reconstruction',
+    eyebrow: 'Explore / 03 — Software that can be reconstructed',
+    heroNote: 'An annotated record: a contract precise enough for a second implementation.',
+    art: 'structure', takeLead: true,
+  },
+  '/explore/research/': {
+    layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'Research',
+    eyebrow: 'Explore / research questions',
+    heroNote: 'Ten open questions, A01–A10, each with the investigation it proposes.',
     art: 'structure',
-    takeLead: true,
   },
+
+  // ---- the interactive studies ----
   '/start/entities/': {
-    layout: 'src/layouts/ExperienceIdentity.astro',
-    experience: 'chapters',
-    chapterLabel: 'Identity',
+    layout: 'src/layouts/ExperienceIdentity.astro', experience: 'chapters', chapterLabel: 'Identity',
     eyebrow: 'Start here / 02 — Identity',
     heroNote: 'A 4-minute exploration of persistent identity.',
-    art: 'identity',
-    takeLead: true,
+    art: 'identity', takeLead: true,
+  },
+  '/start/behaviour/': {
+    layout: 'src/layouts/ExperienceLab.astro', experience: 'chapters', chapterLabel: 'Behaviour',
+    eyebrow: 'Start here / 03 — Behaviour',
+    heroNote: 'A 5-minute exploration of capability without an application.',
+    art: 'capability', takeLead: true,
+  },
+  '/start/structure/': {
+    layout: 'src/layouts/ExperienceLab.astro', experience: 'chapters', chapterLabel: 'Structure',
+    eyebrow: 'Start here / 04 — Structure',
+    heroNote: 'A 5-minute exploration of structure discovered through use.',
+    art: 'structure', takeLead: true,
   },
 };
 
@@ -365,6 +431,10 @@ async function main() {
         lead = taken.lead;
         pageBody = taken.body;
       }
+      // Landing pages carry their description as the hero lead — copy that already exists. Essays
+      // with a drawing do not: the drawing and the note carry the opening, and repeating the
+      // summary would say the same thing twice.
+      if (!lead && experience && experience.art === false) lead = description;
       const layout = path.relative(
         path.dirname(target),
         path.join(ROOT, experience?.layout ?? 'src/layouts/Editorial.astro')

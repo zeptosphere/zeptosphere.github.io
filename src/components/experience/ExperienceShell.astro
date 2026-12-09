@@ -23,7 +23,12 @@ const year = new Date().getFullYear();
 <header class="xp-header">
   <a class="xp-brand" href={withBase('/')} aria-label="ActivePEC home">Active<span>PEC</span></a>
 
-  <nav class="xp-nav" aria-label="Primary">
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+    <span class="menu-icon" aria-hidden="true"></span>
+    Menu
+  </button>
+
+  <nav class="xp-nav" id="site-nav" aria-label="Primary">
     {NAV.map((item) => (
       <a href={withBase(item.href)} aria-current={isCurrent(current, item.href) ? 'page' : undefined}>
         {item.label}
@@ -40,6 +45,26 @@ const year = new Date().getFullYear();
 <main class="xp-main" id="main">
   <slot />
 </main>
+
+<script is:inline>
+  (() => {
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.getElementById('site-nav');
+    if (!toggle || !nav) return;
+    const setState = (open) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('is-open', open);
+      if (!open) toggle.focus();
+    };
+    toggle.addEventListener('click', () => setState(toggle.getAttribute('aria-expanded') !== 'true'));
+    nav.addEventListener('click', (event) => {
+      if (event.target.closest('a')) setState(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') setState(false);
+    });
+  })();
+</script>
 
 <footer class="xp-footer">
   <div>

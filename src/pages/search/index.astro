@@ -1,8 +1,7 @@
 ---
 import '../../styles/tokens.css';
-import '../../styles/editorial.css';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
+import '../../styles/experience.css';
+import ExperienceShell from '../../components/experience/ExperienceShell.astro';
 import ThemeInit from '../../components/ThemeInit.astro';
 import { withBase } from '../../lib/url';
 
@@ -19,41 +18,34 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://activepec.o
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={withBase('/assets/brand/mark.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#0b1e2a" />
     <ThemeInit />
   </head>
-  <body>
+  <body class="xp">
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header current={Astro.url.pathname} />
 
-    <main id="main" class="editorial-main">
-      <div class="shell">
-        <div class="editorial-column">
-          <nav class="crumbs" aria-label="Breadcrumb">
-            <ol>
-              <li><a href={withBase('/')}>Home</a></li>
-              <li aria-current="page">Search</li>
-            </ol>
-          </nav>
-          <h1 class="editorial-title">Search</h1>
-          <p class="standfirst">
-            Search the whole publication — essays, examples, principles, glossary and the technical
-            contracts — from one index built when the site was built. Nothing is sent to a search
-            provider.
+    <ExperienceShell current="/search/">
+      <div class="xp-hero xp-hero-plain">
+        <div>
+          <p class="eyebrow">Search</p>
+          <h1>Look something up.</h1>
+          <p class="xp-hero-lead">
+            One index over the whole publication — essays, examples, principles, glossary and the
+            technical contracts. Built when the site is built; nothing is sent to a search provider.
           </p>
-
-          <noscript>
-            <p class="draft-note">
-              Search needs JavaScript. The publication does not: every page is reachable from the
-              navigation, and the <a href={withBase('/start/')}>Start here</a> sequence lists the essays in order.
-            </p>
-          </noscript>
-
-          <div id="search" class="pagefind-host"></div>
         </div>
       </div>
-    </main>
 
-    <Footer />
+      <div class="xp-search">
+        <noscript>
+          <p class="xp-note">
+            Search needs JavaScript. The publication does not: every page is reachable from the
+            navigation, and the <a href={withBase('/start/')}>Start here</a> sequence lists the essays in order.
+          </p>
+        </noscript>
+        <div id="search" class="xp-pagefind"></div>
+      </div>
+    </ExperienceShell>
 
     <link rel="stylesheet" href={withBase('/pagefind/pagefind-ui.css')} />
     <script is:inline define:vars={{ pagefindPath: withBase('/pagefind/') }}>
@@ -81,19 +73,57 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://activepec.o
     </script>
 
     <style is:global>
-      .pagefind-host { font-family: var(--sans); }
-      .pagefind-host .pagefind-ui__search-input {
-        font: 1rem/1.4 var(--sans);
-        color: var(--ink);
-        background: var(--panel);
-        border: 1px solid var(--outline);
-        border-radius: var(--radius-control);
+      .xp-hero-plain { display: block; min-height: 0; padding: 70px 0 30px; max-width: 900px; }
+      .xp-search { border-top: 1px solid var(--xp-line); padding: 35px 0 80px; max-width: 900px; }
+      .xp-pagefind {
+        font-family: var(--xp-sans);
+        --pagefind-ui-primary: var(--xp-accent);
+        --pagefind-ui-text: var(--xp-ink);
+        --pagefind-ui-background: var(--xp-panel);
+        --pagefind-ui-border: var(--xp-line-strong);
+        --pagefind-ui-tag: var(--xp-panel);
+        --pagefind-ui-border-width: 1px;
+        --pagefind-ui-border-radius: 2px;
+        --pagefind-ui-font: var(--xp-sans);
+      }
+      .xp-pagefind .pagefind-ui__search-input {
+        font: 18px/1.4 var(--xp-sans);
+        color: var(--xp-ink);
+        background: var(--xp-panel);
+        border: 1px solid var(--xp-line-strong);
+        border-radius: 2px;
+        min-height: 52px;
+      }
+      .xp-pagefind .pagefind-ui__search-input:focus-visible { outline: 2px solid var(--xp-accent); outline-offset: 3px; }
+      .xp-pagefind .pagefind-ui__search-clear { color: var(--xp-muted); }
+      .xp-pagefind .pagefind-ui__result { border-top: 1px solid var(--xp-line); padding-top: 18px; }
+      .xp-pagefind .pagefind-ui__result-title a { color: var(--xp-ink); font-weight: 600; }
+      .xp-pagefind .pagefind-ui__result-title a:hover { color: var(--xp-accent); }
+      .xp-pagefind .pagefind-ui__result-excerpt { color: var(--xp-soft); font-family: var(--xp-serif); font-size: 17px; line-height: 1.6; }
+      .xp-pagefind .pagefind-ui__message { color: var(--xp-muted); font-family: var(--xp-mono); font-size: 13px; }
+      .xp-pagefind mark { background: var(--xp-accent); color: var(--xp-on-accent); }
+      .xp-pagefind .pagefind-ui__button {
+        background: transparent;
+        border: 1px solid var(--xp-line-strong);
+        color: var(--xp-ink);
+        font: 14px/1 var(--xp-sans);
+        padding: 10px 14px;
         min-height: 44px;
       }
-      .pagefind-host .pagefind-ui__search-clear { color: var(--muted); }
-      .pagefind-host .pagefind-ui__result-title a { color: var(--accent); }
-      .pagefind-host .pagefind-ui__result-excerpt { color: var(--muted); font-family: var(--sans); }
-      .pagefind-host .pagefind-ui__message { color: var(--muted); }
+    </style>
+
+    <style>
+      .skip-link {
+        position: absolute;
+        left: 16px;
+        top: -100px;
+        z-index: 100;
+        background: #45ddcf;
+        color: #0b1e2a;
+        padding: 12px 16px;
+        font: 500 15px/1 system-ui, sans-serif;
+      }
+      .skip-link:focus { top: 16px; }
     </style>
   </body>
 </html>

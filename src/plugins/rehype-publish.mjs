@@ -146,7 +146,16 @@ export function rehypeChapters() {
     const firstHeading = children.findIndex(
       (node) => node.type === 'element' && node.tagName === 'h2'
     );
-    if (firstHeading === -1) return;
+    if (firstHeading === -1) {
+      // No headings at all: the whole article is the opening block.
+      tree.children = [{
+        type: 'element',
+        tagName: 'div',
+        properties: { class: ['xp-lede'] },
+        children,
+      }];
+      return;
+    }
 
     const lede = children.slice(0, firstHeading);
     const rest = children.slice(firstHeading);

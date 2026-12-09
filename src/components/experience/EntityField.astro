@@ -124,9 +124,8 @@ const description = label ?? descriptions[variant];
       <g set:html={capabilityNodes}/>
       <path d={`M${cx} ${cy} l16 16 -16 16 -16 -16 Z`} stroke="var(--xp-accent)" fill="none"/>
       <circle cx={cx} cy={cy} r="7" fill="var(--xp-node)"/>
-      <path d={`M${cx + 16} ${cy} H${cx + 90} L${cx + 130} ${cy + 40} H${cx + 220}`} fill="none" stroke="var(--xp-muted)"/>
-      <text x={cx + 220} y={cy + 60} fill="var(--xp-muted)" text-anchor="end" font-size="12" font-family="var(--xp-mono)">CAPABILITY / C-001</text>
-      <text x={cx} y={height - 12} fill="var(--xp-muted)" text-anchor="middle" font-size="12" font-family="var(--xp-mono)">ACTIVATED, NOT CONTINUOUS</text>
+      <text x={cx} y={height - 34} fill="var(--xp-muted)" text-anchor="middle" font-size="12" font-family="var(--xp-mono)" letter-spacing="1.2">CAPABILITY / C-001</text>
+      <text x={cx} y={height - 12} fill="var(--xp-muted)" text-anchor="middle" font-size="12" font-family="var(--xp-mono)" letter-spacing="1.2">ACTIVATED, NOT CONTINUOUS</text>
     </g>
   )}
 
