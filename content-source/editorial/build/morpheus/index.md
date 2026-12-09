@@ -1,8 +1,8 @@
 # Morpheus — an experimental entity server
 
-Morpheus originated in Sodea, the experimental project from which ActivePEC emerged. It provides a persistent space of independently identifiable objects, with optional executable behaviour and interfaces for applications and agents. In ActivePEC terminology, those objects are technical representations of entities.
+Morpheus originated in Sodea, the experimental project from which Zeptosphere emerged. It provides a persistent space of independently identifiable objects, with optional executable behaviour and interfaces for applications and agents. In our terminology, those objects are technical representations of entities.
 
-Morpheus is a concrete implementation, not a mandatory component of every future ActivePEC environment. Its existing names and wire contracts are retained in the technical documentation.
+Morpheus is a concrete implementation, not a mandatory component of every future persistent entity environment. Its existing names and wire contracts are retained in the technical documentation.
 
 ## Responsibilities
 
@@ -21,7 +21,7 @@ Fountain is a human-facing object editor; Mixer performs scripted construction a
 
 ## Current boundaries
 
-The supplied specification identifies the baseline as Morpheus `1.0.0-consolidated`, from the archive supplied on 8 December 2026. SPEC-5 is a reconstruction-informed candidate, not an independently verified release of ActivePEC. It excludes historical security defects from required compatibility and identifies outstanding evidence. It does not define federation or distributed execution. The class facility does not imply a separate class-specific runtime beyond type-schema validation.
+The supplied specification identifies the baseline as Morpheus `1.0.0-consolidated`, from the archive supplied on 8 December 2026. SPEC-5 is a reconstruction-informed candidate, not an independently verified server release. It excludes historical security defects from required compatibility and identifies outstanding evidence. It does not define federation or distributed execution. The class facility does not imply a separate class-specific runtime beyond type-schema validation.
 
 A functioning independent reconstruction has been reported, but the exact candidate revision, suite and execution profile need to be established before stronger public claims are made. The broader architecture describes research directions which should not be read as existing Morpheus guarantees.
 

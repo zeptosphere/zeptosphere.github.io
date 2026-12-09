@@ -16,7 +16,7 @@ Throughout these changes you think of it as the same note. Its contents have cha
 
 Two notes can contain exactly the same sentence and still be two different notes. Conversely, you can rewrite a note almost entirely and still regard it as the original. Neither the text nor the name alone determines which note you mean.
 
-ActivePEC calls the independently identifiable digital construct an *entity*. An entity's information at a particular moment is its state. Its identity provides a point of reference through changes to that state.
+We call the independently identifiable digital construct an *entity*. An entity's information at a particular moment is its state. Its identity provides a point of reference through changes to that state.
 
 An application might represent the note as a page, a list entry or a card on a map. The supporting infrastructure might represent it as a JSON object. These representations serve different purposes, but they need not establish separate identities for the note itself.
 
@@ -24,13 +24,13 @@ An application might represent the note as a page, a list entry or a card on a m
 
 Now suppose you close the application that created the note. Later a different application retrieves it and displays it alongside nearby places. An assistant adds a suggested itinerary, with your permission. The original application need not be running for this to happen.
 
-This is the kind of independence that ActivePEC explores. The entity exists in an environment that sustains it beyond the lifetime of a particular participant. Applications and agents can come and go; the entity remains available subject to the environment's policies and capabilities.
+This is the kind of independence that We explore. The entity exists in an environment that sustains it beyond the lifetime of a particular participant. Applications and agents can come and go; the entity remains available subject to the environment's policies and capabilities.
 
 ![Three snapshots of the same note, gaining a date and a relationship to a route while retaining identity N.](../assets/illustrations/continuity.svg)
 
 *One identity, changing state and relationships. The snapshots are illustrative, not a claim that every prior state is retained.*
 
-Existing systems can already share records and identifiers across applications. ActivePEC makes this continuity an organizing principle rather than claiming to have invented it. The question is what becomes possible when independently identifiable entities are the starting point of the architecture.
+Existing systems can already share records and identifiers across applications. Persistent entity computing makes this continuity an organizing principle rather than claiming to have invented it. The question is what becomes possible when independently identifiable entities are the starting point of the architecture.
 
 ## What continuity does not mean
 

@@ -10,7 +10,7 @@ status: draft
 
 Ask an AI assistant to investigate a subject and it might return a useful report. Ask it to continue the next day and you may need to recover the earlier conversation, the sources it examined and the questions that remained unresolved.
 
-Many systems already provide persistent files, memories, databases and workflow services. ActivePEC is interested in what happens when the entities created through intelligent activity are themselves the organizing units of a common computational environment.
+Many systems already provide persistent files, memories, databases and workflow services. We are interested in what happens when the entities created through intelligent activity are themselves the organizing units of a common computational environment.
 
 ## The work that remains
 
@@ -40,13 +40,13 @@ This separation matters because AI systems and their capabilities change rapidly
 
 ## A question worth investigating
 
-In the experimental work preceding ActivePEC, applications and an external AI agent have interacted with an object server. The research collection above is an illustrative scenario for further investigation. It does not establish that agents can independently organize arbitrary domains or safely pursue open-ended goals.
+In the experimental work preceding Zeptosphere, applications and an external AI agent have interacted with an object server. The research collection above is an illustrative scenario for further investigation. It does not establish that agents can independently organize arbitrary domains or safely pursue open-ended goals.
 
 A useful experiment would ask an agent to solve a bounded task and observe whether it chooses to create meaningful entities without being given a predetermined object model. Can another participant understand and use the result? Are the relationships clear? Does the environment remain useful when the original agent is absent? Can authority and costs be controlled?
 
 The point of such an experiment is not to demonstrate intelligence for its own sake. It is to learn what kinds of durable environments intelligent participants can help create.
 
-That brings us back to the central idea of ActivePEC: identity persists, state evolves and entities can act. Artificial intelligence is one of the ways in which we can explore those possibilities, not the reason the possibilities exist.
+That brings us back to the central idea of persistent entity computing: identity persists, state evolves and entities can act. Artificial intelligence is one of the ways in which we can explore those possibilities, not the reason the possibilities exist.
 
 **Continue:** [Explore the experiments](/explore/) or [Understand the architecture](/architecture/)
 

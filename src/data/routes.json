@@ -2,21 +2,21 @@
   "routes": [
     {
       "route": "/architecture/",
-      "kind": "technical",
+      "kind": "editorial",
       "source": "foundations/ActivePEC-ARCHITECTURE.md",
-      "title": "ActivePEC — Architecture"
+      "title": "Architecture"
     },
     {
       "route": "/architecture/principles/",
       "kind": "technical",
       "source": "foundations/PRINCIPLES.md",
-      "title": "ActivePEC — Principles"
+      "title": "Principles of persistent entity computing"
     },
     {
       "route": "/architecture/glossary/",
       "kind": "technical",
       "source": "foundations/GLOSSARY.md",
-      "title": "ActivePEC — Glossary"
+      "title": "Glossary of persistent entity computing"
     },
     {
       "route": "/build/morpheus/architecture/",
@@ -88,7 +88,7 @@
       "route": "/participate/about/",
       "kind": "editorial",
       "source": "editorial/participate/about.md",
-      "title": "About ActivePEC"
+      "title": "About Zeptosphere"
     },
     {
       "route": "/participate/",
@@ -161,32 +161,32 @@
     {
       "source": "foundations/ActivePEC-ARCHITECTURE.md",
       "published": "/downloads/foundations/ActivePEC-ARCHITECTURE.md",
-      "bytes": 31504,
-      "sha256": "73e42d7c9c97a83edb2de27ffad391679cbd8044c690dae1b0360257ac6386de"
+      "bytes": 31566,
+      "sha256": "d476b499075ca36c47f3e23032de2ba341e0debac6be06753c4ee34f4454afc7"
     },
     {
       "source": "foundations/PRINCIPLES.md",
       "published": "/downloads/foundations/PRINCIPLES.md",
-      "bytes": 27256,
-      "sha256": "ccd7a2e15b90b72e79e4af3dce4340c5a1fe9b003343e78f46039b2ed7fc8a1a"
+      "bytes": 27267,
+      "sha256": "9b2f38bc533c0a6d10ba20e58cd09b739a3acd89851feb46e3a4dbed42091a03"
     },
     {
       "source": "foundations/GLOSSARY.md",
       "published": "/downloads/foundations/GLOSSARY.md",
-      "bytes": 29268,
-      "sha256": "24a6d6fe83ae08c547b180411421519572019497896d3d43885971cb50b035cc"
+      "bytes": 29443,
+      "sha256": "85337a7851aa2d568e1ad5c1e9ad01841ec0bc54ff8246bc97c9f4a51a60cc80"
     },
     {
       "source": "foundations/MANIFESTO.md",
       "published": "/downloads/foundations/MANIFESTO.md",
-      "bytes": 12167,
-      "sha256": "98284dda4ad5b9e613a05a2ac8c4c1ce0539bb4befb4b0a935d65d04491f6960"
+      "bytes": 12254,
+      "sha256": "5da0bd4f96203d33f320f7be418855cf6c3aba9850294d13561466a65fde4300"
     },
     {
       "source": "foundations/POSITIONING.md",
       "published": "/downloads/foundations/POSITIONING.md",
-      "bytes": 19968,
-      "sha256": "bae5adabe7aa2086ca124544081946b0204b68f5170d1e1c93fb64687e75ab12"
+      "bytes": 20025,
+      "sha256": "d2f79ec027352e7a3d85b7057e4cfcd0a7bf49b3eee30a16e440b87312dd333d"
     }
   ]
 }

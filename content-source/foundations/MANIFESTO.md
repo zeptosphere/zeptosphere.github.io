@@ -1,6 +1,6 @@
 # Computing beyond applications
 
-**The ActivePEC manifesto**  
+**Computing beyond applications — a manifesto**  
 Active Persistent Entity Computing · Draft 0.1 · 9 December 2026
 
 *What if the things we create in the digital world could have an existence of their own?*
@@ -15,7 +15,7 @@ This arrangement has served us well. But it is not the only possible arrangement
 
 Imagine starting instead with the things we care about: an idea, a project, an observation, a question, a collection of knowledge. Imagine that each has a digital identity of its own, and that the applications we use are ways of interacting with those things rather than the places that define their existence.
 
-That is the starting point of ActivePEC.
+That is the starting point of persistent entity computing.
 
 ```mermaid
 flowchart TB
@@ -36,7 +36,7 @@ flowchart TB
     end
 ```
 
-*Two illustrative ways to organize a digital environment. Existing applications can already share information; ActivePEC explores making that independence a foundational design principle.*
+*Two illustrative ways to organize a digital environment. Existing applications can already share information; We explore making that independence a foundational design principle.*
 
 ## Things that endure
 
@@ -48,7 +48,7 @@ What matters is that its identity is not exhausted by its present content or the
 
 A project changes as work progresses. An observation acquires context. An idea develops into an investigation. Yet we can continue to recognize each as the same thing.
 
-In ActivePEC, this continuity is a design principle. An entity can persist beyond the execution of the program that created it. Other authorized participants can return to it, interpret it, enrich it or relate it to something else.
+In persistent entity computing, this continuity is a design principle. An entity can persist beyond the execution of the program that created it. Other authorized participants can return to it, interpret it, enrich it or relate it to something else.
 
 Persistence does not mean that everything must be kept forever. It means that the lifetime of a digital thing need not be dictated by the lifetime of a particular application or conversation.
 
@@ -110,7 +110,7 @@ It could create a collection of research entities, establish relationships betwe
 
 The result would not necessarily be a more intelligent assistant. It would be a more durable environment in which intelligence can participate.
 
-ActivePEC does not depend on AI. A person, a conventional program and an AI agent can all be participants. The infrastructure must remain meaningful even when no language model is involved.
+Persistent entity computing does not depend on AI. A person, a conventional program and an AI agent can all be participants. The infrastructure must remain meaningful even when no language model is involved.
 
 The important question is not simply how much AI can do during a session. It is what useful, intelligible and governed digital environment its work can leave behind.
 
@@ -122,7 +122,7 @@ The ability to discover information is different from the authority to change it
 
 These distinctions become more important when entities can affect other entities or interact with external systems. Persistence without governance can preserve mistakes as readily as useful work; executable behaviour without appropriate controls can amplify them.
 
-ActivePEC therefore treats governance as an architectural concern, not as something to add after the interesting experiments are finished. The precise mechanisms and their guarantees must be established through specifications and tests. Existing prototypes do not yet resolve every question of isolation, authority or coordination.
+This architectural approach therefore treats governance as an architectural concern, not as something to add after the interesting experiments are finished. The precise mechanisms and their guarantees must be established through specifications and tests. Existing prototypes do not yet resolve every question of isolation, authority or coordination.
 
 ## Software itself can be replaceable
 
@@ -130,7 +130,7 @@ The same idea of continuity has another application: to the technology that sust
 
 If a server is defined only by its source code, replacing that implementation can be difficult. A sufficiently precise specification and an executable conformance suite offer a different basis for continuity.
 
-In the experimental work preceding ActivePEC, we repeatedly asked independent AI systems to reconstruct an entity server from its specification. Differences exposed missing requirements and ambiguous wording. The specification improved as the experiments progressed. A subsequent implementation generated from the revised specification was reported to work correctly.
+In the experimental work preceding Zeptosphere, we repeatedly asked independent AI systems to reconstruct an entity server from its specification. Differences exposed missing requirements and ambiguous wording. The specification improved as the experiments progressed. A subsequent implementation generated from the revised specification was reported to work correctly.
 
 This is evidence that independent reconstruction can be a useful engineering technique. It is not proof that every possible behaviour has been specified or tested.
 
@@ -142,13 +142,13 @@ flowchart LR
     T -->|Establish tested compatibility| C[Compatible implementation]
 ```
 
-For ActivePEC, this suggests a broader engineering philosophy. Architecture should express our intentions. Design should make the system understandable. Specifications should define its observable behaviour. Tests should establish whether that behaviour is realized. Code provides a working realization of those commitments.
+For this research programme, this suggests a broader engineering philosophy. Architecture should express our intentions. Design should make the system understandable. Specifications should define its observable behaviour. Tests should establish whether that behaviour is realized. Code provides a working realization of those commitments.
 
 The intellectual work of designing a system remains valuable even as the cost of producing its software changes.
 
 ## An exploration, not a finished answer
 
-Persistent objects, shared information spaces, linked data, databases, actor systems and executable components have long histories. ActivePEC is not a claim that these ideas have suddenly been invented. It is an exploration of their combination and significance in a context where both software and computational participants can change rapidly.
+Persistent objects, shared information spaces, linked data, databases, actor systems and executable components have long histories. This research is not a claim that these ideas have suddenly been invented. It is an exploration of their combination and significance in a context where both software and computational participants can change rapidly.
 
 Working prototypes have already explored persistent objects, independent client applications, attached behaviour and automated information gathering. The larger questions remain open.
 
@@ -158,7 +158,7 @@ These are questions to investigate through experiments, not promises to put on a
 
 ## An invitation
 
-ActivePEC is an initiative for people interested in a different relationship between information, software and intelligence.
+This is an initiative for people interested in a different relationship between information, software and intelligence.
 
 You need not be a programmer to contribute. You may have a domain in which information is difficult to share or maintain. You may be interested in designing applications, modelling entities, investigating computational systems, improving specifications, or challenging the assumptions behind the architecture.
 
@@ -168,7 +168,7 @@ Begin with something you care about. Ask what it would mean for that thing to ha
 
 Then imagine the applications that could be built around it.
 
-**ActivePEC — Computing beyond applications.**
+**Computing beyond applications.**
 
 ---
 

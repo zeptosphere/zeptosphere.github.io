@@ -1,6 +1,6 @@
 # Questions worth investigating
 
-ActivePEC is an exploration, not a finished answer. The architecture identifies ten areas where further evidence is needed. The first three case studies suggest practical ways to begin.
+This work is an exploration, not a finished answer. The architecture identifies ten areas where further evidence is needed. The first three case studies suggest practical ways to begin.
 
 | ID | Question | Proposed investigation |
 |---|---|---|

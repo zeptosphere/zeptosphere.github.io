@@ -7,8 +7,9 @@ const { current } = Astro.props;
 ---
 <header class="site-header">
   <div class="shell header-inner">
-    <a class="brand" href={withBase('/')} aria-label="ActivePEC home">
-      <span class="brand-text">ActivePEC</span>
+    <a class="brand" href={withBase('/')}>
+      <span class="brand-wordmark">zeptosphere</span>
+      <span class="brand-tagline">explorations in persistent entity computing</span>
     </a>
 
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
@@ -85,12 +86,57 @@ const { current } = Astro.props;
     padding-block: var(--space-3);
     flex-wrap: wrap;
   }
-  .brand { text-decoration: none; color: var(--ink); }
-  .brand-text {
+  .brand {
+    text-decoration: none;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 40px;
+    max-width: min(46vw, 540px);
+  }
+  .brand-wordmark {
+    position: relative;
+    display: inline-block;
     font-family: var(--sans);
-    font-size: 1.5rem;
-    font-weight: 600;
-    letter-spacing: -0.035em;
+    font-size: 1.7rem;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .brand-wordmark::before {
+    content: '';
+    position: absolute;
+    inset: -0.58em -0.06em auto auto;
+    width: 1.1em;
+    height: 0.7em;
+    border: 2px solid var(--accent);
+    border-left-color: transparent;
+    border-bottom-color: transparent;
+    border-radius: 999px;
+    transform: rotate(10deg);
+    opacity: 0.95;
+    pointer-events: none;
+  }
+  .brand-wordmark::after {
+    content: '';
+    position: absolute;
+    top: -0.46em;
+    right: -0.02em;
+    width: 0.22em;
+    height: 0.22em;
+    background: var(--accent);
+    border-radius: 999px;
+    box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 70%, transparent);
+  }
+  .brand-tagline {
+    font: 500 0.8rem/1.2 var(--sans);
+    color: var(--muted);
+    letter-spacing: 0.02em;
+    padding-left: 14px;
+    border-left: 1px solid var(--outline);
+    white-space: nowrap;
   }
   .site-nav { margin-inline: auto; }
   .site-nav ul {
@@ -133,8 +179,14 @@ const { current } = Astro.props;
   .search-link:hover { color: var(--ink); }
   .menu-toggle { display: none; }
 
+  @media (max-width: 1100px) {
+    .brand-tagline { display: none; }
+  }
+
   @media (max-width: 900px) {
     .header-inner { gap: var(--space-4); }
+    .brand { max-width: none; }
+    .brand-wordmark { font-size: 1.45rem; }
     .menu-toggle {
       display: inline-flex;
       align-items: center;

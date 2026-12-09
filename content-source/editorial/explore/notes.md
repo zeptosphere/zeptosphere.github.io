@@ -8,7 +8,7 @@
 
 Imagine writing down an idea for a small garden project. It might begin with a sentence, acquire a photograph, become a list of things to buy, and eventually be related to a plan for next spring. The idea is familiar. What matters here is not the sophistication of the application but the continuity of the thing we are working on.
 
-A conventional notes application can already offer synchronization, export and an API. ActivePEC asks a slightly different architectural question: can the note exist as a first-class entity in a shared environment, with the application merely one of its participants?
+A conventional notes application can already offer synchronization, export and an API. This approach asks a slightly different architectural question: can the note exist as a first-class entity in a shared environment, with the application merely one of its participants?
 
 ## What we built
 

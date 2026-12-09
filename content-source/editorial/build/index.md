@@ -2,15 +2,15 @@
 
 ## From principles to working technology
 
-ActivePEC explores computing environments organized around persistent entities. Building such an environment does not require adopting a particular language, framework or storage engine. It does require making the responsibilities of the environment explicit: identity, persistence, interaction, optional behaviour and the authority under which operations take place.
+We explore computing environments organized around persistent entities. Building such an environment does not require adopting a particular language, framework or storage engine. It does require making the responsibilities of the environment explicit: identity, persistence, interaction, optional behaviour and the authority under which operations take place.
 
-Our existing experimental entity server, Morpheus, provides a concrete starting point. Its architecture, functional design and numbered reconstruction specification describe one realization of these ideas, not a universal specification for every possible ActivePEC environment.
+Our existing experimental entity server, Morpheus, provides a concrete starting point. Its architecture, functional design and numbered reconstruction specification describe one realization of these ideas, not a universal specification for every possible persistent entity environment.
 
 ## Choose your starting point
 
 | If you want to… | Begin with… |
 |---|---|
-| Understand the computational model | [ActivePEC architecture](/architecture/) |
+| Understand the computational model | [entity-space architecture](/architecture/) |
 | Develop an application or agent that participates in the existing space | [Morpheus overview](/build/morpheus/) and its HTTP contract |
 | Understand the server's responsibilities | [Component architecture](/build/morpheus/architecture/) |
 | Understand operation sequences and dependencies | [Functional design](/build/morpheus/design/) |

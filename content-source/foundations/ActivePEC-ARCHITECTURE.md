@@ -1,4 +1,4 @@
-# ActivePEC — Architecture
+# Architecture of persistent entity spaces
 
 **Active Persistent Entity Computing**  
 Foundational document · Draft 0.1 · 9 December 2026  
@@ -8,7 +8,7 @@ Status: proposed logical architecture; explanatory, not a component conformance 
 
 ## 1. Purpose and reading map
 
-ActivePEC explores a computing environment in which persistent digital entities are the primary organizing units of information and associated behaviour. Applications, conventional programs and AI agents participate in that environment rather than defining the lifetime of everything within it.
+We explore a computing environment in which persistent digital entities are the primary organizing units of information and associated behaviour. Applications, conventional programs and AI agents participate in that environment rather than defining the lifetime of everything within it.
 
 This document describes the architecture of that environment, not the architecture of a particular server. It follows [POSITIONING.md](POSITIONING.md), [PRINCIPLES.md](PRINCIPLES.md) and [GLOSSARY.md](GLOSSARY.md). The [manifesto](MANIFESTO.md) provides the accessible introduction. The existing Morpheus architecture and functional design describe a concrete realization; [Morpheus SPEC-5](Morpheus-SPEC-5.md) governs its compatibility profile.
 
@@ -152,7 +152,7 @@ This illustrates P02 and P05. The later participant needs adequate semantic know
 
 ### 4.2 Interaction surface
 
-A complete interaction model needs to address the following families of operations. The table states architectural roles; exact requests, status codes, response envelopes and ordering belong in a future ActivePEC interface contract or the existing Morpheus contract as appropriate.
+A complete interaction model needs to address the following families of operations. The table states architectural roles; exact requests, status codes, response envelopes and ordering belong in a future entity-space interface contract or the existing Morpheus contract as appropriate.
 
 | Operation family | Purpose |
 |---|---|
@@ -390,7 +390,7 @@ Possible experiments include replacing the original application, using a second 
 
 ## 12. Mapping to the experimental implementation
 
-ActivePEC is the initiative and architectural proposition. Sodea is the experimental environment from which it emerged. The existing components illustrate responsibilities without defining them exclusively.
+Persistent entity computing is the architectural proposition explored in this publication. Sodea is the experimental environment from which it emerged. The existing components illustrate responsibilities without defining them exclusively.
 
 | Component | Present role | Architectural interpretation |
 |---|---|---|
@@ -421,7 +421,7 @@ The technology must not be identified solely with one server's source code. P10 
 
 ```mermaid
 flowchart TB
-    P[Positioning, principles and glossary] --> A[ActivePEC architecture]
+    P[Positioning, principles and glossary] --> A[entity-space architecture]
     A --> D[Component architecture and functional design]
     D --> S[Versioned observable specification]
     S --> T[Conformance suite]
@@ -459,7 +459,7 @@ The architectural tensions are not necessarily defects to eliminate. Flexibility
 
 ## 15. Publication and maintenance
 
-The proposed document hierarchy deliberately separates the ActivePEC-level architecture from component-level contracts. A repository could use `architecture/ARCHITECTURE.md` for this document and `components/morpheus/ARCHITECTURE.md` for the existing Morpheus document; the actual repository layout remains a publication decision.
+The proposed document hierarchy deliberately separates the system-level architecture from component-level contracts. A repository could use `architecture/ARCHITECTURE.md` for this document and `components/morpheus/ARCHITECTURE.md` for the existing Morpheus document; the actual repository layout remains a publication decision.
 
 | Document | Function |
 |---|---|
@@ -467,7 +467,7 @@ The proposed document hierarchy deliberately separates the ActivePEC-level archi
 | PRINCIPLES | Foundational commitments P01–P10 |
 | GLOSSARY | Controlled vocabulary |
 | MANIFESTO | Accessible public narrative |
-| ActivePEC architecture | Logical responsibilities, interactions and open decisions |
+| entity-space architecture | Logical responsibilities, interactions and open decisions |
 | Component architecture and design | Concrete functional realization |
 | Versioned component specification and tests | Observable implementation contract and evidence |
 | WEBSITE-BRIEF and DESIGN-SYSTEM | Publication experience and visual language |
@@ -478,4 +478,4 @@ When a principle or architecture changes, review its consequences for component 
 
 ---
 
-**Summary.** ActivePEC places persistent entities at the centre of a governed computational environment. Participants can come and go; representations and implementations can change; entities can retain meaningful continuity. Behaviour adds the possibility of action, not an obligation to act. The architectural task is to make this continuity useful, intelligible, interoperable and safe under explicitly defined conditions.
+**Summary.** Persistent entity computing places persistent entities at the centre of a governed computational environment. Participants can come and go; representations and implementations can change; entities can retain meaningful continuity. Behaviour adds the possibility of action, not an obligation to act. The architectural task is to make this continuity useful, intelligible, interoperable and safe under explicitly defined conditions.

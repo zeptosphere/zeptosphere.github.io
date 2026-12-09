@@ -1,6 +1,6 @@
 # Start here
 
-ActivePEC explores a different starting point for computing: digital entities with identities of their own, information that can evolve, and optional behaviour that can be activated when needed.
+We explore a different starting point for computing: digital entities with identities of their own, information that can evolve, and optional behaviour that can be activated when needed.
 
 Read these essays in order, or begin with the question that interests you. No technical background is required.
 

@@ -21,7 +21,10 @@ const { current, nextHref, nextLabel, footerNote } = Astro.props;
 const year = new Date().getFullYear();
 ---
 <header class="xp-header">
-  <a class="xp-brand" href={withBase('/')} aria-label="ActivePEC home">Active<span>PEC</span></a>
+  <a class="xp-brand" href={withBase('/')}>
+    <span class="xp-brand-word">zeptosphere</span>
+    <span class="xp-brand-tag">explorations in persistent entity computing</span>
+  </a>
 
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
     <span class="menu-icon" aria-hidden="true"></span>
@@ -68,13 +71,13 @@ const year = new Date().getFullYear();
 
 <footer class="xp-footer">
   <div>
-    <b>ActivePEC</b> · Active Persistent Entity Computing
+    <b>Zeptosphere</b> · Explorations in persistent entity computing
   </div>
   {nextHref && nextLabel && (
     <a class="xp-next" href={withBase(nextHref)}>{nextLabel} →</a>
   )}
   <p class="xp-note">
     {footerNote ?? 'An open technology initiative. Draft publication; not released.'}
-    {' '}© {year} ActivePEC.
+    {' '}© {year} Zeptosphere.
   </p>
 </footer>

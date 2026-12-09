@@ -18,7 +18,6 @@ const SRC = path.join(ROOT, 'content-source');
 
 /** Routes rendered by Starlight (technical reading). Everything else is editorial. */
 const TECHNICAL = new Set([
-  '/architecture/',
   '/architecture/principles/',
   '/architecture/glossary/',
   '/build/morpheus/architecture/',
@@ -28,6 +27,7 @@ const TECHNICAL = new Set([
 
 /** Editorial section, ordering and onward reading. Labels come from WEBSITE-BRIEF §4. */
 const EDITORIAL = {
+  '/architecture/': { section: 'Architecture', order: 0 },
   '/start/': { section: 'Start here', order: 0 },
   '/start/manifesto/': { section: 'Start here', order: 1 },
   '/build/': {
@@ -77,7 +77,7 @@ const TECHNICAL_META = {
   '/architecture/': {
     label: 'System architecture', order: 1, source: 'foundations/ActivePEC-ARCHITECTURE.md',
     status: 'Proposed logical architecture', revision: 'Draft 0.1 · 9 December 2026',
-    description: 'The logical model of an ActivePEC environment: entities, identity, state, participants and authority.',
+    description: 'The logical model of a persistent entity environment: entities, identity, state, participants and authority.',
   },
   '/architecture/principles/': {
     label: 'Principles', order: 2, source: 'foundations/PRINCIPLES.md',
@@ -118,6 +118,7 @@ const EYEBROWS = {
 
 /** Reading sequence per section, as the brief's editorial order. */
 const SEQUENCE = {
+  Architecture: ['/architecture/'],
   'Start here': ['/start/', '/start/manifesto/', '/start/entities/', '/start/behaviour/',
                  '/start/structure/', '/start/ai/'],
   Explore: ['/explore/', '/explore/notes/', '/explore/collector/', '/explore/reconstruction/',
@@ -133,6 +134,12 @@ const SEQUENCE = {
  * trees, so a clean build cannot remove it.
  */
 const EXPERIENCE = {
+  '/architecture/': {
+    layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'Architecture',
+    eyebrow: 'Architecture / the system',
+    heroNote: 'The logical environment: entities, participants, execution and authority. Proposed architecture, draft 0.1.',
+    art: false,
+  },
   // ---- landing pages: a statement and a contents column, no drawing ----
   '/start/': {
     layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'Start here',
@@ -249,18 +256,19 @@ function takeLead(body) {
 
 /** Descriptions for pages whose source carries none. Written from the page itself. */
 const DESCRIPTIONS = {
-  '/start/': 'A guided reading sequence through ActivePEC, from the manifesto to the architecture.',
-  '/start/manifesto/': 'The ActivePEC manifesto: computing beyond applications.',
+  '/architecture/': 'Understand the computational environment, from persistent identity to execution and governance.',
+  '/start/': 'A guided reading sequence through Zeptosphere, from the manifesto to the architecture.',
+  '/start/manifesto/': 'Computing beyond applications — a manifesto: computing beyond applications.',
   '/explore/': 'Three experiments that ask what changes when applications become participants.',
   '/explore/notes/': 'A note that keeps its identity when the application that created it is gone.',
   '/explore/collector/': 'An entity whose behaviour can be activated periodically, and whose results persist.',
   '/explore/reconstruction/': 'A behavioural contract that outlives the server that implemented it.',
   '/explore/research/': 'Ten open questions, A01–A10, and the investigations they propose.',
   '/build/': 'How to build a participant, and how to build an independent implementation.',
-  '/build/morpheus/': 'Morpheus, the experimental entity server that ActivePEC grew out of.',
+  '/build/morpheus/': 'Morpheus, the experimental entity server that Zeptosphere grew out of.',
   '/build/morpheus/conformance/': 'What conformance means here, what has been reported, and what is not claimed.',
   '/participate/': 'Ways to contribute without writing an entity server.',
-  '/participate/about/': 'Origins, scope, status and governance of the ActivePEC initiative.',
+  '/participate/about/': 'Origins, scope, status and governance of the research initiative.',
 };
 
 const titles = {};
@@ -359,6 +367,8 @@ async function main() {
   const routes = JSON.parse(await readFile(path.join(SRC, 'ROUTES.json'), 'utf8'));
 
   // 1 — clean generated trees.
+  // Only remove the generated Architecture index; preserve the hand-built atlas.
+  await rm(path.join(ROOT, 'src/pages/architecture/index.md'), { force: true });
   await rm(path.join(ROOT, 'src/pages/start'), { recursive: true, force: true });
   await rm(path.join(ROOT, 'src/pages/explore'), { recursive: true, force: true });
   await rm(path.join(ROOT, 'src/pages/build'), { recursive: true, force: true });
@@ -408,6 +418,7 @@ async function main() {
   const written = [];
   for (const item of prepared) {
     const { route, sourceFile, data, body, title } = item;
+    const pageTitle = route === '/architecture/' ? 'Architecture' : title;
     const description = data.description || DESCRIPTIONS[route] || '';
     const cleanBody = escapeAutolinkLookalikes(rewriteCrossReferences(rewriteAssets(body), sourceFile));
 
@@ -438,6 +449,10 @@ async function main() {
       await mkdir(path.dirname(target), { recursive: true });
       const experience = EXPERIENCE[route];
       let pageBody = cleanBody;
+      if (route === '/architecture/') {
+        // Presentation-only pathways; the original architecture text and anchors follow unchanged.
+        pageBody = '[Interactive atlas](/architecture/atlas/) · [Principles](/architecture/principles/) · [Glossary](/architecture/glossary/) · [Markdown source](/downloads/foundations/ActivePEC-ARCHITECTURE.md)\n\n' + pageBody;
+      }
       let lead = null;
       if (experience?.takeLead) {
         const taken = takeLead(pageBody);
@@ -460,7 +475,7 @@ async function main() {
       const front = [
         '---',
         `layout: ${JSON.stringify(layout)}`,
-        `title: ${JSON.stringify(title)}`,
+        `title: ${JSON.stringify(pageTitle)}`,
         `description: ${JSON.stringify(description)}`,
         `section: ${JSON.stringify(section)}`,
         `status: ${JSON.stringify(data.status || 'draft')}`,
@@ -480,7 +495,7 @@ async function main() {
         '',
       ].join('\n');
       await writeFile(target, front + pageBody);
-      written.push({ route, kind: 'editorial', source: sourceFile, title });
+      written.push({ route, kind: 'editorial', source: sourceFile, title: pageTitle });
     }
   }
 

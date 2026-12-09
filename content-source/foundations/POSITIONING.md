@@ -1,4 +1,4 @@
-# ActivePEC — Positioning
+# Positioning: persistent entity computing
 
 **Active Persistent Entity Computing**  
 Foundational document · Draft 0.1 · 9 December 2026  
@@ -10,7 +10,7 @@ Status: proposed editorial and strategic positioning; non-normative
 
 ## 1. The proposition
 
-ActivePEC is an open technology initiative exploring a computational model in which persistent digital entities, rather than applications, are the primary organizing units of a digital environment.
+Zeptosphere is an open research publication exploring a computational model in which persistent digital entities, rather than applications, are the primary organizing units of a digital environment.
 
 An entity has an identity and state that can continue to exist independently of the particular application or agent that creates it. It may possess relationships, executable behaviour and mechanisms for responding to events or changes in its environment.
 
@@ -22,11 +22,11 @@ The central idea is not to eliminate applications. It is to change their relatio
 
 A large part of contemporary computing is organized around applications. Information is frequently modelled, stored and governed within the boundaries of a particular application or service. Sharing that information across those boundaries requires agreements, interfaces and sometimes duplication or migration.
 
-Many technologies already address aspects of this problem: shared databases, linked data, persistent objects, distributed systems, messaging, service-oriented architectures and coordination spaces. ActivePEC builds on a landscape of established ideas. It does not claim that application independence or executable persistent objects are unprecedented.
+Many technologies already address aspects of this problem: shared databases, linked data, persistent objects, distributed systems, messaging, service-oriented architectures and coordination spaces. This work builds on a landscape of established ideas. It does not claim that application independence or executable persistent objects are unprecedented.
 
 The new context is the increasing ability of AI systems to generate software, interpret information and perform computational tasks. If applications can be generated and replaced more readily, it becomes worth asking which aspects of a digital system should remain stable while its software changes.
 
-ActivePEC proposes that the entities themselves can provide part of that continuity. A generated application need not establish a new world of information each time. It can interact with an existing entity environment. An agent need not retain all its useful work inside a conversation or its own memory; it can establish durable entities that other participants can subsequently access and use.
+The model proposes that the entities themselves can provide part of that continuity. A generated application need not establish a new world of information each time. It can interact with an existing entity environment. An agent need not retain all its useful work inside a conversation or its own memory; it can establish durable entities that other participants can subsequently access and use.
 
 This is a research proposition with practical engineering consequences, not a prediction that all software will adopt this model.
 
@@ -36,7 +36,7 @@ An entity is an independently identifiable digital construct. Its identity disti
 
 An entity can represent information, a physical thing, a task, a computational capability, an AI-assisted process, a definition or a collection. It need not represent an independently existing physical thing. Nor does it need to execute code to qualify as an entity.
 
-In ActivePEC terminology, the entity is the conceptual unit. An object is a technical representation through which an implementation stores, accesses or manipulates that entity. The present reference environment uses JSON objects with identity fields, domain properties and optional executable hooks. That representation is a design choice, not the full definition of an entity.
+In our terminology, the entity is the conceptual unit. An object is a technical representation through which an implementation stores, accesses or manipulates that entity. The present reference environment uses JSON objects with identity fields, domain properties and optional executable hooks. That representation is a design choice, not the full definition of an entity.
 
 | Dimension | Meaning |
 |---|---|
@@ -69,7 +69,7 @@ flowchart TB
 
 This diagram contrasts organizing principles, not mutually exclusive software architectures. Conventional applications may already share infrastructure, and an entity-centred application may still maintain local state.
 
-The question is which boundary is treated as primary. In ActivePEC, an entity's useful existence is intended not to depend on one particular client application. Its state and available behaviour can be accessed through agreed interfaces, subject to authorization.
+The question is which boundary is treated as primary. In persistent entity computing, an entity's useful existence is intended not to depend on one particular client application. Its state and available behaviour can be accessed through agreed interfaces, subject to authorization.
 
 ## 5. What makes the model interesting?
 
@@ -106,7 +106,7 @@ The software remains essential to operation. What becomes less dependent on a pa
 | Term | Proposed role |
 |---|---|
 | Persistent Entity Computing (PEC) | The computational approach organized around persistent entities |
-| ActivePEC | The initiative developing and exploring PEC with executable entity behaviour |
+| Zeptosphere | The publication exploring PEC and executable entity behaviour |
 | Persistent Entity Space (PES) | An environment providing persistent identity, state and entity access |
 | Persistent Active Entity Space (PAES) | A PES additionally supporting associated executable behaviour |
 | Entity server | Infrastructure realizing entity-space services |
@@ -117,7 +117,7 @@ flowchart TD
     P[Persistent Entity Computing] --> S[Persistent Entity Space]
     S --> A[Persistent Active Entity Space]
     A --> R[Entity server implementations]
-    I[ActivePEC initiative] -. develops and publishes .-> P
+    I[research initiative] -. develops and publishes .-> P
     I -. specifies and tests .-> A
 ```
 
@@ -125,22 +125,22 @@ The hierarchy is provisional vocabulary, not yet a formal classification. In par
 
 ## 7. Position relative to existing technologies
 
-ActivePEC is best understood by its organizing model rather than by opposition to established technologies.
+Persistent entity computing is best understood by its organizing model rather than by opposition to established technologies.
 
-| Technology family | Typical emphasis | Relationship to ActivePEC |
+| Technology family | Typical emphasis | Relationship to persistent entity computing |
 |---|---|---|
 | Databases | Durable storage and querying | Can provide persistence beneath an entity environment |
 | Object-oriented programming | State and behaviour encapsulation | Provides useful implementation concepts, but does not by itself establish application-independent entity lifetimes |
-| Knowledge graphs and ontologies | Identity, relationships and semantics | Complement entity representation and shared meaning; ActivePEC additionally explores executable behaviour |
+| Knowledge graphs and ontologies | Identity, relationships and semantics | Complement entity representation and shared meaning; this research additionally explores executable behaviour |
 | Actor and coordination systems | Independent computation and interaction | Provide relevant precedents for activation, messaging and shared spaces |
 | Agent frameworks | Reasoning, task execution and orchestration | Agents can participate in an entity environment; not every entity is an agent |
 | Application platforms | Building and operating applications | Applications can be clients of an entity environment |
 
-These are broad comparisons, not exhaustive definitions or claims of superiority. Existing systems can combine many of these capabilities. Establishing what is distinctive about ActivePEC requires comparative research and demonstrable use cases.
+These are broad comparisons, not exhaustive definitions or claims of superiority. Existing systems can combine many of these capabilities. Establishing what is distinctive about this approach requires comparative research and demonstrable use cases.
 
 ## 8. Evidence and maturity
 
-ActivePEC emerges from an experimental project previously called Sodea. The project is not starting from a purely conceptual proposal.
+This research emerges from an experimental project previously called Sodea. The project is not starting from a purely conceptual proposal.
 
 | Area | Present evidence or status |
 |---|---|
@@ -163,7 +163,7 @@ The project should publish repeatable demonstrations, explicit limitations and d
 
 ## 9. Scope and non-goals
 
-ActivePEC is an initiative to explore, specify and realize entity-centric computation. It is not currently positioned as:
+This is an initiative to explore, specify and realize entity-centric computation. It is not currently positioned as:
 
 - A replacement operating system, universal database or mandatory application platform.
 - An ontology reasoner or a claim that entity representation automatically establishes shared semantics.
@@ -189,9 +189,9 @@ Contribution is not restricted to writing code. Conceptual criticism, experiment
 
 ## 11. The initiative and its publications
 
-ActivePEC is the proposed public identity of the technology initiative, separate from individual software implementations and any future commercial organization.
+Zeptosphere is the public-facing publication identity, separate from individual software implementations and any future commercial organization.
 
-The intended publication home is `activepec.org`, subject to registration and name clearance. The project should maintain authoritative, version-controlled documents and make them accessible both as human-readable pages and as raw technical artefacts.
+The intended publication home is `zeptosphere.org`, subject to registration and name clearance. The project should maintain authoritative, version-controlled documents and make them accessible both as human-readable pages and as raw technical artefacts.
 
 | Publication layer | Purpose |
 |---|---|
@@ -215,8 +215,8 @@ The public language should combine intellectual curiosity with engineering preci
 
 | Context | Proposed wording |
 |---|---|
-| Project name | ActivePEC |
-| Expanded name | Active Persistent Entity Computing |
+| Publication name | Zeptosphere |
+| Subject | Persistent entity computing and active entity spaces |
 | Homepage headline | Computing beyond applications. |
 | Philosophical statement | Identity persists. State evolves. Entities can act. |
 | One-sentence description | An open technology initiative exploring persistent digital entities with evolving state and optional executable behaviour, independent of particular applications. |
@@ -226,11 +226,11 @@ The wording “entities can act” is intentional: it describes a capability wit
 
 ### Proposed homepage introduction
 
-> Most of our digital world is organized around applications. ActivePEC explores a different starting point: the things that exist within it.
+> Most of our digital world is organized around applications. We explore a different starting point: the things that exist within it.
 >
 > Imagine digital entities with identities of their own, information that can evolve, and behaviour that can be activated when needed. Applications and AI agents can interact with those entities without being the sole reason for their existence.
 >
-> ActivePEC is an open technology initiative investigating that possibility through working software, published architectures, precise specifications and independent implementations.
+> Zeptosphere is an open research publication investigating that possibility through working software, published architectures, precise specifications and independent implementations.
 >
 > Start with the ideas. Explore the experiments. Examine the technology. Help shape what comes next.
 
@@ -251,17 +251,17 @@ The initiative should be shaped by questions that can lead to experiments, rathe
 - What would it take to realize a coherent entity space across multiple servers?
 - How far can independent reconstruction establish specification quality and implementation portability?
 
-The value of ActivePEC will depend on the answers we discover and the systems we can demonstrate, not on the novelty of the name.
+The value of Zeptosphere will depend on the answers we discover and the systems we can demonstrate, not on the novelty of the name.
 
 ## 14. Decisions and unresolved matters
 
 | Item | Status |
 |---|---|
-| ActivePEC as initiative name | Selected by the project owner |
+| Zeptosphere as publication name | Proposed publication identity |
 | PEC as the underlying term; entity versus object distinction | Agreed direction |
 | Sodea as historical experimental context | Proposed editorial convention |
 | Existing component names and protocols | Preserve until a deliberate migration is agreed |
-| activepec.org as canonical publication home | Intended; registration not verified here |
+| zeptosphere.org as intended publication home | Intended; registration not verified here |
 | Trademark and namespace clearance | Outstanding |
 | PES/PAES taxonomy and glossary wording | Proposed; refine in the principles and glossary documents |
 | Headline and editorial statement | Proposed |
@@ -270,12 +270,12 @@ The value of ActivePEC will depend on the answers we discover and the systems we
 
 ## 15. Companion documents
 
-This document is the starting point for the ActivePEC publication framework. It should inform, but not duplicate:
+This document is the starting point for the Zeptosphere publication framework. It should inform, but not duplicate:
 
 - `PRINCIPLES.md` — foundational propositions and their consequences.
 - `GLOSSARY.md` — canonical terminology and distinctions.
 - `MANIFESTO.md` — a public-facing expression of the ideas and ambitions.
-- ActivePEC system architecture — realization of the principles across components.
+- Entity-space architecture — realization of the principles across components.
 - `WEBSITE-BRIEF.md` — information architecture, editorial experience and publication objectives.
 - `DESIGN-SYSTEM.md` — visual language and presentation conventions.
 

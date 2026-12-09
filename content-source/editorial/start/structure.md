@@ -18,7 +18,7 @@ You are gradually discovering the structure of the project through the work itse
 
 One familiar approach is to design a database schema and application around a planned set of requirements. That is often sensible, particularly where a domain is well understood or where other systems depend on a stable interface.
 
-But early in an exploratory project, the complete requirements may not yet be clear. ActivePEC allows us to consider a different order: establish identifiable entities, interact with them and introduce more structure as the need becomes apparent.
+But early in an exploratory project, the complete requirements may not yet be clear. An entity-centric approach allows us to consider a different order: establish identifiable entities, interact with them and introduce more structure as the need becomes apparent.
 
 A task entity initially needs little domain information. Adding a due date need not make it a different task. Linking it to a predecessor need not require the other entities to be recreated. The environment still has a common representation and interaction contract; what can evolve is the domain-specific shape of the entities.
 
@@ -42,7 +42,7 @@ The proposition is not that schemas are obsolete. Some constraints must exist fr
 
 The opportunity is to avoid imposing unnecessary domain constraints before we understand why they are needed, while retaining the ability to establish reliable contracts when other participants come to depend on them.
 
-ActivePEC's experimental environment permits domain-specific properties and provides mechanisms for shape contracts and migration. A reliable general process for inferring, negotiating and enforcing emerging schemas remains a research question. The project example is a proposed modelling experiment, not evidence that such a process is solved.
+The experimental entity environment permits domain-specific properties and provides mechanisms for shape contracts and migration. A reliable general process for inferring, negotiating and enforcing emerging schemas remains a research question. The project example is a proposed modelling experiment, not evidence that such a process is solved.
 
 ## The role of understanding
 

@@ -12,7 +12,7 @@ Consider a collection of local events. You might create it by searching for conc
 
 The collection and the activity that maintains it are closely related. Yet the collection might live in one application, while the search logic lives in another program or in your own habits.
 
-ActivePEC explores the possibility of keeping that relationship explicit: an entity can retain information and also carry or reference a capability for refreshing it.
+We explore the possibility of keeping that relationship explicit: an entity can retain information and also carry or reference a capability for refreshing it.
 
 ## A capability that remains available
 
@@ -46,7 +46,7 @@ These questions are especially important when no person is present at the moment
 
 ## From a collection to a computational environment
 
-The Sodea experiments that preceded ActivePEC include object-backed information collection and associated executable behaviour. The collector described here is an illustrative design, rather than a recorded trace of those experiments. It helps expose the architectural responsibilities that make this model useful and the guarantees still to be investigated.
+The Sodea experiments that preceded Zeptosphere include object-backed information collection and associated executable behaviour. The collector described here is an illustrative design, rather than a recorded trace of those experiments. It helps expose the architectural responsibilities that make this model useful and the guarantees still to be investigated.
 
 If many entities can retain meaningful capabilities, a shared environment becomes more than a place to keep records. Participants can use, combine and extend those capabilities as appropriate. That possibility raises a new question: must we design all the structure of that environment before we begin using it?
 

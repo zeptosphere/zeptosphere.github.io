@@ -1,4 +1,4 @@
-# ActivePEC — Principles
+# Principles of persistent entity computing
 
 **Active Persistent Entity Computing**  
 Foundational document · Draft 0.1 · 9 December 2026  
@@ -8,7 +8,7 @@ Status: proposed architectural principles; non-normative with respect to existin
 
 ## 1. Purpose
 
-ActivePEC explores a computational model in which persistent digital entities are the primary organizing units of a digital environment. This document states the principles of that model, independently of any particular server, storage format, programming language, application or AI system.
+We explore a computational model in which persistent digital entities are the primary organizing units of a digital environment. This document states the principles of that model, independently of any particular server, storage format, programming language, application or AI system.
 
 [POSITIONING.md](POSITIONING.md) explains why the initiative exists. This document explains what its architecture is intended to preserve. The component specifications establish exactly what particular implementations must do.
 
@@ -306,7 +306,7 @@ For instance, an automatic schema inference feature should not be justified mere
 
 ## 9. Boundaries of the model
 
-ActivePEC does not require all entities to execute, all applications to abandon their local state, all data to reside in one physical store, all relationships to have formal ontological semantics, or all participants to use AI. It does not require entities to retain every historical state or to be globally accessible.
+The model does not require all entities to execute, all applications to abandon their local state, all data to reside in one physical store, all relationships to have formal ontological semantics, or all participants to use AI. It does not require entities to retain every historical state or to be globally accessible.
 
 The model also does not establish that entity-centric computation is universally superior to application-centric approaches. The choice should be justified by the problem: continuity across clients, reuse of persistent artefacts, evolving information models or associated execution may be valuable in some domains and unnecessary in others.
 
@@ -329,7 +329,7 @@ The principles intentionally do not choose a database engine, object serializati
 
 The identifiers are proposed stable references for future architectural documents and decision records. They are not executable conformance requirement identifiers. Changes to their meaning should be reviewed and versioned.
 
-These principles are a proposed synthesis of ActivePEC's positioning and the Sodea/Morpheus experiments. The division into ten principles, the abstract notation, the target governance commitments and the conceptual diagrams are editorial and architectural proposals, not previously approved formal definitions. The existing specifications remain unchanged. No new runtime tests or historical novelty research were conducted for this document.
+These principles are a proposed synthesis of Zeptosphere's positioning and the Sodea/Morpheus experiments. The division into ten principles, the abstract notation, the target governance commitments and the conceptual diagrams are editorial and architectural proposals, not previously approved formal definitions. The existing specifications remain unchanged. No new runtime tests or historical novelty research were conducted for this document.
 
 **Next companion:** `GLOSSARY.md`, which should make the terminology of identity, entity, object, state, behaviour, activation, agency and space precise enough to support the subsequent manifesto and system architecture.
 

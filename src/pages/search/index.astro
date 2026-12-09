@@ -6,7 +6,7 @@ import ThemeInit from '../../components/ThemeInit.astro';
 import { withBase } from '../../lib/url';
 
 const title = 'Search';
-const description = 'Search the ActivePEC publication: essays, examples, principles, glossary and technical contracts.';
+const description = 'Search the Zeptosphere publication: essays, examples, principles, glossary and technical contracts.';
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://activepec.org').href;
 ---
 <!doctype html>
@@ -14,7 +14,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://activepec.o
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} · ActivePEC</title>
+    <title>{title} · Zeptosphere</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={withBase('/assets/brand/mark.svg')} type="image/svg+xml" />

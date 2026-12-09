@@ -74,7 +74,7 @@ notes.push(`${downloads.length} published downloads compared byte for byte`);
 /* 4 — every route has a generated page, and no page is orphaned */
 {
   const routes = JSON.parse(await readFile(path.join(SRC, 'ROUTES.json'), 'utf8'));
-  const technical = new Set(['/architecture/', '/architecture/principles/', '/architecture/glossary/',
+  const technical = new Set(['/architecture/principles/', '/architecture/glossary/',
     '/build/morpheus/architecture/', '/build/morpheus/design/', '/build/morpheus/spec/5/']);
   for (const route of Object.keys(routes)) {
     if (route === '/') {
@@ -82,7 +82,7 @@ notes.push(`${downloads.length} published downloads compared byte for byte`);
       if (!exists) problems.push('homepage source missing: src/pages/index.astro');
       continue;
     }
-    const base = technical.has(route) ? 'src/content/docs' : 'src/pages';
+    const base = technical.has(route) ? 'src/content/documents' : 'src/pages';
     const file = path.join(ROOT, base, route.slice(1), 'index.md');
     const exists = await stat(file).then(() => true).catch(() => false);
     if (!exists) problems.push(`route has no generated page: ${route} (${file})`);

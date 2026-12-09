@@ -46,7 +46,7 @@ const after = parts.slice(1).join('<!--xp-lab-->');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} · ActivePEC</title>
+    <title>{title} · Zeptosphere</title>
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={withBase('/assets/brand/mark.svg')} type="image/svg+xml" />
@@ -58,7 +58,7 @@ const after = parts.slice(1).join('<!--xp-lab-->');
     <ExperienceShell current={path} nextHref={nextHref ?? undefined} nextLabel={nextLabel ?? undefined} footerNote={footerNote}>
       <div class="xp-hero">
         <div>
-          <p class="eyebrow">{eyebrow ?? section ?? 'ActivePEC'}</p>
+          <p class="eyebrow">{eyebrow ?? section ?? 'Zeptosphere'}</p>
           <h1>{title}</h1>
           {lead && <p class="xp-hero-lead">{lead}</p>}
           {heroNote && <p class="xp-note xp-hero-note">{heroNote}</p>}

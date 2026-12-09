@@ -32,7 +32,7 @@ const download = data.sourceFile ? downloads[data.sourceFile] : undefined;
 
 const sections = headings.filter((heading) => heading.depth === 2);
 const title = data.title;
-const description = data.description || 'A technical document of the ActivePEC publication.';
+const description = data.description || 'A technical document of the Zeptosphere publication.';
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://activepec.org').href;
 
 // The documents of this section, in reading order, with this one marked.
@@ -46,7 +46,7 @@ const groups = siblings.reduce((accumulator, item) => {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} · ActivePEC</title>
+    <title>{title} · Zeptosphere</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={withBase('/assets/brand/mark.svg')} type="image/svg+xml" />

@@ -9,7 +9,7 @@ import { NODES, LINKS, MODES, byId, related } from '../../../data/atlas.mjs';
 
 const title = 'The atlas';
 const description =
-  'Eleven responsibilities an ActivePEC environment has to hold, what depends on what, and where the architecture is still open.';
+  'Eleven responsibilities a persistent entity environment has to hold, what depends on what, and where the architecture is still open.';
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://activepec.org').href;
 
 const selectedId = 'identity';
@@ -43,7 +43,7 @@ const edges = LINKS.map(([from, to]) => ({
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} · ActivePEC</title>
+    <title>{title} · Zeptosphere</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={withBase('/assets/brand/mark.svg')} type="image/svg+xml" />
@@ -59,7 +59,7 @@ const edges = LINKS.map(([from, to]) => ({
           <p class="eyebrow">Architecture / atlas</p>
           <h1>The atlas.</h1>
           <p class="xp-hero-lead">
-            Eleven responsibilities an ActivePEC environment has to hold — what depends on what, what
+            Eleven responsibilities a persistent entity environment has to hold — what depends on what, what
             the experimental implementation already does, and what each section leaves open.
           </p>
           <p class="xp-note xp-hero-note">

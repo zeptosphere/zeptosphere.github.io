@@ -7,9 +7,9 @@ import PortalMotif from '../components/experience/PortalMotif.astro';
 import ThemeInit from '../components/ThemeInit.astro';
 import { withBase } from '../lib/url';
 
-const title = 'ActivePEC — Computing beyond applications';
+const title = 'Zeptosphere — Computing beyond applications';
 const description =
-  'ActivePEC is an open technology initiative exploring digital entities with identities of their own, information that can evolve, and behaviour that can be activated when needed.';
+  'Zeptosphere is an open technology initiative exploring digital entities with identities of their own, information that can evolve, and behaviour that can be activated when needed.';
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://activepec.org').href;
 
 const portals = [
@@ -63,9 +63,9 @@ const portals = [
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'WebSite',
-      name: 'ActivePEC',
-      alternateName: 'Active Persistent Entity Computing',
-      url: 'https://activepec.org/',
+      name: 'Zeptosphere',
+      alternateName: 'Persistent Entity Computing',
+      url: new URL('/', Astro.site ?? Astro.url).href,
       description,
     })} />
     <ThemeInit />
@@ -76,7 +76,7 @@ const portals = [
     <ExperienceShell current="/">
       <section class="xp-hero" aria-labelledby="hero-title">
         <div>
-          <p class="eyebrow">Active Persistent Entity Computing</p>
+          <p class="eyebrow">Persistent Entity Computing</p>
           <h1 id="hero-title">Computing<br />beyond<br />applications.</h1>
           <p class="xp-hero-lead">
             What if the things we create in the digital world could have an existence of their own?
@@ -111,7 +111,7 @@ const portals = [
             for their existence.
           </p>
           <p class="xp-serif">
-            ActivePEC explores this possibility through working software, published architectures,
+            We explore this possibility through working software, published architectures,
             precise specifications and independent implementations.
           </p>
         </div>
@@ -147,7 +147,7 @@ const portals = [
             behind?
           </p>
           <p class="xp-serif">
-            ActivePEC is an exploration, not a finished answer. Its experimental foundations include
+            This work is an exploration, not a finished answer. Its experimental foundations include
             persistent entities, independent applications and the reconstruction of software from
             behavioural specifications.
           </p>

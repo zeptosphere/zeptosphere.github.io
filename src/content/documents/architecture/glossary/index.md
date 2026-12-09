@@ -1,5 +1,5 @@
 ---
-title: "ActivePEC — Glossary"
+title: "Glossary of persistent entity computing"
 description: ""
 eyebrow: "Architecture / glossary"
 label: "Glossary"
@@ -17,7 +17,7 @@ Status: proposed canonical vocabulary; explanatory, not a component conformance 
 
 ## 1. Purpose and conventions
 
-This glossary establishes the vocabulary of ActivePEC. It complements [POSITIONING.md](/downloads/foundations/POSITIONING.md) and [PRINCIPLES.md](/architecture/principles/), and provides a linguistic foundation for the manifesto, architecture and public website.
+This glossary establishes the vocabulary of persistent entity computing. It complements [POSITIONING.md](/downloads/foundations/POSITIONING.md) and [PRINCIPLES.md](/architecture/principles/), and provides a linguistic foundation for the manifesto, architecture and public website.
 
 Its purpose is not to redefine established computer science terminology universally. It specifies how terms are used within this initiative. Where an existing implementation uses a term differently, its versioned specification remains authoritative for its interfaces. In particular, changing the conceptual vocabulary from object to entity does not rename existing HTTP routes, JSON fields, identifiers or stored references.
 
@@ -57,9 +57,9 @@ The diagram expresses conceptual associations, not a prescribed JSON structure o
 
 ## 3. Initiative and computational model
 
-### ActivePEC
+### Zeptosphere
 
-The open technology and research initiative exploring **Active Persistent Entity Computing** through principles, architectures, specifications, experiments and implementations. ActivePEC is the project identity, not the name of a mandatory server or corporate entity. Its openness is an intended direction; specific licensing and governance arrangements require separate decisions.
+The research publication exploring **persistent entity computing and active entity spaces** through principles, architectures, specifications, experiments and implementations. Zeptosphere is the publication identity, not the name of a computational model, mandatory server or corporate entity. Its openness is an intended direction; specific licensing and governance arrangements require separate decisions.
 
 ### Persistent Entity Computing (PEC)
 
@@ -69,7 +69,7 @@ PEC does not require the removal of applications, a particular database or artif
 
 ### Entity-centric computing
 
-A broader descriptive expression for computing organized around entities. PEC is the particular approach explored by ActivePEC, emphasizing persistence and independent identity. Use the broader term when discussing related approaches without claiming that they conform to ActivePEC specifications.
+A broader descriptive expression for computing organized around entities. PEC is the particular approach explored by Zeptosphere, emphasizing persistence and independent identity. Use the broader term when discussing related approaches without claiming that they conform to the published specifications.
 
 ### Persistent Entity Space (PES)
 
@@ -84,7 +84,7 @@ flowchart TD
     PEC[PEC: computational approach] --> PES[PES: supporting environment]
     PES --> PAES[PAES: environment supporting associated execution]
     PAES --> ES[Entity server realization]
-    AP[ActivePEC initiative] -. explores and specifies .-> PEC
+    AP[research initiative] -. explores and specifies .-> PEC
     AP -. develops and tests .-> PAES
 ```
 
@@ -102,7 +102,7 @@ An entity need not possess behaviour, correspond to a real-world object, or inst
 
 A technical representation of an entity through which an implementation stores, accesses or manipulates it. Morpheus currently uses JSON documents with an identity envelope and domain properties, optionally including execution configuration.
 
-In ActivePEC conceptual writing, prefer *entity* when discussing what persists and *object* when discussing the representation. In documentation of the existing Morpheus API, retain *object* where it names the actual interface. See P01.
+In conceptual writing, prefer *entity* when discussing what persists and *object* when discussing the representation. In documentation of the existing Morpheus API, retain *object* where it names the actual interface. See P01.
 
 ### Identity and identifier
 
@@ -130,7 +130,7 @@ flowchart LR
 
 ### Entity equivalence
 
-A question of whether entities are considered the same under a specified criterion. Identity equality, equal state and reference to the same external thing are distinct criteria. ActivePEC does not yet define a general equivalence relation across entity spaces.
+A question of whether entities are considered the same under a specified criterion. Identity equality, equal state and reference to the same external thing are distinct criteria. The architecture does not yet define a general equivalence relation across entity spaces.
 
 ## 5. Time, state and continuity
 
@@ -206,7 +206,7 @@ An agreed structural constraint applied at specified interaction boundaries. Its
 
 ### Ontology and semantics
 
-An **ontology** is an explicit account or model of concepts and their relationships within a domain. **Semantics** concerns the meaning of entities, properties and relationships. ActivePEC's ontological emphasis on identity and existence does not make it an ontology reasoner, nor does the use of identifiable entities or JSON-LD-style fields automatically establish shared semantic interpretation.
+An **ontology** is an explicit account or model of concepts and their relationships within a domain. **Semantics** concerns the meaning of entities, properties and relationships. The model's ontological emphasis on identity and existence does not make it an ontology reasoner, nor does the use of identifiable entities or JSON-LD-style fields automatically establish shared semantic interpretation.
 
 ### Validation and migration
 
@@ -314,11 +314,11 @@ The permissions and constraints under which behaviour executes, including access
 
 ### Ownership and provenance
 
-**Ownership** denotes rights or responsibilities assigned under a governance model. **Provenance** concerns evidence of origin and transformations. Neither is implied merely by possession of an identifier, a creator field or a current representation. ActivePEC has not yet defined a universal ownership or provenance model.
+**Ownership** denotes rights or responsibilities assigned under a governance model. **Provenance** concerns evidence of origin and transformations. Neither is implied merely by possession of an identifier, a creator field or a current representation. The research programme has not yet defined a universal ownership or provenance model.
 
 ## 10. Specification and evidence
 
-| Term | Meaning in ActivePEC |
+| Term | Meaning in this architecture |
 |---|---|
 | Principle | An architectural commitment guiding the model; not automatically an executable requirement. |
 | Architecture | The intentions, boundaries and relationships that organize a system. |
@@ -335,7 +335,7 @@ The permissions and constraints under which behaviour executes, including access
 | Portability | The ability to transfer entities or related artefacts between environments while preserving specified properties. |
 | Interoperability | The ability of distinct participants or implementations to interact successfully through agreed contracts. |
 
-Passing a finite suite supplies evidence of conformance within its tested scope, not proof of universal equivalence, security, performance or portability. The reported Morpheus reconstruction is an example of this methodology, not a certification of every aspect of ActivePEC. See P10 and SPEC-5 §§0, 13.
+Passing a finite suite supplies evidence of conformance within its tested scope, not proof of universal equivalence, security, performance or portability. The reported Morpheus reconstruction is an example of this methodology, not a certification of every aspect of the computational model. See P10 and SPEC-5 §§0, 13.
 
 ## 11. Distinctions worth preserving
 
@@ -376,9 +376,9 @@ The collector is active and may be automatically activated. It need not be an ag
 
 ## 13. Editorial usage
 
-Use **ActivePEC** for the initiative and **PEC** for the computational approach. Expand PEC, PES and PAES at their first use in a document. Prefer *entity space* in introductory material; introduce PES and PAES where the distinction is relevant. Use British English spellings such as *behaviour*, *modelling* and *realization* consistently with the companion documents.
+Use **Zeptosphere** for the publication and **PEC** for the computational approach. Use descriptive terms for the technology, not the publication name. Expand PEC, PES and PAES at their first use in a document. Prefer *entity space* in introductory material; introduce PES and PAES where the distinction is relevant. Use British English spellings such as *behaviour*, *modelling* and *realization* consistently with the companion documents.
 
-Prefer statements of capability to universal claims: “entities can act” rather than “all entities act”; “structure may emerge through use” rather than “schemas are obsolete”; “independent implementations have been tested” rather than “all implementations are interchangeable.” Avoid describing ActivePEC as an operating system, established industry standard, ontology reasoner or autonomous agent platform without a separately supported qualification.
+Prefer statements of capability to universal claims: “entities can act” rather than “all entities act”; “structure may emerge through use” rather than “schemas are obsolete”; “independent implementations have been tested” rather than “all implementations are interchangeable.” Avoid describing Zeptosphere as an operating system, established industry standard, ontology reasoner or autonomous agent platform without a separately supported qualification.
 
 For technical writing, preserve the existing Morpheus names and literal interface identifiers. For conceptual writing, use entity terminology. Do not silently substitute entity for object in a normative API or persisted format.
 
@@ -396,7 +396,7 @@ For technical writing, preserve the existing Morpheus names and literal interfac
 
 ## 15. Maintenance and source basis
 
-This glossary proposes a controlled vocabulary for subsequent ActivePEC documents. It should be reviewed alongside POSITIONING and PRINCIPLES. Changes that alter an architectural commitment should be recorded explicitly rather than introduced through editorial substitution. Component wire contracts remain governed by their own versioned specifications and conformance suites.
+This glossary proposes a controlled vocabulary for subsequent Zeptosphere documents. It should be reviewed alongside POSITIONING and PRINCIPLES. Changes that alter an architectural commitment should be recorded explicitly rather than introduced through editorial substitution. Component wire contracts remain governed by their own versioned specifications and conformance suites.
 
 Source basis:
 
