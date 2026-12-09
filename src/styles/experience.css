@@ -105,39 +105,7 @@ html[data-theme='light'] .xp {
   gap: 16px;
   color: var(--xp-ink);
 }
-.xp-brand-word {
-  position: relative;
-  display: inline-block;
-  font-size: 26px;
-  font-weight: 400;
-  letter-spacing: -0.04em;
-  color: var(--xp-ink);
-  line-height: 1;
-}
-.xp-brand-word::before {
-  content: '';
-  position: absolute;
-  top: -0.62em;
-  right: -0.06em;
-  width: 1.18em;
-  height: 0.72em;
-  border: 2px solid var(--xp-accent);
-  border-left-color: transparent;
-  border-bottom-color: transparent;
-  border-radius: 999px;
-  transform: rotate(11deg);
-}
-.xp-brand-word::after {
-  content: '';
-  position: absolute;
-  top: -0.48em;
-  right: 0.02em;
-  width: 0.22em;
-  height: 0.22em;
-  background: var(--xp-accent);
-  border-radius: 999px;
-  box-shadow: 0 0 16px color-mix(in srgb, var(--xp-accent) 78%, transparent);
-}
+.xp-brand { --wordmark-orbit: var(--xp-accent); }
 .xp-brand-tag {
   font: 500 13px/1.25 var(--xp-sans);
   color: var(--xp-muted);
@@ -743,6 +711,6 @@ html[data-theme='light'] .xp {
   }
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 1450px) {
   .xp-brand-tag { display: none; }
 }

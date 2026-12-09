@@ -7,6 +7,7 @@
  * This uses the real routes, marks the current one with aria-current, and keeps search and the
  * theme control, which every page in the publication shares.
  */
+import Wordmark from '../Wordmark.astro';
 import ThemeToggle from '../ThemeToggle.astro';
 import { NAV, withBase, isCurrent } from '../../lib/url';
 
@@ -21,8 +22,8 @@ const { current, nextHref, nextLabel, footerNote } = Astro.props;
 const year = new Date().getFullYear();
 ---
 <header class="xp-header">
-  <a class="xp-brand" href={withBase('/')}>
-    <span class="xp-brand-word">zeptosphere</span>
+  <a class="xp-brand" href={withBase('/')} aria-label="Zeptosphere home">
+    <Wordmark />
     <span class="xp-brand-tag">explorations in persistent entity computing</span>
   </a>
 
