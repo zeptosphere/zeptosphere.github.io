@@ -1,0 +1,317 @@
+---
+import '../../../styles/tokens.css';
+import '../../../styles/experience.css';
+import '../../../styles/experience-lab.css';
+import ExperienceShell from '../../../components/experience/ExperienceShell.astro';
+import ThemeInit from '../../../components/ThemeInit.astro';
+import { withBase } from '../../../lib/url';
+import { NODES, LINKS, MODES, byId, related } from '../../../data/atlas.mjs';
+
+const title = 'The atlas';
+const description =
+  'Eleven responsibilities an ActivePEC environment has to hold, what depends on what, and where the architecture is still open.';
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://activepec.org').href;
+
+const selectedId = 'identity';
+const selected = byId(selectedId);
+const relatedIds = new Set(related(selectedId));
+
+const centre = (node) => ({ x: node.x + node.w / 2, y: node.y + node.h / 2 });
+
+/** Elbow routing: down from the source, across, then into the destination. */
+function edgePath(from, to) {
+  const a = byId(from);
+  const b = byId(to);
+  const start = centre(a);
+  const end = centre(b);
+  if (a.y === b.y || Math.abs(start.y - end.y) < 4) {
+    return `M${start.x} ${start.y} H${end.x}`;
+  }
+  const midY = (start.y + end.y) / 2;
+  return `M${start.x} ${start.y} V${midY} H${end.x} V${end.y}`;
+}
+
+const edges = LINKS.map(([from, to]) => ({
+  from, to,
+  d: edgePath(from, to),
+  policy: from === 'governance',
+  hot: from === selectedId || to === selectedId,
+}));
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · ActivePEC</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={withBase('/assets/brand/mark.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#0b1e2a" />
+    <ThemeInit />
+  </head>
+  <body class="xp" data-base={withBase('/')}>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <ExperienceShell current="/architecture" nextHref="/architecture/" nextLabel="The architecture itself">
+      <div class="xp-hero">
+        <div>
+          <p class="eyebrow">Architecture / atlas</p>
+          <h1>The atlas.</h1>
+          <p class="xp-hero-lead">
+            Eleven responsibilities an ActivePEC environment has to hold — what depends on what, what
+            the experimental implementation already does, and what each section leaves open.
+          </p>
+          <p class="xp-note xp-hero-note">
+            Every entry links to the section of the architecture document it comes from. Nothing here
+            is a claim the document does not make.
+          </p>
+        </div>
+      </div>
+
+      <section class="atlas" aria-labelledby="atlas-title">
+        <h2 class="visually-hidden" id="atlas-title">Responsibilities and dependencies</h2>
+
+        <div class="atlas-layout">
+          <div class="atlas-map-wrap">
+            <svg class="atlas-map" viewBox="0 0 600 600" role="group" aria-label="Responsibilities and the dependencies between them">
+              <g class="atlas-edges" aria-hidden="true">
+                {edges.map((edge) => (
+                  <path class={`atlas-edge ${edge.policy ? 'policy' : ''} ${edge.hot ? 'hot' : ''}`} data-edge={`${edge.from}-${edge.to}`} d={edge.d} />
+                ))}
+              </g>
+              <g class="atlas-nodes">
+                {NODES.map((node) => (
+                  <g
+                    class={`atlas-node ${node.id === selectedId ? 'selected' : relatedIds.has(node.id) ? 'related' : 'dim'}`}
+                    data-id={node.id}
+                    role="button"
+                    tabindex="0"
+                    aria-pressed={node.id === selectedId ? 'true' : 'false'}
+                  >
+                    <rect x={node.x} y={node.y} width={node.w} height={node.h} rx="5" />
+                    <text class="atlas-name" x={node.x + node.w / 2} y={node.y + node.h / 2 - 1} text-anchor="middle" font-size={node.w < 200 ? 14 : 17} font-weight="600">{node.name}</text>
+                    <text class="atlas-sub" x={node.x + node.w / 2} y={node.y + node.h / 2 + 17} text-anchor="middle" font-size={node.w < 200 ? 10 : 12}>{node.sub}</text>
+                  </g>
+                ))}
+              </g>
+            </svg>
+          </div>
+
+          <div class="atlas-detail" data-atlas-detail>
+            <p class="xp-lab-label" data-field="principles">{selected.principles} · {selected.name}</p>
+            <h3 data-field="name">{selected.name}</h3>
+            <p data-field="purpose">{selected.purpose}</p>
+            <dl>
+              <dt>In the baseline</dt>
+              <dd data-field="baseline">{selected.baseline}</dd>
+              <dt>Still open</dt>
+              <dd data-field="open">{selected.open}</dd>
+            </dl>
+            <p class="atlas-links">
+              <a data-field="anchor" href={withBase(selected.anchor)}>Read this section in the architecture →</a>
+            </p>
+            <p class="xp-lab-label">Connected to</p>
+            <div class="atlas-related" data-field="related">
+              {[...relatedIds].map((id) => (
+                <button type="button" data-goto={id}>{byId(id).name}</button>
+              ))}
+            </div>
+            <p class="xp-lab-foot">
+              The map shows responsibility and dependency, not data flow at runtime. Absence of an
+              arrow means the architecture does not claim a dependency.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="atlas-topologies" aria-labelledby="topology-title">
+        <p class="xp-lab-label">Deployment arrangements</p>
+        <h2 class="xp-h2" id="topology-title">One space, or several.</h2>
+
+        <div class="atlas-tabs" role="tablist" aria-label="Deployment arrangement">
+          {Object.entries(MODES).map(([key, mode], index) => (
+            <button type="button" role="tab" id={`tab-${key}`} aria-controls={`panel-${key}`} aria-selected={index === 0 ? 'true' : 'false'} data-mode={key}>
+              {mode.title}
+            </button>
+          ))}
+        </div>
+
+        {Object.entries(MODES).map(([key, mode], index) => (
+          <div class="atlas-panel" role="tabpanel" id={`panel-${key}`} aria-labelledby={`tab-${key}`} hidden={index !== 0}>
+            <p class={`atlas-badge ${mode.label === 'Baseline' ? 'baseline' : 'proposed'}`}>{mode.label}</p>
+            <svg viewBox="0 0 700 245" role="img" aria-label={mode.title}>
+              {key === 'single' && (
+                <g>
+                  <rect x="220" y="10" width="260" height="45" rx="7" class="tp-box"/>
+                  <text x="350" y="38" text-anchor="middle" class="tp-label">Participants</text>
+                  <path d="M350 55 V85" class="tp-line"/>
+                  <rect x="95" y="85" width="510" height="150" rx="7" class="tp-space"/>
+                  <text x="350" y="108" text-anchor="middle" class="tp-space-label">One logical space</text>
+                  <rect x="235" y="125" width="230" height="100" rx="7" class="tp-box"/>
+                  <text x="350" y="152" text-anchor="middle" class="tp-label">Entity server</text>
+                  {[306, 335, 364, 393].map((cx) => (
+                    <g><circle cx={cx} cy="185" r="10" class="tp-dot"/><circle cx={cx} cy="185" r="3" class="tp-core"/></g>
+                  ))}
+                </g>
+              )}
+              {key === 'distributed' && (
+                <g>
+                  <rect x="220" y="5" width="260" height="43" rx="7" class="tp-box"/>
+                  <text x="350" y="32" text-anchor="middle" class="tp-label">Participants</text>
+                  <path d="M350 48 V65" class="tp-line"/>
+                  <rect x="40" y="65" width="620" height="175" rx="7" class="tp-space"/>
+                  <text x="350" y="88" text-anchor="middle" class="tp-space-label">One logical space</text>
+                  <rect x="95" y="105" width="225" height="115" rx="7" class="tp-box"/>
+                  <text x="207" y="132" text-anchor="middle" class="tp-label">Server A</text>
+                  <rect x="380" y="105" width="225" height="115" rx="7" class="tp-box"/>
+                  <text x="492" y="132" text-anchor="middle" class="tp-label">Server B</text>
+                  {[160, 189, 218, 247].map((cx) => (
+                    <g><circle cx={cx} cy="175" r="10" class="tp-dot"/><circle cx={cx} cy="175" r="3" class="tp-core"/></g>
+                  ))}
+                  {[445, 474, 503, 532].map((cx) => (
+                    <g><circle cx={cx} cy="175" r="10" class="tp-dot"/><circle cx={cx} cy="175" r="3" class="tp-core"/></g>
+                  ))}
+                  <path d="M320 165 H380" class="tp-link"/>
+                </g>
+              )}
+              {key === 'federated' && (
+                <g>
+                  <rect x="20" y="25" width="295" height="205" rx="7" class="tp-space"/>
+                  <text x="167" y="48" text-anchor="middle" class="tp-space-label">Space A / authority A</text>
+                  <rect x="385" y="25" width="295" height="205" rx="7" class="tp-space"/>
+                  <text x="532" y="48" text-anchor="middle" class="tp-space-label">Space B / authority B</text>
+                  <rect x="65" y="80" width="205" height="120" rx="7" class="tp-box"/>
+                  <text x="167" y="107" text-anchor="middle" class="tp-label">Server A</text>
+                  <rect x="430" y="80" width="205" height="120" rx="7" class="tp-box"/>
+                  <text x="532" y="107" text-anchor="middle" class="tp-label">Server B</text>
+                  {[124, 153, 182, 211].map((cx) => (
+                    <g><circle cx={cx} cy="150" r="10" class="tp-dot"/><circle cx={cx} cy="150" r="3" class="tp-core"/></g>
+                  ))}
+                  {[489, 518, 547, 576].map((cx) => (
+                    <g><circle cx={cx} cy="150" r="10" class="tp-dot"/><circle cx={cx} cy="150" r="3" class="tp-core"/></g>
+                  ))}
+                  <path d="M315 140 H385" class="tp-link"/>
+                  <text x="350" y="130" text-anchor="middle" class="tp-note">negotiated</text>
+                </g>
+              )}
+            </svg>
+            <p class="atlas-desc">{mode.body}</p>
+          </div>
+        ))}
+      </section>
+    </ExperienceShell>
+
+    <script type="application/json" id="atlas-data" set:html={JSON.stringify({
+      nodes: NODES.map(({ id, name, sub, principles, anchor, purpose, baseline, open }) => ({ id, name, sub, principles, anchor, purpose, baseline, open })),
+      links: LINKS,
+    })} />
+
+    <script is:inline>
+      (() => {
+        const data = JSON.parse(document.getElementById('atlas-data').textContent);
+        const byId = (id) => data.nodes.find((node) => node.id === id);
+        const related = (id) => {
+          const set = new Set();
+          for (const [a, b] of data.links) {
+            if (a === id) set.add(b);
+            if (b === id) set.add(a);
+          }
+          return [...set];
+        };
+
+        const nodes = [...document.querySelectorAll('.atlas-node')];
+        const edges = [...document.querySelectorAll('.atlas-edge')];
+        const detail = document.querySelector('[data-atlas-detail]');
+        const field = (name) => detail.querySelector(`[data-field="${name}"]`);
+        const base = document.body.dataset.base || '/';
+
+        const choose = (id, focus) => {
+          const node = byId(id);
+          if (!node) return;
+          const kin = new Set(related(id));
+
+          nodes.forEach((element) => {
+            const active = element.dataset.id === id;
+            element.classList.toggle('selected', active);
+            element.classList.toggle('related', kin.has(element.dataset.id));
+            element.classList.toggle('dim', !active && !kin.has(element.dataset.id));
+            element.setAttribute('aria-pressed', String(active));
+          });
+          edges.forEach((edge) => {
+            edge.classList.toggle('hot', edge.dataset.edge.split('-').includes(id));
+          });
+
+          field('principles').textContent = `${node.principles} · ${node.name}`;
+          field('name').textContent = node.name;
+          field('purpose').textContent = node.purpose;
+          field('baseline').textContent = node.baseline;
+          field('open').textContent = node.open;
+          const anchor = field('anchor');
+          // node.anchor already starts with '/', so the base (which ends with '/') is trimmed.
+          anchor.setAttribute('href', base.replace(/\/$/, '') + node.anchor);
+
+          const host = field('related');
+          host.replaceChildren();
+          for (const kinId of kin) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.dataset.goto = kinId;
+            button.textContent = byId(kinId).name;
+            host.append(button);
+          }
+
+          if (focus) document.querySelector(`.atlas-node[data-id="${id}"]`)?.focus();
+        };
+
+        document.addEventListener('click', (event) => {
+          const node = event.target.closest('.atlas-node');
+          if (node) { choose(node.dataset.id); return; }
+          const jump = event.target.closest('[data-goto]');
+          if (jump) choose(jump.dataset.goto);
+        });
+
+        document.addEventListener('keydown', (event) => {
+          const node = event.target.closest('.atlas-node');
+          if (!node) return;
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            choose(node.dataset.id, true);
+          }
+        });
+
+        // Deployment tabs.
+        const tabs = [...document.querySelectorAll('[data-mode]')];
+        const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
+        tabs.forEach((tab, index) => {
+          tab.addEventListener('click', () => {
+            tabs.forEach((other, otherIndex) => {
+              other.setAttribute('aria-selected', String(otherIndex === index));
+              panels[otherIndex].hidden = otherIndex !== index;
+            });
+          });
+          tab.addEventListener('keydown', (event) => {
+            if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+            const next = (index + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+            tabs[next].focus();
+            tabs[next].click();
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    z-index: 100;
+    background: #45ddcf;
+    color: #0b1e2a;
+    padding: 12px 16px;
+    font: 500 15px/1 system-ui, sans-serif;
+  }
+  .skip-link:focus { top: 16px; }
+</style>

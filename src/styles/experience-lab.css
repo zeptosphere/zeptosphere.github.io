@@ -190,3 +190,109 @@
   .xp-field label { grid-column: 1 / -1; }
   .xp-metrics { grid-template-columns: 1fr; }
 }
+
+/* ---------- architecture atlas ---------- */
+.atlas { padding: 45px 0 20px; border-top: 1px solid var(--xp-line); }
+.atlas-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+.atlas-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: radial-gradient(ellipse at 50% 30%, var(--xp-glow), transparent 75%);
+}
+.atlas-edge { fill: none; stroke: var(--xp-line-strong); stroke-width: 1.4; }
+.atlas-edge.policy { stroke-dasharray: 5 5; }
+.atlas-edge.hot { stroke: var(--xp-accent); stroke-width: 2; }
+
+.atlas-node { cursor: pointer; }
+.atlas-node rect {
+  fill: var(--xp-panel);
+  stroke: var(--xp-line-strong);
+  stroke-width: 1.2;
+}
+.atlas-node .atlas-name { fill: var(--xp-ink); }
+.atlas-node .atlas-sub { fill: var(--xp-muted); }
+.atlas-node.related rect { stroke: var(--xp-accent); }
+.atlas-node.selected rect { fill: var(--xp-panel-2); stroke: var(--xp-accent); stroke-width: 2.2; }
+.atlas-node.dim { opacity: 0.42; }
+.atlas-node:focus-visible rect { stroke: var(--xp-accent); stroke-width: 2.2; }
+.atlas-node:focus-visible { outline: none; }
+
+.atlas-detail {
+  border: 1px solid var(--xp-line);
+  background: var(--xp-panel);
+  padding: 22px 24px;
+}
+.atlas-detail h3 { margin: 4px 0 10px; font-size: 24px; letter-spacing: -0.02em; }
+.atlas-detail p { font: 16px/1.6 var(--xp-sans); color: var(--xp-body); margin: 0 0 12px; }
+.atlas-detail dl { margin: 0 0 14px; }
+.atlas-detail dt {
+  font: 11px/1.4 var(--xp-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--xp-muted);
+  margin-top: 10px;
+}
+.atlas-detail dd { margin: 4px 0 0; font: 15px/1.6 var(--xp-sans); color: var(--xp-soft); }
+.atlas-links a { color: var(--xp-accent); text-decoration: underline; text-underline-offset: 3px; font: 14px/1.4 var(--xp-sans); }
+.atlas-related { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.atlas-related button {
+  background: transparent;
+  border: 1px solid var(--xp-line-strong);
+  color: var(--xp-body);
+  font: 13px/1 var(--xp-sans);
+  padding: 8px 10px;
+  min-height: 36px;
+  cursor: pointer;
+}
+.atlas-related button:hover { border-color: var(--xp-accent); color: var(--xp-accent); }
+
+.atlas-topologies { padding: 50px 0; border-top: 1px solid var(--xp-line); }
+.atlas-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 18px; }
+.atlas-tabs button {
+  background: transparent;
+  border: 1px solid var(--xp-line-strong);
+  color: var(--xp-muted);
+  font: 14px/1 var(--xp-sans);
+  padding: 11px 14px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.atlas-tabs button[aria-selected='true'] {
+  background: var(--xp-accent);
+  border-color: var(--xp-accent);
+  color: var(--xp-on-accent);
+  font-weight: 650;
+}
+.atlas-panel { max-width: 760px; }
+.atlas-panel svg { width: 100%; height: auto; }
+.tp-box { fill: var(--xp-panel); stroke: var(--xp-accent); stroke-width: 1.2; }
+.tp-space { fill: var(--xp-accent); fill-opacity: 0.05; stroke: var(--xp-accent); stroke-opacity: 0.5; stroke-dasharray: 5 5; }
+.tp-line, .tp-link { stroke: var(--xp-accent); stroke-width: 1.5; fill: none; }
+.tp-link { stroke-dasharray: 5 5; }
+.tp-label { fill: var(--xp-ink); font-size: 15px; font-family: var(--xp-sans); }
+.tp-space-label { fill: var(--xp-muted); font-size: 12px; font-family: var(--xp-mono); text-transform: uppercase; letter-spacing: 0.1em; }
+.tp-dot { fill: none; stroke: var(--xp-accent); }
+.tp-core { fill: var(--xp-accent); }
+.tp-note { fill: var(--xp-muted); font-size: 10px; font-family: var(--xp-mono); }
+.atlas-badge {
+  display: inline-block;
+  font: 11px/1 var(--xp-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 6px 9px;
+  margin: 0 0 12px;
+  border: 1px solid var(--xp-line-strong);
+  color: var(--xp-muted);
+}
+.atlas-badge.baseline { color: var(--xp-on-accent); background: var(--xp-accent); border-color: var(--xp-accent); }
+.atlas-desc { font: 16px/1.65 var(--xp-sans); color: var(--xp-body); max-width: 70ch; }
+
+@media (max-width: 1000px) {
+  .atlas-layout { grid-template-columns: 1fr; }
+}

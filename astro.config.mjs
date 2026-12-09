@@ -36,6 +36,7 @@ export default defineConfig({
           { label: 'System architecture', link: '/architecture/' },
           { label: 'Principles', link: '/architecture/principles/' },
           { label: 'Glossary', link: '/architecture/glossary/' },
+          { label: 'The atlas', link: '/architecture/atlas/' },
         ] },
         { label: 'Build', items: [
           { label: 'Build overview', link: '/build/' },

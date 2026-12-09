@@ -26,6 +26,7 @@ const ROUTES = [
   '/explore/research/', '/architecture/', '/architecture/principles/', '/architecture/glossary/',
   '/build/', '/build/morpheus/', '/build/morpheus/architecture/', '/build/morpheus/design/',
   '/build/morpheus/spec/5/', '/build/morpheus/conformance/', '/participate/', '/participate/about/',
+  '/architecture/atlas/',
 ];
 
 const results = [];
@@ -82,7 +83,7 @@ const page = await context.newPage();
     else if (h1s !== 1) problems.push(`${route}: ${h1s} h1 elements`);
     else if (!title || title.length < 5) problems.push(`${route}: weak title "${title}"`);
   }
-  record('AC01', 'All 23 routes render with exactly one H1', problems.length ? 'FAIL' : 'PASS',
+  record('AC01', 'All 23 content routes plus the atlas render with exactly one H1', problems.length ? 'FAIL' : 'PASS',
     problems.length ? problems.join('; ') : `${ROUTES.length} routes, one H1 each`);
 }
 
@@ -161,7 +162,7 @@ const page = await context.newPage();
 
 /* ---------------- AC06/AC07: accessibility scans, both themes ---------------- */
 {
-  const samplePages = ['/', '/start/entities/', '/start/manifesto/', '/explore/notes/', '/architecture/', '/build/morpheus/spec/5/'];
+  const samplePages = ['/', '/start/entities/', '/start/manifesto/', '/architecture/atlas/', '/architecture/', '/build/morpheus/spec/5/'];
   const findings = [];
   for (const theme of ['light', 'dark']) {
     for (const route of samplePages) {
@@ -408,6 +409,53 @@ const page = await context.newPage();
 
   record('V05', 'Structure: edits, proposal validation, activation, release, reset', problems.length ? 'FAIL' : 'PASS',
     problems.length ? problems.join('; ') : 'violations refuse activation · one property is not enough · release and reset behave');
+}
+
+/* ---------------- V06: the architecture atlas ---------------- */
+{
+  const problems = [];
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto(ORIGIN + '/architecture/atlas/', { waitUntil: 'networkidle' });
+
+  const detailName = () => page.locator('[data-atlas-detail] [data-field="name"]').textContent();
+
+  if ((await page.locator('.atlas-node').count()) !== 11) problems.push('the map does not show eleven responsibilities');
+  if ((await detailName()) !== 'Persistent entities') problems.push('the map does not open on the entity model');
+
+  // Selecting by pointer updates the panel and the highlighted dependencies.
+  await page.locator('.atlas-node[data-id="execution"]').click();
+  if ((await detailName()) !== 'Execution') problems.push('pointer selection did not change the panel');
+  const hot = await page.locator('.atlas-edge.hot').count();
+  if (hot < 2) problems.push(`only ${hot} dependencies highlighted for Execution`);
+  if ((await page.locator('.atlas-node.related').count()) < 2) problems.push('related responsibilities are not marked');
+
+  // Selecting by keyboard.
+  await page.locator('.atlas-node[data-id="governance"]').focus();
+  await page.keyboard.press('Enter');
+  if ((await detailName()) !== 'Governance') problems.push('keyboard selection did not change the panel');
+
+  // The source link resolves, and the anchor exists on the page it points at.
+  const href = await page.locator('[data-field="anchor"]').getAttribute('href');
+  const target = new URL(href, ORIGIN);
+  const anchorId = target.hash.slice(1);
+  const response = await context.request.get(target.origin + target.pathname);
+  if (response.status() !== 200) problems.push(`source link ${target.pathname} -> ${response.status()}`);
+  else if (!(await response.text()).includes(`id="${anchorId}"`)) problems.push(`source link anchor #${anchorId} is missing`);
+
+  // Three deployment views, one shown at a time, labelled baseline or proposed.
+  const tabs = page.locator('.atlas-tabs [role="tab"]');
+  if ((await tabs.count()) !== 3) problems.push('the atlas does not offer three deployment views');
+  const labels = await page.locator('.atlas-badge').allTextContents();
+  if (!labels.some((text) => /baseline/i.test(text))) problems.push('no view is labelled as the baseline');
+  if (labels.filter((text) => /proposed/i.test(text)).length < 2) problems.push('proposed views are not labelled as proposed');
+
+  await tabs.nth(1).click();
+  if (!(await page.locator('#panel-distributed').isVisible())) problems.push('the second view did not open');
+  if (await page.locator('#panel-single').isVisible()) problems.push('the first view stayed visible');
+  if ((await tabs.nth(1).getAttribute('aria-selected')) !== 'true') problems.push('tab state not updated');
+
+  record('V06', 'Atlas: selection, dependency highlighting, three views, source links', problems.length ? 'FAIL' : 'PASS',
+    problems.length ? problems.join('; ') : '11 responsibilities · pointer and keyboard selection · dependencies highlighted · source anchors resolve · baseline and two proposed views');
 }
 
 /* ---------------- AC11: search finds the required terms ---------------- */

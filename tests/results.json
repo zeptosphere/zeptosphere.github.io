@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-12-09T16:02:24.538Z",
+  "generatedAt": "2026-12-09T16:16:52.790Z",
   "counts": {
-    "PASS": 15
+    "PASS": 16
   },
   "results": [
     {
       "id": "AC01",
-      "name": "All 23 routes render with exactly one H1",
+      "name": "All 23 content routes plus the atlas render with exactly one H1",
       "status": "PASS",
-      "detail": "23 routes, one H1 each"
+      "detail": "24 routes, one H1 each"
     },
     {
       "id": "AC04",
       "name": "Internal links, anchors and assets resolve",
       "status": "PASS",
-      "detail": "23 pages crawled, no broken targets"
+      "detail": "24 pages crawled, no broken targets"
     },
     {
       "id": "AC05",
       "name": "No page-wide horizontal overflow at five widths",
       "status": "PASS",
-      "detail": "115 page/width combinations"
+      "detail": "120 page/width combinations"
     },
     {
       "id": "AC06",
@@ -63,6 +63,12 @@
       "name": "Structure: edits, proposal validation, activation, release, reset",
       "status": "PASS",
       "detail": "violations refuse activation · one property is not enough · release and reset behave"
+    },
+    {
+      "id": "V06",
+      "name": "Atlas: selection, dependency highlighting, three views, source links",
+      "status": "PASS",
+      "detail": "11 responsibilities · pointer and keyboard selection · dependencies highlighted · source anchors resolve · baseline and two proposed views"
     },
     {
       "id": "AC11",
