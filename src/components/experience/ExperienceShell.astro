@@ -1,0 +1,55 @@
+---
+/**
+ * The experience shell: brand, the full five-destination navigation, search, theme control,
+ * and the footer with the next step in the reading sequence.
+ *
+ * The prototypes' navigation is illustrative — three items, two of them anchors on the same page.
+ * This uses the real routes, marks the current one with aria-current, and keeps search and the
+ * theme control, which every page in the publication shares.
+ */
+import ThemeToggle from '../ThemeToggle.astro';
+import { NAV, withBase, isCurrent } from '../../lib/url';
+
+interface Props {
+  current?: string;
+  nextHref?: string;
+  nextLabel?: string;
+  footerNote?: string;
+}
+
+const { current, nextHref, nextLabel, footerNote } = Astro.props;
+const year = new Date().getFullYear();
+---
+<header class="xp-header">
+  <a class="xp-brand" href={withBase('/')} aria-label="ActivePEC home">Active<span>PEC</span></a>
+
+  <nav class="xp-nav" aria-label="Primary">
+    {NAV.map((item) => (
+      <a href={withBase(item.href)} aria-current={isCurrent(current, item.href) ? 'page' : undefined}>
+        {item.label}
+      </a>
+    ))}
+  </nav>
+
+  <div class="xp-utilities">
+    <a href={withBase('/search/')} aria-label="Search this site">Search</a>
+    <ThemeToggle />
+  </div>
+</header>
+
+<main class="xp-main" id="main">
+  <slot />
+</main>
+
+<footer class="xp-footer">
+  <div>
+    <b>ActivePEC</b> · Active Persistent Entity Computing
+  </div>
+  {nextHref && nextLabel && (
+    <a class="xp-next" href={withBase(nextHref)}>{nextLabel} →</a>
+  )}
+  <p class="xp-note">
+    {footerNote ?? 'An open technology initiative. Draft publication; not released.'}
+    {' '}© {year} ActivePEC.
+  </p>
+</footer>

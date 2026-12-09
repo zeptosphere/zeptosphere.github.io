@@ -1,0 +1,131 @@
+---
+/**
+ * Identity lab — a local simulation of one entity across changing state and applications.
+ *
+ * Four controls, one invariant: the identifier never changes. Everything the reader can do is in
+ * the browser; there is no server, no network call and nothing to install.
+ *
+ * The drawing is static markup — one spoke per possible property, shown or hidden by the script —
+ * so the page reads without JavaScript (the first state is the HTML default) and the script has no
+ * HTML to construct from strings.
+ */
+const properties = [
+  { key: 'title', value: 'A summer walk' },
+  { key: 'date', value: '21 June' },
+  { key: 'route', value: 'Forest trail' },
+  { key: 'distance', value: '6 km' },
+  { key: 'status', value: 'Planned' },
+];
+const applications = ['Notebook', 'Map', 'Planning assistant'];
+
+const cx = 240;
+const cy = 174;
+
+const spokes = properties.map((_, index) => {
+  const angle = index * 2.4 - 1.6;
+  const x = Math.round((cx + 61 * Math.cos(angle)) * 10) / 10;
+  const y = Math.round((cy + 61 * Math.sin(angle)) * 10) / 10;
+  return { index, x, y };
+});
+---
+<section class="xp-lab" data-identity-lab aria-labelledby="identity-lab-title">
+  <p class="xp-lab-label">Interactive study / 01</p>
+  <h2 class="xp-h2" id="identity-lab-title">Change everything but the identity.</h2>
+  <p class="xp-hero-lead">
+    Follow a note as it gains information and moves between applications. The identifier does not move.
+  </p>
+
+  <div class="xp-lab-grid">
+    <div class="xp-lab-stage">
+      <svg viewBox="0 0 480 300" role="img" aria-label="One entity, N-001, at the centre of its current state and the application that is connected to it">
+        <circle cx={cx} cy={cy} r="89" fill="none" stroke="var(--xp-accent)" stroke-opacity=".55"/>
+        <circle cx={cx} cy={cy} r="9" fill="var(--xp-node)"/>
+
+        <g data-viz="connected">
+          <rect x="160" y="8" width="160" height="42" rx="4" fill="var(--xp-panel-2)" stroke="var(--xp-accent)"/>
+          <text data-viz="app" x={cx} y="34" text-anchor="middle" fill="var(--xp-ink)" font-size="14">{applications[0]}</text>
+          <path d={`M${cx} 50 V85`} stroke="var(--xp-accent)" stroke-dasharray="4 5"/>
+        </g>
+        <text data-viz="offline" x={cx} y="34" text-anchor="middle" fill="var(--xp-muted)" font-size="14">Application disconnected</text>
+
+        {spokes.map((spoke) => (
+          <g class="viz-spoke" data-index={spoke.index}>
+            <path d={`M${cx} ${cy} L${spoke.x} ${spoke.y}`} stroke="var(--xp-accent)" stroke-opacity=".5"/>
+            <rect x={spoke.x - 6} y={spoke.y - 6} width="12" height="12" fill="var(--xp-panel-2)" stroke="var(--xp-accent)"/>
+          </g>
+        ))}
+
+        <text x={cx} y="290" text-anchor="middle" fill="var(--xp-muted)" font-family="var(--xp-mono)" font-size="12">N-001 / IDENTITY UNCHANGED</text>
+      </svg>
+    </div>
+
+    <div>
+      <div class="xp-controls">
+        <button type="button" data-act="add">Add information</button>
+        <button type="button" data-act="switch">Switch application</button>
+        <button type="button" data-act="disconnect">Disconnect</button>
+        <button type="button" data-act="reset">Reset</button>
+      </div>
+      <pre class="xp-record" data-viz="record" aria-live="polite" aria-atomic="true"></pre>
+      <p class="xp-note">Conceptual simulation in your browser. No server, no AI connection, nothing stored.</p>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .viz-spoke { display: none; }
+  .viz-spoke.is-on { display: inline; }
+  [data-viz='offline'] { display: none; }
+  .xp-lab-stage[data-connected='false'] [data-viz='connected'] { display: none; }
+  .xp-lab-stage[data-connected='false'] [data-viz='offline'] { display: inline; }
+</style>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-identity-lab]');
+    if (!root) return;
+    const stage = root.querySelector('.xp-lab-stage');
+    const record = root.querySelector('[data-viz="record"]');
+    const appLabel = root.querySelector('[data-viz="app"]');
+    const spokes = [...root.querySelectorAll('.viz-spoke')];
+    const add = root.querySelector('[data-act="add"]');
+    const disconnect = root.querySelector('[data-act="disconnect"]');
+
+    const properties = [
+      ['title', 'A summer walk'],
+      ['date', '21 June'],
+      ['route', 'Forest trail'],
+      ['distance', '6 km'],
+      ['status', 'Planned'],
+    ];
+    const applications = ['Notebook', 'Map', 'Planning assistant'];
+
+    let fields = 1;
+    let app = 0;
+    let version = 1;
+    let connected = true;
+
+    const draw = () => {
+      spokes.forEach((spoke, index) => spoke.classList.toggle('is-on', index < fields));
+      stage.dataset.connected = String(connected);
+      appLabel.textContent = applications[app];
+      add.disabled = fields === properties.length || !connected;
+      disconnect.textContent = connected ? 'Disconnect' : 'Reconnect';
+      const state = Object.fromEntries(properties.slice(0, fields));
+      record.textContent = JSON.stringify({ id: 'N-001', version, ...state }, null, 2);
+    };
+
+    add.addEventListener('click', () => { fields += 1; version += 1; draw(); });
+    root.querySelector('[data-act="switch"]').addEventListener('click', () => {
+      app = (app + 1) % applications.length;
+      connected = true;
+      draw();
+    });
+    disconnect.addEventListener('click', () => { connected = !connected; draw(); });
+    root.querySelector('[data-act="reset"]').addEventListener('click', () => {
+      fields = 1; app = 0; version = 1; connected = true; draw();
+    });
+
+    draw();
+  })();
+</script>

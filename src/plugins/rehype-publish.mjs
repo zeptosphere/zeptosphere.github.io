@@ -126,3 +126,73 @@ export default function rehypePublish(options = {}) {
     walk(tree, null);
   };
 }
+
+
+/**
+ * Cut an article into chapters, from its own headings.
+ *
+ * A page opts in with `experience: chapters` in its frontmatter. Everything before the first H2
+ * becomes the lede; each H2 and what follows it becomes a section with a numbered label. The
+ * transform is structural only — no sentence is added, removed or reordered — so the Markdown
+ * source stays the single authority and a heading added there appears as a chapter here.
+ */
+export function rehypeChapters() {
+  return (tree, file) => {
+    const frontmatter = file?.data?.astro?.frontmatter || {};
+    if (frontmatter.experience !== 'chapters') return;
+
+    const label = frontmatter.chapterLabel || 'Chapter';
+    const children = tree.children || [];
+    const firstHeading = children.findIndex(
+      (node) => node.type === 'element' && node.tagName === 'h2'
+    );
+    if (firstHeading === -1) return;
+
+    const lede = children.slice(0, firstHeading);
+    const rest = children.slice(firstHeading);
+    const groups = [];
+    let current = null;
+    for (const node of rest) {
+      if (node.type === 'element' && node.tagName === 'h2') {
+        if (current) groups.push(current);
+        current = { heading: node, body: [] };
+      } else if (current) {
+        current.body.push(node);
+      }
+    }
+    if (current) groups.push(current);
+
+    const output = [];
+    if (lede.some((node) => node.type !== 'text' || String(node.value || '').trim())) {
+      output.push({
+        type: 'element',
+        tagName: 'div',
+        properties: { class: ['xp-lede'] },
+        children: lede,
+      });
+    }
+    output.push({ type: 'comment', value: 'xp-lab' });
+    groups.forEach((group, index) => {
+      output.push({
+        type: 'element',
+        tagName: 'section',
+        properties: { class: ['xp-chapter'], id: `chapter-${index + 1}` },
+        children: [
+          {
+            type: 'element',
+            tagName: 'p',
+            properties: { class: ['xp-chapter-num'] },
+            children: [{ type: 'text', value: `${String(index + 1).padStart(2, '0')} / ${label}` }],
+          },
+          {
+            type: 'element',
+            tagName: 'div',
+            properties: { class: ['xp-chapter-body'] },
+            children: [group.heading, ...group.body],
+          },
+        ],
+      });
+    });
+    tree.children = output;
+  };
+}

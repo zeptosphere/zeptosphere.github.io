@@ -1,0 +1,96 @@
+---
+/**
+ * The experience layout: one designed page — hero, optional lede, optional lab, article body,
+ * footer with the next step.
+ *
+ * The article body is the generated Markdown, untouched. Chapters are cut from it by the rehype
+ * pass that runs over pages carrying `experience: chapters`, so a heading added to the source
+ * appears as a chapter without anyone maintaining a second copy of the text.
+ */
+import '../styles/tokens.css';
+import '../styles/experience.css';
+import ExperienceShell from '../components/experience/ExperienceShell.astro';
+import EntityField from '../components/experience/EntityField.astro';
+import ThemeInit from '../components/ThemeInit.astro';
+import { withBase } from '../lib/url';
+
+interface Props {
+  title: string;
+  description?: string;
+  section?: string;
+  eyebrow?: string;
+  lead?: string;
+  heroNote?: string;
+  art?: 'space' | 'identity' | false;
+  nextHref?: string | null;
+  nextLabel?: string | null;
+  footerNote?: string;
+  status?: string;
+}
+
+const source = (Astro.props as any).frontmatter ?? Astro.props;
+const {
+  title, description, section, eyebrow, lead, heroNote,
+  art = 'identity', nextHref, nextLabel, footerNote,
+} = source as Record<string, any>;
+
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site ?? 'https://activepec.org').href;
+const heading = title.length > 28 ? title : title;
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · ActivePEC</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={withBase('/assets/brand/mark.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#0b1e2a" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: title,
+      description,
+      isPartOf: { '@type': 'WebSite', name: 'ActivePEC', url: 'https://activepec.org/' },
+    })} />
+    <ThemeInit />
+  </head>
+  <body class="xp">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <ExperienceShell current={path} nextHref={nextHref ?? undefined} nextLabel={nextLabel ?? undefined} footerNote={footerNote}>
+      <div class="xp-hero">
+        <div>
+          <p class="eyebrow">{eyebrow ?? section ?? 'ActivePEC'}</p>
+          <h1>{title}</h1>
+          {lead && <p class="xp-hero-lead">{lead}</p>}
+          {heroNote && <p class="xp-note xp-hero-note">{heroNote}</p>}
+        </div>
+        {art !== false && (
+          <div class="xp-hero-art">
+            <EntityField variant={art} />
+          </div>
+        )}
+      </div>
+
+      <div class="xp-article">
+        <slot />
+      </div>
+    </ExperienceShell>
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    z-index: 100;
+    background: #45ddcf;
+    color: #0b1e2a;
+    padding: 12px 16px;
+    font: 500 15px/1 system-ui, sans-serif;
+  }
+  .skip-link:focus { top: 16px; }
+</style>

@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-09T13:58:00.751Z",
+  "generatedAt": "2026-12-09T15:32:48.801Z",
   "counts": {
-    "PASS": 11
+    "PASS": 13
   },
   "results": [
     {
@@ -39,6 +39,18 @@
       "name": "The theme choice survives moving between templates",
       "status": "PASS",
       "detail": "dark chosen on /build/ holds on /architecture/; light chosen there holds on /start/manifesto/; Auto clears the key"
+    },
+    {
+      "id": "V03",
+      "name": "Identity lab: state changes, identity does not; reset restores",
+      "status": "PASS",
+      "detail": "add · switch · disconnect · reset behave; id N-001 constant throughout"
+    },
+    {
+      "id": "V07",
+      "name": "Motion can be paused; reduced motion removes it and the control",
+      "status": "PASS",
+      "detail": "pause and resume change animation-play-state; prefers-reduced-motion stops it and hides the control"
     },
     {
       "id": "AC11",

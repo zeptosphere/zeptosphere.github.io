@@ -161,7 +161,7 @@ const page = await context.newPage();
 
 /* ---------------- AC06/AC07: accessibility scans, both themes ---------------- */
 {
-  const samplePages = ['/', '/start/manifesto/', '/explore/notes/', '/architecture/', '/build/morpheus/spec/5/', '/participate/'];
+  const samplePages = ['/', '/start/entities/', '/start/manifesto/', '/explore/notes/', '/architecture/', '/build/morpheus/spec/5/'];
   const findings = [];
   for (const theme of ['light', 'dark']) {
     for (const route of samplePages) {
@@ -244,6 +244,84 @@ const page = await context.newPage();
   await page.evaluate(() => localStorage.removeItem('starlight-theme'));
   record('AC06t', 'The theme choice survives moving between templates', problems.length ? 'FAIL' : 'PASS',
     problems.length ? problems.join('; ') : 'dark chosen on /build/ holds on /architecture/; light chosen there holds on /start/manifesto/; Auto clears the key');
+}
+
+/* ---------------- V03: the identity lab ---------------- */
+{
+  const problems = [];
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(ORIGIN + '/start/entities/', { waitUntil: 'networkidle' });
+
+  const read = async () => JSON.parse(await page.locator('[data-viz="record"]').innerText());
+
+  let state = await read();
+  if (state.id !== 'N-001' || state.version !== 1) problems.push(`initial state ${JSON.stringify(state)}`);
+  if (!('title' in state) || Object.keys(state).length !== 3) problems.push('initial record is not one property');
+
+  await page.locator('[data-act="add"]').click();
+  state = await read();
+  if (state.version !== 2) problems.push(`version after add is ${state.version}`);
+  if (!('date' in state)) problems.push('add did not append the next property');
+  if (state.id !== 'N-001') problems.push('the identifier changed when state changed');
+
+  await page.locator('[data-act="switch"]').click();
+  const appName = (await page.locator('[data-viz="app"]').textContent()).trim();
+  if (appName !== 'Map') problems.push(`switch application gave "${appName}"`);
+  if ((await read()).id !== 'N-001') problems.push('the identifier changed when the application changed');
+
+  await page.locator('[data-act="disconnect"]').click();
+  const disconnected = await page.locator('.xp-lab-stage').getAttribute('data-connected');
+  if (disconnected !== 'false') problems.push('disconnect did not change the stage');
+  if (!(await page.locator('[data-act="add"]').isDisabled())) problems.push('add stays enabled while disconnected');
+  if ((await page.locator('[data-act="disconnect"]').innerText()) !== 'Reconnect') problems.push('control does not offer reconnection');
+
+  await page.locator('[data-act="reset"]').click();
+  state = await read();
+  if (state.version !== 1 || Object.keys(state).length !== 3) problems.push(`reset left ${JSON.stringify(state)}`);
+  if ((await page.locator('[data-viz="app"]').textContent()).trim() !== 'Notebook') problems.push('reset did not restore the first application');
+
+  record('V03', 'Identity lab: state changes, identity does not; reset restores', problems.length ? 'FAIL' : 'PASS',
+    problems.length ? problems.join('; ') : 'add · switch · disconnect · reset behave; id N-001 constant throughout');
+}
+
+/* ---------------- V07: motion control and reduced-motion ---------------- */
+{
+  const problems = [];
+  await page.goto(ORIGIN + '/', { waitUntil: 'networkidle' });
+  const signals = await page.locator('#field .signal').count();
+  if (signals === 0) problems.push('the field has no animated signals');
+
+  const before = await page.evaluate(() => getComputedStyle(document.querySelector('#field .signal')).animationPlayState);
+  if (before !== 'running') problems.push(`signals are "${before}" before pausing`);
+
+  await page.locator('#motion').click();
+  const after = await page.evaluate(() => getComputedStyle(document.querySelector('#field .signal')).animationPlayState);
+  if (after !== 'paused') problems.push(`signals are "${after}" after pausing`);
+  if ((await page.locator('#motion').getAttribute('aria-pressed')) !== 'true') problems.push('pause button does not report pressed');
+
+  await page.locator('#motion').click();
+  const resumed = await page.evaluate(() => getComputedStyle(document.querySelector('#field .signal')).animationPlayState);
+  if (resumed !== 'running') problems.push(`signals are "${resumed}" after resuming`);
+
+  // With reduced motion requested up front, the animation is off and the control is not offered.
+  const reduced = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1280, height: 900 } });
+  const quiet = await reduced.newPage();
+  await quiet.goto(ORIGIN + '/', { waitUntil: 'networkidle' });
+  const still = await quiet.evaluate(() => {
+    const signal = document.querySelector('#field .signal');
+    const button = document.getElementById('motion');
+    return {
+      state: signal ? getComputedStyle(signal).animationPlayState : 'missing',
+      name: signal ? getComputedStyle(signal).animationName : 'missing',
+      hidden: button ? button.hidden : false,
+    };
+  });
+  if (still.name !== 'none') problems.push(`reduced motion still animates (${still.name})`);
+  if (!still.hidden) problems.push('pause control is offered when there is nothing to pause');
+  await reduced.close();
+
+  record('V07', 'Motion can be paused; reduced motion removes it and the control', problems.length ? 'FAIL' : 'PASS',
+    problems.length ? problems.join('; ') : 'pause and resume change animation-play-state; prefers-reduced-motion stops it and hides the control');
 }
 
 /* ---------------- AC11: search finds the required terms ---------------- */
@@ -354,7 +432,7 @@ const page = await context.newPage();
 /* ---------------- screenshots: three widths, two themes ---------------- */
 {
   const shots = [
-    ['/', 'home'], ['/start/manifesto/', 'manifesto'], ['/explore/notes/', 'notes'],
+    ['/', 'home'], ['/start/entities/', 'identity'], ['/start/manifesto/', 'manifesto'], ['/explore/notes/', 'notes'],
     ['/architecture/', 'architecture'], ['/build/morpheus/spec/5/', 'spec5'], ['/search/', 'search'],
   ];
   for (const [route, name] of shots) {

@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
-import rehypePublish from './src/plugins/rehype-publish.mjs';
+import rehypePublish, { rehypeChapters } from './src/plugins/rehype-publish.mjs';
 import remarkMermaidStatic from './src/plugins/remark-mermaid-static.mjs';
 
 const base = process.env.SITE_BASE || '/';
@@ -17,7 +17,7 @@ export default defineConfig({
   build: { format: 'directory' },
   markdown: {
     remarkPlugins: [[remarkMermaidStatic, { base }]],
-    rehypePlugins: [[rehypePublish, { base }]],
+    rehypePlugins: [[rehypePublish, { base }], [rehypeChapters, {}]],
   },
   integrations: [
     starlight({

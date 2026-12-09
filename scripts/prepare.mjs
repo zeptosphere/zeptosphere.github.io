@@ -90,6 +90,35 @@ const SEQUENCE = {
   Participate: ['/participate/', '/participate/about/'],
 };
 
+
+/**
+ * Routes with a designed experience of their own. Everything not listed here still uses the
+ * editorial layout; stage 6 migrates the rest. The registry lives here, outside the generated
+ * trees, so a clean build cannot remove it.
+ */
+const EXPERIENCE = {
+  '/start/entities/': {
+    layout: 'src/layouts/ExperienceIdentity.astro',
+    experience: 'chapters',
+    chapterLabel: 'Identity',
+    eyebrow: 'Start here / 02 — Identity',
+    heroNote: 'A 4-minute exploration of persistent identity.',
+    art: 'identity',
+    takeLead: true,
+  },
+};
+
+/**
+ * The prototype puts the opening question in the hero. It is the first paragraph of the source and
+ * is lifted out of the body rather than written twice; if the source does not start with an italic
+ * question, nothing is lifted and the hero simply has no lead.
+ */
+function takeLead(body) {
+  const match = body.match(/^\s*\*([^*]+)\*\s*\n/);
+  if (!match) return { lead: null, body };
+  return { lead: match[1].trim(), body: body.slice(match[0].length).replace(/^\n+/, '') };
+}
+
 /** Descriptions for pages whose source carries none. Written from the page itself. */
 const DESCRIPTIONS = {
   '/start/': 'A guided reading sequence through ActivePEC, from the manifesto to the architecture.',
@@ -276,8 +305,18 @@ async function main() {
     } else {
       const target = path.join(ROOT, 'src/pages', route.slice(1), 'index.md');
       await mkdir(path.dirname(target), { recursive: true });
-      const depth = route.slice(1).split('/').filter(Boolean).length;
-      const layout = path.relative(path.dirname(target), path.join(ROOT, 'src/layouts/Editorial.astro'));
+      const experience = EXPERIENCE[route];
+      let pageBody = cleanBody;
+      let lead = null;
+      if (experience?.takeLead) {
+        const taken = takeLead(pageBody);
+        lead = taken.lead;
+        pageBody = taken.body;
+      }
+      const layout = path.relative(
+        path.dirname(target),
+        path.join(ROOT, experience?.layout ?? 'src/layouts/Editorial.astro')
+      );
       const section = EDITORIAL[route].section;
       const sequence = SEQUENCE[section];
       const index = sequence.indexOf(route);
@@ -290,6 +329,14 @@ async function main() {
         `description: ${JSON.stringify(description)}`,
         `section: ${JSON.stringify(section)}`,
         `status: ${JSON.stringify(data.status || 'draft')}`,
+        ...(experience ? [
+          `experience: ${JSON.stringify(experience.experience)}`,
+          `chapterLabel: ${JSON.stringify(experience.chapterLabel)}`,
+          `eyebrow: ${JSON.stringify(experience.eyebrow)}`,
+          experience.heroNote ? `heroNote: ${JSON.stringify(experience.heroNote)}` : null,
+          experience.art ? `art: ${JSON.stringify(experience.art)}` : null,
+          lead ? `lead: ${JSON.stringify(lead)}` : null,
+        ].filter(Boolean) : []),
         prev ? `prevHref: ${JSON.stringify(prev)}` : 'prevHref: null',
         prev ? `prevLabel: ${JSON.stringify(titles[prev] || prev)}` : 'prevLabel: null',
         next ? `nextHref: ${JSON.stringify(next)}` : 'nextHref: null',
@@ -297,7 +344,7 @@ async function main() {
         '---',
         '',
       ].join('\n');
-      await writeFile(target, front + cleanBody);
+      await writeFile(target, front + pageBody);
       written.push({ route, kind: 'editorial', source: sourceFile, title });
     }
   }

@@ -1,0 +1,78 @@
+---
+/**
+ * The four small drawings that head the portal tiles — one per route.
+ *
+ * Each is the prototype's motif rebuilt from its own construction rule: three moments on a time
+ * line, one entity with six satellites, a cloud of separate properties, and a band of entities
+ * under a row of participants.
+ */
+interface Props { kind: 'identity' | 'behaviour' | 'emergence' | 'architecture'; label: string }
+const { kind, label } = Astro.props;
+const round = (n: number) => Math.round(n * 10) / 10;
+---
+<svg viewBox="0 0 240 210" role="img" aria-label={label} xmlns="http://www.w3.org/2000/svg">
+  {kind === 'identity' && (
+    <g>
+      {[43, 120, 197].map((x, index) => (
+        <g>
+          <circle cx={x} cy="93" r="30" fill="none" stroke="var(--xp-accent)" opacity="0.6"/>
+          <circle cx={x} cy="93" r="5" fill="var(--xp-accent-soft)"/>
+          {Array.from({ length: index + 1 }, (_, dot) => {
+            const angle = -1.2 + dot * 1.1;
+            return `<circle cx="${round(x + 20 * Math.cos(angle))}" cy="${round(93 + 20 * Math.sin(angle))}" r="3" fill="var(--xp-accent-soft)"/>`;
+          }).join('')}
+        </g>
+      ))}
+      <path d="M15 150 L225 150" stroke="var(--xp-accent)" opacity=".55" fill="none"/>
+      <text x="120" y="174" text-anchor="middle" fill="var(--xp-muted)" font-size="11">Time</text>
+    </g>
+  )}
+
+  {kind === 'behaviour' && (
+    <g>
+      <circle cx="120" cy="105" r="52" fill="none" stroke="var(--xp-accent)" opacity="0.6"/>
+      <circle cx="120" cy="105" r="7" fill="var(--xp-accent-soft)"/>
+      {[0, 60, 120, 180, 240, 300].map((angle) => {
+        const radians = (angle * Math.PI) / 180;
+        const x = round(120 + 84 * Math.cos(radians));
+        const y = round(105 + 84 * Math.sin(radians));
+        return `<path d="M120 105 L${x} ${y}" stroke="var(--xp-accent)" opacity=".55" fill="none" class="signal"/>
+<circle cx="${x}" cy="${y}" r="9" fill="none" stroke="var(--xp-accent)" opacity="0.6"/>
+<circle cx="${x}" cy="${y}" r="2" fill="var(--xp-accent-soft)"/>`;
+      }).join('')}
+    </g>
+  )}
+
+  {kind === 'emergence' && (
+    <g>
+      {Array.from({ length: 70 }, (_, index) => {
+        const angle = index * 2.399963;
+        const radius = 4 * Math.sqrt(index) + 2;
+        return `<circle cx="${round(120 + radius * Math.cos(angle))}" cy="${round(105 + radius * Math.sin(angle))}" r="2" fill="var(--xp-accent-soft)"/>`;
+      }).join('')}
+      <circle cx="120" cy="105" r="91" fill="none" stroke="var(--xp-accent)" opacity="0.2"/>
+    </g>
+  )}
+
+  {kind === 'architecture' && (
+    <g>
+      {[46, 120, 194].map((x) => (
+        <g>
+          <rect x={x - 27} y="20" width="54" height="27" rx="3" stroke="var(--xp-accent)" fill="none"/>
+          <path d={`M${x} 47 L${x} 76`} stroke="var(--xp-accent)" opacity=".55" fill="none"/>
+        </g>
+      ))}
+      <rect x="15" y="76" width="210" height="77" rx="5" stroke="var(--xp-accent)" fill="var(--xp-accent)" fill-opacity=".06"/>
+      {[45, 95, 145, 195].map((x) => (
+        <g>
+          <circle cx={x} cy="115" r="16" fill="none" stroke="var(--xp-accent)" opacity="0.6"/>
+          <circle cx={x} cy="115" r="4" fill="var(--xp-accent-soft)"/>
+        </g>
+      ))}
+      <path d="M65 153 L65 180" stroke="var(--xp-accent)" opacity=".55" fill="none"/>
+      <rect x="27" y="180" width="76" height="20" stroke="var(--xp-accent)" fill="none"/>
+      <path d="M175 153 L175 180" stroke="var(--xp-accent)" opacity=".55" fill="none"/>
+      <rect x="137" y="180" width="76" height="20" stroke="var(--xp-accent)" fill="none"/>
+    </g>
+  )}
+</svg>
