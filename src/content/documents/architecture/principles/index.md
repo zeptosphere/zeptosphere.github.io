@@ -2,6 +2,7 @@
 title: "ActivePEC — Principles"
 description: ""
 eyebrow: "Architecture / principles"
+label: "Principles"
 publicationStatus: "Proposed architectural principles"
 revision: "Draft 0.1 · 9 December 2026"
 sourceFile: "foundations/PRINCIPLES.md"

@@ -2,6 +2,7 @@
 title: "Morpheus — Architecture"
 description: ""
 eyebrow: "Build / Morpheus / component architecture"
+label: "Component architecture"
 publicationStatus: "Explanatory, non-normative"
 revision: "8 December 2026"
 sourceFile: "technical/morpheus/ARCHITECTURE.md"

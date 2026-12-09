@@ -2,6 +2,7 @@
 title: "Morpheus — Functional design"
 description: ""
 eyebrow: "Build / Morpheus / functional design"
+label: "Functional design"
 publicationStatus: "Explanatory, non-normative"
 revision: "8 December 2026"
 sourceFile: "technical/morpheus/DESIGN.md"

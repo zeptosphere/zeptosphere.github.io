@@ -2,6 +2,7 @@
 title: "ActivePEC — Glossary"
 description: ""
 eyebrow: "Architecture / glossary"
+label: "Glossary"
 publicationStatus: "Proposed canonical vocabulary"
 revision: "Draft 0.1 · 9 December 2026"
 sourceFile: "foundations/GLOSSARY.md"

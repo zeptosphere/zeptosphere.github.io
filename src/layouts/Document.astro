@@ -2,8 +2,11 @@
 /**
  * A technical document, in the publication's own layout.
  *
- * The opening is the publication's hero — eyebrow, display title, revision and status — and the
- * body is the same prose the essays use, with the document's own headings as a contents column.
+ * The opening is the Build composition, exactly: a statement on the left — eyebrow, title, the
+ * document's revision and status — and the page's own route on the right. The navigation between
+ * documents sits in a narrow column on the left, so the body below can keep the full width of the
+ * content column rather than giving half of it away to a sidebar.
+ *
  * There is no document framework here: the Markdown goes through the same pipeline as every other
  * page, so figures, tables, anchors and the deployment base behave identically.
  */
@@ -16,7 +19,6 @@ import { withBase } from '../lib/url';
 
 const { doc, headings, prev, next, siblings } = Astro.props;
 const data = doc.data;
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const downloads = {
   'technical/morpheus/Morpheus-SPEC-5.md': '/downloads/morpheus/Morpheus-SPEC-5.md',
@@ -28,10 +30,16 @@ const downloads = {
 };
 const download = data.sourceFile ? downloads[data.sourceFile] : undefined;
 
-const sections = headings.filter((heading) => heading.depth <= 3);
+const sections = headings.filter((heading) => heading.depth === 2);
 const title = data.title;
 const description = data.description || 'A technical document of the ActivePEC publication.';
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://activepec.org').href;
+
+// The documents of this section, in reading order, with this one marked.
+const groups = siblings.reduce((accumulator, item) => {
+  (accumulator[item.section] ||= []).push(item);
+  return accumulator;
+}, {});
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -49,90 +57,70 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://activepec.o
     <a class="skip-link" href="#main">Skip to content</a>
 
     <ExperienceShell current="/architecture/">
-      <div class="xp-doc-masthead">
-        <p class="eyebrow">{data.eyebrow}</p>
-        <h1>{title}</h1>
-        <div class="xp-doc-meta" data-doc-meta>
-          {data.revision && <span><b>Revision:</b> {data.revision}</span>}
-          {data.publicationStatus && <span><b>Status:</b> {data.publicationStatus}</span>}
-          {download && (
-            <span>
-              <a href={withBase(download)}>Markdown source</a>
-              <span aria-hidden="true"> · </span>
-              <a href={withBase('/downloads/morpheus/Morpheus-SPEC-5-uncertainties.json')}>Uncertainty register</a>
-            </span>
-          )}
-        </div>
-      </div>
-
-      <div class="xp-doc-layout">
-        <article class="xp-doc-body" data-doc-body>
-          <slot />
-        </article>
-
-        <aside class="xp-doc-aside" aria-label="On this page and nearby documents">
-          {sections.length > 2 && (
-            <details class="xp-doc-contents" data-contents>
-              <summary>On this page</summary>
+      <div class="xp-doc-shell">
+        <aside class="xp-doc-nav">
+          {Object.entries(groups).map(([section, items]) => (
+            <div class="xp-doc-nav-group">
+              <p class="eyebrow">{section}</p>
               <ul>
-                {sections.map((heading) => (
-                  <li class={`depth-${heading.depth}`}>
-                    <a href={`#${heading.slug}`}>{heading.text}</a>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          )}
-
-          {siblings.length > 1 && (
-            <nav class="xp-doc-siblings" aria-label={`Other documents in ${data.section}`}>
-              <p class="label">{data.section}</p>
-              <ul>
-                {siblings.map((item) => (
+                {items.map((item) => (
                   <li>
                     <a href={withBase(item.route)} aria-current={item.route === Astro.url.pathname ? 'page' : undefined}>
-                      {item.title}
+                      {item.label}
                     </a>
                   </li>
                 ))}
               </ul>
-            </nav>
-          )}
+            </div>
+          ))}
         </aside>
+
+        <div class="xp-doc-flow">
+          <div class="xp-hero">
+            <div>
+              <p class="eyebrow">{data.eyebrow}</p>
+              <h1>{title}</h1>
+              <div class="xp-doc-meta" data-doc-meta>
+                {data.revision && <span><b>Revision:</b> {data.revision}</span>}
+                {data.publicationStatus && <span><b>Status:</b> {data.publicationStatus}</span>}
+                {download && (
+                  <span>
+                    <a href={withBase(download)}>Markdown source</a>
+                    <span aria-hidden="true"> · </span>
+                    <a href={withBase('/downloads/morpheus/Morpheus-SPEC-5-uncertainties.json')}>Uncertainty register</a>
+                  </span>
+                )}
+              </div>
+            </div>
+
+            {sections.length > 2 && (
+              <nav class="xp-contents" aria-label="On this page">
+                <p class="eyebrow">On this page</p>
+                <ol>
+                  {sections.map((heading, index) => (
+                    <li>
+                      <a href={`#${heading.slug}`}>
+                        <span class="xp-contents-num">{String(index + 1).padStart(2, '0')}</span>
+                        {heading.text}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            )}
+          </div>
+
+          <article class="xp-doc-body">
+            <slot />
+          </article>
+
+          <nav class="xp-doc-next" aria-label="Document sequence">
+            {prev && <a class="prev" href={withBase(prev.route)}><span>Previous</span>{prev.title}</a>}
+            {next && <a class="next" href={withBase(next.route)}><span>Next</span>{next.title}</a>}
+          </nav>
+        </div>
       </div>
-
-      <nav class="xp-doc-next" aria-label="Document sequence">
-        {prev && <a class="prev" href={withBase(prev.route)}><span>Previous</span>{prev.title}</a>}
-        {next && <a class="next" href={withBase(next.route)}><span>Next</span>{next.title}</a>}
-      </nav>
     </ExperienceShell>
-
-    <script is:inline>
-      // The contents column marks the section the reader is in. Progressive: without it the links
-      // still work, they simply do not show position.
-      (() => {
-        const nav = document.querySelector('[data-contents]');
-        if (!nav || !('IntersectionObserver' in window)) return;
-        const links = [...nav.querySelectorAll('a')];
-        const byId = new Map(links.map((link) => [link.getAttribute('href').slice(1), link]));
-        const headings = [...document.querySelectorAll('[data-doc-body] h2, [data-doc-body] h3')]
-          .filter((heading) => byId.has(heading.id));
-        if (!headings.length) return;
-        const mark = (id) => {
-          links.forEach((link) => link.removeAttribute('aria-current'));
-          const link = byId.get(id);
-          if (link) link.setAttribute('aria-current', 'true');
-        };
-        const observer = new IntersectionObserver(
-          (entries) => {
-            const visible = entries.filter((entry) => entry.isIntersecting);
-            if (visible.length) mark(visible[0].target.id);
-          },
-          { rootMargin: '-84px 0px -70% 0px', threshold: 0 }
-        );
-        headings.forEach((heading) => observer.observe(heading));
-      })();
-    </script>
 
     <style>
       .skip-link {

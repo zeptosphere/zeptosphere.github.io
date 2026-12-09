@@ -422,6 +422,7 @@ async function main() {
         `title: ${JSON.stringify(title)}`,
         `description: ${JSON.stringify(description)}`,
         `eyebrow: ${JSON.stringify(EYEBROWS[route] || eyebrow)}`,
+        `label: ${JSON.stringify(meta.label)}`,
         `publicationStatus: ${JSON.stringify(meta.status)}`,
         `revision: ${JSON.stringify(meta.revision)}`,
         `sourceFile: ${JSON.stringify(meta.source)}`,

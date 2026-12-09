@@ -8,6 +8,7 @@ const documents = defineCollection({
     title: z.string(),
     description: z.string().optional(),
     eyebrow: z.string(),
+    label: z.string().optional(),
     publicationStatus: z.string().optional(),
     revision: z.string().optional(),
     sourceFile: z.string().optional(),

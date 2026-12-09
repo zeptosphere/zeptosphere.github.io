@@ -2,6 +2,7 @@
 title: "ActivePEC — Architecture"
 description: ""
 eyebrow: "Architecture / the system"
+label: "System architecture"
 publicationStatus: "Proposed logical architecture"
 revision: "Draft 0.1 · 9 December 2026"
 sourceFile: "foundations/ActivePEC-ARCHITECTURE.md"

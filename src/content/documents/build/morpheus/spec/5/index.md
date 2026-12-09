@@ -2,6 +2,7 @@
 title: "Morpheus — SPEC-5: server-only reconstruction contract"
 description: ""
 eyebrow: "Build / Morpheus / specification"
+label: "SPEC-5"
 publicationStatus: "Candidate contract, not a certified release"
 revision: "Baseline 8 December 2026"
 sourceFile: "technical/morpheus/Morpheus-SPEC-5.md"

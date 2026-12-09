@@ -16,6 +16,7 @@ export async function getStaticPaths() {
       id: doc.id,
       route: `/${doc.id}/`,
       title: doc.data.title,
+      label: doc.data.label || doc.data.title,
       section: doc.data.section,
       order: doc.data.order,
       doc,
@@ -28,7 +29,7 @@ export async function getStaticPaths() {
       doc: item.doc,
       siblings: items
         .filter((other) => other.section === item.section)
-        .map(({ route, title }) => ({ route, title })),
+        .map(({ route, title, label, section }) => ({ route, title, label, section })),
       prev: items[index - 1] ? { route: items[index - 1].route, title: items[index - 1].title } : null,
       next: items[index + 1] ? { route: items[index + 1].route, title: items[index + 1].title } : null,
     },
