@@ -26,3 +26,8 @@ screenshots/
 
 # Scratch capture scripts
 scripts/_*.cjs
+
+# Acceptance build outputs
+dist-a/
+dist-b/
+dist-sub/

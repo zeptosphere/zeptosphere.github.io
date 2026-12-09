@@ -23,7 +23,7 @@ const ROUTES = ['/', '/start/', '/start/manifesto/', '/start/entities/', '/start
   '/explore/reconstruction/', '/explore/research/', '/architecture/', '/architecture/principles/',
   '/architecture/glossary/', '/build/', '/build/morpheus/', '/build/morpheus/architecture/',
   '/build/morpheus/design/', '/build/morpheus/spec/5/', '/build/morpheus/conformance/',
-  '/participate/', '/participate/about/', '/search/'];
+  '/participate/', '/participate/about/', '/architecture/atlas/', '/search/'];
 
 const server = createServer(async (request, response) => {
   const requestPath = decodeURIComponent(request.url.split('?')[0]);
