@@ -9,7 +9,7 @@
     "prepare:robots": "node scripts/robots.mjs",
     "prebuild": "npm run prepare:content && npm run prepare:diagrams && npm run prepare:robots",
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/postprocess-docs.mjs",
     "build:release": "node scripts/release-check.mjs && RELEASE=1 npm run build",
     "preview": "astro preview",
     "check": "node scripts/check.mjs",

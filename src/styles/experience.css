@@ -576,6 +576,8 @@ html[data-theme='light'] .xp {
 
 /* ---------- lab ---------- */
 .xp-chapter-body { min-width: 0; overflow-x: auto; }
+.xp .table-scroll { overflow-x: auto; max-width: 100%; }
+.xp .table-scroll:focus-visible { outline: 2px solid var(--xp-accent); outline-offset: 3px; }
 .xp-lab { border-top: 1px solid var(--xp-line-strong); padding: 55px 0; }
 .xp-lab-label {
   font: 12px/1.5 var(--xp-mono);

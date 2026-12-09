@@ -24,7 +24,13 @@ export default defineConfig({
       title: 'ActivePEC',
       description: 'Active Persistent Entity Computing — computing beyond applications.',
       favicon: '/assets/brand/mark.svg',
-      components: { PageTitle: './src/components/starlight/PageTitle.astro' },
+      components: {
+        PageTitle: './src/components/starlight/PageTitle.astro',
+        SiteTitle: './src/components/starlight/SiteTitle.astro',
+        ThemeSelect: './src/components/starlight/ThemeSelect.astro',
+        Search: './src/components/starlight/Search.astro',
+        Footer: './src/components/starlight/Footer.astro',
+      },
       // Expressive Code wraps every block in a <figure> whose scrolling <pre> is not keyboard
       // reachable (WCAG 2.1.1). Plain code blocks are used instead; see DEVIATIONS.md.
       expressiveCode: false,

@@ -55,6 +55,22 @@ export default function rehypePublish(options = {}) {
           child.properties.src = withBase(String(child.properties.src));
         }
 
+        // A table wider than its column scrolls. A scrolling box that cannot be reached by keyboard
+        // fails WCAG 2.1.1 (and axe's scrollable-region-focusable), so the table is wrapped in a
+        // focusable container rather than scrolled directly.
+        if (child.type === 'element' && child.tagName === 'table') {
+          node.children[index] = {
+            type: 'element',
+            tagName: 'div',
+            properties: { class: ['table-scroll'], tabIndex: 0 },
+            children: [child],
+          };
+          // Keep walking the table itself — its rows carry the A01–A10 anchors — but not the
+          // wrapper, which would wrap the same table again.
+          walk(child, node);
+          return;
+        }
+
         // Identifier anchors (P01–P10) are inserted at the Markdown stage, in remark-mermaid-static.
         // Research questions live in a table, not in headings, so their A01–A10 anchors are set on
         // the row. Only an exact identifier counts: a cell that merely starts with P01 (a

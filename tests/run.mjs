@@ -231,8 +231,10 @@ const page = await context.newPage();
     problems.push(`technical page opened in "${afterCrossing.theme}" after choosing dark`);
   }
 
-  // Choose light there, and return to the editorial page.
-  await page.selectOption('starlight-theme-select select', 'light');
+  // Choose light there, with the same control every other page has, and return to the editorial page.
+  const technicalControl = page.locator('[data-theme-value="light"]');
+  if ((await technicalControl.count()) === 0) problems.push('the technical page has no theme control');
+  else await technicalControl.first().click();
   await page.waitForTimeout(200);
   await page.goto(ORIGIN + '/start/manifesto/', { waitUntil: 'networkidle' });
   const returning = await page.evaluate(() => ({

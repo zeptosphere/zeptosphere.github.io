@@ -1,0 +1,13 @@
+---
+/**
+ * The wordmark, in the same two-tone form as the experience header.
+ *
+ * Starlight's default is plain text in the site title; the publication's mark sets the last three
+ * letters in the accent, and that is the only difference between the two headers' brands.
+ */
+import { withBase } from '../../lib/url';
+const title = 'ActivePEC';
+---
+<a class="site-title xp-wordmark" href={withBase('/')} aria-label="ActivePEC home">
+  {title.slice(0, 6)}<span>{title.slice(6)}</span>
+</a>

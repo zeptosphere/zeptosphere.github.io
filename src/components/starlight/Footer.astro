@@ -1,0 +1,18 @@
+---
+/**
+ * The footer of a technical document: the same one the experience pages carry, with Starlight's
+ * previous/next pagination kept above it.
+ */
+import Pagination from 'virtual:starlight/components/Pagination';
+import { withBase } from '../../lib/url';
+const year = new Date().getFullYear();
+---
+<footer class="sl-flex xp-doc-footer">
+  <Pagination />
+  <div class="xp-footer">
+    <div><b>ActivePEC</b> · Active Persistent Entity Computing</div>
+    <p class="xp-note">
+      An open technology initiative. Draft publication; not released. © {year} ActivePEC.
+    </p>
+  </div>
+</footer>
