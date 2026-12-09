@@ -324,6 +324,92 @@ const page = await context.newPage();
     problems.length ? problems.join('; ') : 'pause and resume change animation-play-state; prefers-reduced-motion stops it and hides the control');
 }
 
+/* ---------------- V04: the collector ---------------- */
+{
+  const problems = [];
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto(ORIGIN + '/start/behaviour/', { waitUntil: 'networkidle' });
+
+  const lab = '[data-collector-lab]';
+  const text = async (select) => (await page.locator(`${lab} [data-viz="${select}"]`).textContent()).trim();
+  const status = () => page.locator(`${lab} [data-viz="status"]`).textContent();
+
+  if ((await text('time')) !== '09:00') problems.push(`clock starts at ${await text('time')}`);
+  if ((await text('count')) !== '0') problems.push('results do not start empty');
+
+  // A manual refresh collects; state accumulates on the entity.
+  await page.locator(`${lab} [data-act="refresh"]`).click();
+  await page.waitForTimeout(1200);
+  if ((await text('count')) !== '2') problems.push(`refresh stored ${await text('count')} results`);
+  if ((await text('runs')) !== '1') problems.push('successful refresh not counted');
+  if (!/COMPLETE/.test(await status())) problems.push('status does not report completion');
+
+  // Disconnecting removes the application, not the entity or its results.
+  await page.locator(`${lab} [data-act="disconnect"]`).click();
+  if (!(await page.locator(`${lab} [data-act="refresh"]`).isDisabled())) problems.push('refresh still offered while disconnected');
+  if ((await text('count')) !== '2') problems.push('results were lost when the application disconnected');
+
+  await page.locator(`${lab} [data-act="disconnect"]`).click();
+
+  // A failed execution leaves the stored state untouched.
+  await page.locator(`${lab} [data-act="failure"]`).click();
+  await page.locator(`${lab} [data-act="refresh"]`).click();
+  await page.waitForTimeout(1200);
+  if (!/FAILED/.test(await status())) problems.push('failure is not reported');
+  if ((await text('count')) !== '2') problems.push('a failed refresh changed the stored results');
+  await page.locator(`${lab} [data-act="failure"]`).click();
+
+  // The clock advances and the schedule activates without the application being involved.
+  await page.locator(`${lab} [data-act="advance"]`).click();
+  await page.waitForTimeout(1200);
+  if ((await text('time')) !== '10:00') problems.push(`clock is ${await text('time')} after advancing`);
+
+  await page.locator(`${lab} [data-act="reset"]`).click();
+  if ((await text('count')) !== '0' || (await text('time')) !== '09:00') problems.push('reset did not clear the study');
+
+  record('V04', 'Collector: refresh, schedule, disconnect, failure, reset', problems.length ? 'FAIL' : 'PASS',
+    problems.length ? problems.join('; ') : 'refresh collects · disconnect retains state · failure keeps results · clock advances · reset clears');
+}
+
+/* ---------------- V05: the structure workspace ---------------- */
+{
+  const problems = [];
+  await page.goto(ORIGIN + '/start/structure/', { waitUntil: 'networkidle' });
+  const lab = '[data-structure-lab]';
+  const report = () => page.locator(`${lab} [data-viz="result"]`).textContent();
+  const apply = page.locator(`${lab} [data-act="apply"]`);
+
+  if ((await page.locator(`${lab} .xp-task`).count()) !== 3) problems.push('the study does not start with three entities');
+  if (!(await apply.isEnabled())) problems.push('a conforming collection cannot be activated');
+
+  // A new property is not required yet; demanding it exposes the entities that lack it.
+  await page.locator(`${lab} .xp-require input[value="Owner"]`).check();
+  if (await apply.isEnabled()) problems.push('activation is offered while entities violate the proposal');
+  if (!/missing Owner/.test(await report())) problems.push('the report does not name the violation');
+
+  // Give one entity the property: the others still violate.
+  await page.locator(`${lab} [data-act="property"]`).selectOption('Owner');
+  await page.locator(`${lab} [data-act="add-property"]`).click();
+  if (!/E-002 · missing Owner/.test(await report())) problems.push('adding a property to one entity satisfied all of them');
+
+  // Remove the requirement again and activation becomes possible.
+  await page.locator(`${lab} .xp-require input[value="Owner"]`).uncheck();
+  if (!(await apply.isEnabled())) problems.push('removing the requirement did not clear the violation');
+
+  await apply.click();
+  if (!/Contract active/.test(await page.locator(`${lab} [data-viz="mode"]`).textContent())) problems.push('activation is not reported');
+  if (await apply.isEnabled()) problems.push('activation can be repeated');
+
+  await page.locator(`${lab} [data-act="release"]`).click();
+  if (!/Proposal only/.test(await page.locator(`${lab} [data-viz="mode"]`).textContent())) problems.push('release is not reported');
+
+  await page.locator(`${lab} [data-act="reset"]`).click();
+  if ((await page.locator(`${lab} .xp-task`).count()) !== 3) problems.push('reset did not restore the study');
+
+  record('V05', 'Structure: edits, proposal validation, activation, release, reset', problems.length ? 'FAIL' : 'PASS',
+    problems.length ? problems.join('; ') : 'violations refuse activation · one property is not enough · release and reset behave');
+}
+
 /* ---------------- AC11: search finds the required terms ---------------- */
 {
   const queries = ['ActivePEC', 'Active Persistent Entity Computing', 'entity', 'identity', 'persistence',

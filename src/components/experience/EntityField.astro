@@ -10,7 +10,7 @@
  * reads without it, but it is described because it carries the argument.
  */
 interface Props {
-  variant?: 'space' | 'identity';
+  variant?: 'space' | 'identity' | 'capability' | 'structure';
   label?: string;
 }
 
@@ -52,6 +52,23 @@ const height = space ? 490 : 420;
 const cx = space ? 300 : 260;
 const cy = space ? 245 : 210;
 
+/** Six capability nodes around a centre, connected by signals rather than by hierarchy. */
+const capabilityNodes = Array.from({ length: 6 }, (_, index) => {
+  const angle = ((-90 + index * 60) * Math.PI) / 180;
+  const x = round(cx + 140 * Math.cos(angle));
+  const y = round(cy + 140 * Math.sin(angle));
+  return `<path d="M${cx} ${cy} L${x} ${y}" stroke="var(--xp-accent)" stroke-opacity=".5" class="signal"/>
+<circle cx="${x}" cy="${y}" r="13" fill="none" stroke="var(--xp-accent)" stroke-opacity=".6"/>
+<circle cx="${x}" cy="${y}" r="3" fill="var(--xp-accent-soft)"/>`;
+}).join('\n');
+
+/** A cloud of separate properties, one dashed ring suggesting a shape found rather than imposed. */
+const structureDots = Array.from({ length: 54 }, (_, index) => {
+  const angle = index * 2.399963;
+  const radius = 6 * Math.sqrt(index) + 6;
+  return `<circle cx="${round(cx + radius * Math.cos(angle))}" cy="${round(cy + radius * Math.sin(angle))}" r="2" fill="var(--xp-accent-soft)"/>`;
+}).join('');
+
 const rings = space
   ? [55, 91, 135, 190, 228].map((r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--xp-accent)" opacity="0.14"/>`).join('')
   : [
@@ -74,10 +91,13 @@ const identitySpokes = Array.from({ length: 18 }, (_, index) => {
 <circle cx="${x}" cy="${y}" r="${2 + (index % 4)}" fill="var(--xp-accent)" opacity=".8"/>`;
 }).join('\n');
 
-const description = label
-  ?? (space
-    ? 'Conceptual constellation of related persistent entities'
-    : 'An identity at the centre of evolving state and relationships');
+const descriptions = {
+  space: 'Conceptual constellation of related persistent entities',
+  identity: 'An identity at the centre of evolving state and relationships',
+  capability: 'A capability attached to one entity, activated on demand rather than running continuously',
+  structure: 'A cloud of separate properties, with a provisional boundary around them',
+};
+const description = label ?? descriptions[variant];
 ---
 <svg
   viewBox={`0 0 ${width} ${height}`}
@@ -93,10 +113,33 @@ const description = label
   </defs>
 
   <circle cx={cx} cy={cy} r={space ? 220 : 210} fill={`url(#halo-${variant})`}/>
-  <g set:html={rings}/>
-  <g set:html={space ? spaceSatellites : identitySpokes}/>
+  {(variant === 'space' || variant === 'identity') && <g set:html={rings}/>}
+  {variant === 'space' && <g set:html={spaceSatellites}/>}
+  {variant === 'identity' && <g set:html={identitySpokes}/>}
 
   {space && <g set:html={dust(width, height, 60)}/>}
+
+  {variant === 'capability' && (
+    <g>
+      <g set:html={capabilityNodes}/>
+      <path d={`M${cx} ${cy} l16 16 -16 16 -16 -16 Z`} stroke="var(--xp-accent)" fill="none"/>
+      <circle cx={cx} cy={cy} r="7" fill="var(--xp-node)"/>
+      <path d={`M${cx + 16} ${cy} H${cx + 90} L${cx + 130} ${cy + 40} H${cx + 220}`} fill="none" stroke="var(--xp-muted)"/>
+      <text x={cx + 220} y={cy + 60} fill="var(--xp-muted)" text-anchor="end" font-size="12" font-family="var(--xp-mono)">CAPABILITY / C-001</text>
+      <text x={cx} y={height - 12} fill="var(--xp-muted)" text-anchor="middle" font-size="12" font-family="var(--xp-mono)">ACTIVATED, NOT CONTINUOUS</text>
+    </g>
+  )}
+
+  {variant === 'structure' && (
+    <g>
+      <circle cx={cx} cy={cy} r="176" stroke="var(--xp-accent)" stroke-opacity=".18" fill="none" stroke-dasharray="2 7"/>
+      <g set:html={structureDots}/>
+      <circle cx={cx} cy={cy} r="10" fill="var(--xp-node)"/>
+      <path d={`M${cx + 10} ${cy} H${cx + 90} L${cx + 130} ${cy + 40} H${cx + 220}`} fill="none" stroke="var(--xp-muted)"/>
+      <text x={cx + 220} y={cy + 60} fill="var(--xp-muted)" text-anchor="end" font-size="12" font-family="var(--xp-mono)">STRUCTURE / PROVISIONAL</text>
+      <text x={cx} y={height - 12} fill="var(--xp-muted)" text-anchor="middle" font-size="12" font-family="var(--xp-mono)">SHAPE FOUND IN USE</text>
+    </g>
+  )}
 
   {space ? (
     <g>
@@ -109,7 +152,7 @@ const description = label
       })}
       <text x={cx} y="320" fill="var(--xp-muted)" font-size="11" text-anchor="middle" font-family="var(--xp-mono)">PERSISTENT IDENTITY</text>
     </g>
-  ) : (
+  ) : variant === 'identity' ? (
     <g>
       <circle cx={cx} cy={cy} r="24" fill="var(--xp-accent)" opacity=".15"/>
       <circle cx={cx} cy={cy} r="9" fill="var(--xp-node)"/>
@@ -117,5 +160,5 @@ const description = label
       <text x={cx + 220} y={cy + 65} fill="var(--xp-muted)" text-anchor="end" font-size="12" font-family="var(--xp-mono)">IDENTITY / N-001</text>
       <text x={cx} y={height - 12} fill="var(--xp-muted)" text-anchor="middle" font-size="12" font-family="var(--xp-mono)">A MOMENT IN ITS EXISTENCE</text>
     </g>
-  )}
+  ) : null}
 </svg>

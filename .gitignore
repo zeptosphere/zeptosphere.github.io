@@ -23,3 +23,6 @@ public/robots.txt
 
 # Test output: 36 full-page captures, kept on disk and shipped in the delivery zip.
 screenshots/
+
+# Scratch capture scripts
+scripts/_*.cjs

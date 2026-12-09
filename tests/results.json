@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-09T15:54:06.276Z",
+  "generatedAt": "2026-12-09T16:02:24.538Z",
   "counts": {
-    "PASS": 13
+    "PASS": 15
   },
   "results": [
     {
@@ -51,6 +51,18 @@
       "name": "Motion can be paused; reduced motion removes it and the control",
       "status": "PASS",
       "detail": "pause and resume change animation-play-state; prefers-reduced-motion stops it and hides the control"
+    },
+    {
+      "id": "V04",
+      "name": "Collector: refresh, schedule, disconnect, failure, reset",
+      "status": "PASS",
+      "detail": "refresh collects · disconnect retains state · failure keeps results · clock advances · reset clears"
+    },
+    {
+      "id": "V05",
+      "name": "Structure: edits, proposal validation, activation, release, reset",
+      "status": "PASS",
+      "detail": "violations refuse activation · one property is not enough · release and reset behave"
     },
     {
       "id": "AC11",

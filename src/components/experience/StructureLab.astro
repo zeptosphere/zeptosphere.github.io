@@ -1,0 +1,314 @@
+---
+/**
+ * Structure lab — a small task collection that discovers its own shape.
+ *
+ * Entities begin with a title only. Properties are added as the work demands them; a proposed
+ * requirement set is checked against every entity and can only be activated when the collection
+ * conforms. The matrix on the right is the discussion: which property exists where, and what the
+ * proposal would demand of whom.
+ *
+ * The script rebuilds the dynamic parts; the HTML carries a complete first state so the page reads
+ * and makes sense with JavaScript switched off.
+ */
+const properties = ['Title', 'Due date', 'Status', 'Owner', 'Dependency', 'Priority'];
+
+const initial = [
+  { id: 'E-001', p: { Title: 'Order materials' } },
+  { id: 'E-002', p: { Title: 'Prepare workspace' } },
+  { id: 'E-003', p: { Title: 'Assemble prototype' } },
+];
+---
+<section class="xp-lab" data-structure-lab aria-labelledby="structure-lab-title">
+  <p class="xp-lab-label">Interactive study / 03</p>
+  <h2 class="xp-h2" id="structure-lab-title">Let the shape arrive late.</h2>
+  <p class="xp-hero-lead">
+    Three tasks, a title each. Add what the work needs, then decide which properties should be
+    required of every task — and notice what that decision costs the ones that came first.
+  </p>
+
+  <div class="xp-workspace">
+    <div class="xp-workspace-col">
+      <p class="xp-lab-label">Entities</p>
+      <div class="xp-tasks" data-viz="tasks" role="group" aria-label="Entities in this study">
+        {initial.map((task) => (
+          <button type="button" class="xp-task" aria-pressed={task.id === 'E-001' ? 'true' : 'false'} data-task={task.id}>
+            <small>{task.id}</small>
+            <strong>{task.p.Title}</strong>
+            <span>{Object.keys(task.p).length} {Object.keys(task.p).length === 1 ? 'property' : 'properties'}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="xp-controls xp-controls-compact">
+        <button type="button" data-act="add-task">Add task</button>
+        <button type="button" data-act="delete-task">Delete task</button>
+      </div>
+
+      <p class="xp-lab-label" data-viz="entityid">E-001</p>
+      <div class="xp-fields" data-viz="fields">
+        <div class="xp-field">
+          <label for="field-title">Title</label>
+          <input id="field-title" value="Order materials" />
+          <button type="button" aria-label="Remove Title" disabled>−</button>
+        </div>
+      </div>
+
+      <div class="xp-addfield">
+        <label class="xp-label" for="structure-property">Add a property</label>
+        <select class="xp-select" id="structure-property" data-act="property">
+          {properties.filter((name) => name !== 'Title').map((name) => <option value={name}>{name}</option>)}
+        </select>
+        <button type="button" data-act="add-property">Add to this entity</button>
+      </div>
+    </div>
+
+    <div class="xp-workspace-col">
+      <p class="xp-lab-label">Proposed contract</p>
+      <div class="xp-requirements" data-viz="requirements" role="group" aria-label="Required properties">
+        {properties.map((name) => (
+          <label class="xp-require">
+            <input type="checkbox" value={name} checked={name === 'Title'} />
+            {name}
+          </label>
+        ))}
+      </div>
+
+      <table class="xp-matrix" data-viz="matrix">
+        <thead>
+          <tr>
+            <th>Property</th>
+            {initial.map((task) => <th>{task.id}</th>)}
+            <th>Presence</th>
+          </tr>
+        </thead>
+        <tbody>
+          {properties.map((name) => (
+            <tr>
+              <th>{name}</th>
+              {initial.map((task) => (
+                <td class={task.p[name] ? 'yes' : 'no'}>{task.p[name] ? 'Present' : '—'}</td>
+              ))}
+              <td>{initial.filter((task) => task.p[name]).length}/{initial.length}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <p class="xp-mode" data-viz="mode">Proposal only</p>
+      <pre class="xp-record xp-report" data-viz="result" aria-live="polite">All 3 entities satisfy the proposed requirements.</pre>
+
+      <div class="xp-controls xp-controls-compact">
+        <button type="button" data-act="apply">Activate contract</button>
+        <button type="button" data-act="release" disabled>Release contract</button>
+        <button type="button" data-act="reset">Reset</button>
+      </div>
+      <p class="xp-lab-foot">
+        A contract can only be activated when every entity conforms. Release removes the requirement
+        and leaves the entities as they are.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-structure-lab]');
+    if (!root) return;
+    const el = (name) => root.querySelector(`[data-viz="${name}"]`);
+    const act = (name) => root.querySelector(`[data-act="${name}"]`);
+
+    const properties = ['Title', 'Due date', 'Status', 'Owner', 'Dependency', 'Priority'];
+    const defaults = {
+      Title: 'New task', 'Due date': '', Status: 'Planned', Owner: '', Dependency: '', Priority: 'Normal',
+    };
+
+    let tasks = [
+      { id: 'E-001', p: { Title: 'Order materials' } },
+      { id: 'E-002', p: { Title: 'Prepare workspace' } },
+      { id: 'E-003', p: { Title: 'Assemble prototype' } },
+    ];
+    let selected = 'E-001';
+    let next = 4;
+    let required = new Set(['Title']);
+    let activeContract = null;
+    let notice = '';
+
+    const current = () => tasks.find((task) => task.id === selected);
+    const violations = () => tasks.flatMap((task) =>
+      [...required].filter((key) => !Object.hasOwn(task.p, key)).map((key) => `${task.id} · missing ${key}`));
+
+    const make = (tag, className, text) => {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    };
+
+    const draw = (message) => {
+      if (message !== undefined) notice = message;
+      const task = current();
+
+      const tasksHost = el('tasks');
+      tasksHost.replaceChildren();
+      for (const item of tasks) {
+        const button = make('button', 'xp-task');
+        button.type = 'button';
+        button.dataset.task = item.id;
+        button.setAttribute('aria-pressed', String(item.id === selected));
+        button.append(make('small', null, item.id), make('strong', null, item.p.Title || 'Untitled'));
+        button.append(make('span', null, `${Object.keys(item.p).length} ${Object.keys(item.p).length === 1 ? 'property' : 'properties'}`));
+        for (const key of Object.keys(item.p).filter((name) => name !== 'Title')) {
+          button.append(make('span', null, `${key} · ${item.p[key] || '—'}`));
+        }
+        button.addEventListener('click', () => { selected = item.id; draw(); });
+        tasksHost.append(button);
+      }
+      act('add-task').disabled = tasks.length >= 8;
+      act('delete-task').disabled = !task || tasks.length <= 1;
+
+      el('entityid').textContent = task ? task.id : 'No entity selected';
+
+      const fieldsHost = el('fields');
+      fieldsHost.replaceChildren();
+      const propertySelect = act('property');
+      propertySelect.replaceChildren();
+
+      for (const key of properties) {
+        if (task && Object.hasOwn(task.p, key)) {
+          const row = make('div', 'xp-field');
+          const label = make('label', null, key);
+          const input = document.createElement('input');
+          input.id = 'field-' + properties.indexOf(key);
+          label.htmlFor = input.id;
+          input.value = task.p[key];
+          input.addEventListener('change', () => {
+            task.p[key] = input.value;
+            draw('State updated; identity unchanged.');
+          });
+          const remove = make('button', null, '−');
+          remove.type = 'button';
+          remove.setAttribute('aria-label', `Remove ${key}`);
+          remove.disabled = Boolean(activeContract && activeContract.has(key));
+          remove.addEventListener('click', () => {
+            delete task.p[key];
+            draw('Property removed.');
+          });
+          row.append(label, input, remove);
+          fieldsHost.append(row);
+        } else if (task) {
+          const option = document.createElement('option');
+          option.value = key;
+          option.textContent = key;
+          propertySelect.append(option);
+        }
+      }
+      act('add-property').disabled = !task || propertySelect.options.length === 0;
+
+      const matrix = el('matrix');
+      matrix.replaceChildren();
+      const head = document.createElement('tr');
+      head.append(make('th', null, 'Property'));
+      for (const item of tasks) head.append(make('th', null, item.id));
+      head.append(make('th', null, 'Presence'));
+      matrix.append(head);
+      for (const key of properties) {
+        const row = document.createElement('tr');
+        row.append(make('th', null, key));
+        let present = 0;
+        for (const item of tasks) {
+          const has = Object.hasOwn(item.p, key);
+          if (has) present += 1;
+          const cell = make('td', has ? 'yes' : 'no', has ? 'Present' : '—');
+          row.append(cell);
+        }
+        row.append(make('td', null, `${present}/${tasks.length}`));
+        matrix.append(row);
+      }
+
+      const requirements = el('requirements');
+      requirements.replaceChildren();
+      for (const key of properties) {
+        const label = make('label', 'xp-require');
+        const box = document.createElement('input');
+        box.type = 'checkbox';
+        box.value = key;
+        box.checked = required.has(key);
+        box.disabled = Boolean(activeContract);
+        box.addEventListener('change', () => {
+          if (box.checked) required.add(key); else required.delete(key);
+          report();
+        });
+        label.append(box, document.createTextNode(' ' + key));
+        requirements.append(label);
+      }
+
+      el('mode').textContent = activeContract ? 'Contract active' : 'Proposal only';
+      if (notice) {
+        el('mode').textContent += ' · ' + notice;
+        notice = '';
+      }
+      report();
+    };
+
+    const report = () => {
+      const missing = violations();
+      el('result').textContent = missing.length
+        ? missing.join('\n')
+        : `All ${tasks.length} entities satisfy the ${activeContract ? 'active contract.' : 'proposed requirements.'}`;
+      act('apply').disabled = Boolean(activeContract) || missing.length > 0;
+      act('release').disabled = !activeContract;
+    };
+
+    act('add-task').addEventListener('click', () => {
+      const id = 'E-' + String(next).padStart(3, '0');
+      next += 1;
+      const p = { Title: 'New task' };
+      if (activeContract) for (const key of activeContract) p[key] = defaults[key];
+      tasks.push({ id, p });
+      selected = id;
+      draw('Created ' + id);
+    });
+
+    act('add-property').addEventListener('click', () => {
+      const key = act('property').value;
+      if (key && current()) {
+        current().p[key] = defaults[key];
+        draw('Property added; identity unchanged.');
+      }
+    });
+
+    act('delete-task').addEventListener('click', () => {
+      if (tasks.length <= 1) return;
+      tasks = tasks.filter((item) => item.id !== selected);
+      selected = tasks[0].id;
+      draw('Task deleted.');
+    });
+
+    act('apply').addEventListener('click', () => {
+      if (violations().length === 0) {
+        activeContract = new Set(required);
+        draw('Contract activated.');
+      }
+    });
+
+    act('release').addEventListener('click', () => {
+      activeContract = null;
+      draw('Contract released; entity state unchanged.');
+    });
+
+    act('reset').addEventListener('click', () => {
+      tasks = [
+        { id: 'E-001', p: { Title: 'Order materials' } },
+        { id: 'E-002', p: { Title: 'Prepare workspace' } },
+        { id: 'E-003', p: { Title: 'Assemble prototype' } },
+      ];
+      selected = 'E-001';
+      next = 4;
+      required = new Set(['Title']);
+      activeContract = null;
+      draw('Study initialized.');
+    });
+
+    draw();
+  })();
+</script>

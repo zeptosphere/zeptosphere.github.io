@@ -1,0 +1,233 @@
+---
+/**
+ * Collector lab — an entity whose behaviour can be activated while no application is open.
+ *
+ * The controls stand in for an authorized operator; the clock stands in for a scheduler; the
+ * service failure stands in for the network. Nothing leaves the browser and the event records are
+ * fiction, which the page says in three places.
+ */
+---
+<section class="xp-lab" data-collector-lab aria-labelledby="collector-lab-title">
+  <p class="xp-lab-label">Interactive study / 02</p>
+  <h2 class="xp-h2" id="collector-lab-title">Close the application. Keep the capability.</h2>
+  <p class="xp-hero-lead">
+    A collector holds its criteria, its results and a refresh operation. Activate it by hand, or let
+    the clock do it while the application is disconnected.
+  </p>
+
+  <div class="xp-lab-grid xp-lab-grid-wide">
+    <div class="xp-lab-stage">
+      <svg viewBox="0 0 520 320" role="img" aria-label="An application above a collector; a trigger on the left and an external service on the right; stored results below">
+        <rect data-viz="appBox" x="180" y="10" width="160" height="34" rx="4" fill="var(--xp-panel-2)" stroke="var(--xp-accent)"/>
+        <text data-viz="appText" x="260" y="33" text-anchor="middle" fill="var(--xp-ink)" font-size="12">Application</text>
+        <path data-viz="appLine" d="M260 44 V120" stroke="var(--xp-accent)" stroke-dasharray="4 5"/>
+
+        <text x="60" y="152" text-anchor="middle" fill="var(--xp-muted)" font-size="12">Trigger</text>
+        <text data-viz="triggerText" x="60" y="169" text-anchor="middle" fill="var(--xp-ink)" font-size="12">Manual</text>
+        <path d="M96 163 H214" stroke="var(--xp-accent)" stroke-opacity=".55"/>
+
+        <rect x="214" y="120" width="92" height="100" fill="var(--xp-panel)" stroke="var(--xp-accent)"/>
+        <path d="M260 141 l22 22 -22 22 -22 -22 Z" stroke="var(--xp-accent)" fill="none"/>
+        <circle cx="260" cy="163" r="6" fill="var(--xp-node)"/>
+        <text x="260" y="192" text-anchor="middle" fill="var(--xp-ink)" font-size="12">Collector C-001</text>
+        <text x="260" y="208" text-anchor="middle" fill="var(--xp-muted)" font-size="11">Refresh behaviour</text>
+
+        <text x="460" y="152" text-anchor="middle" fill="var(--xp-muted)" font-size="12">External</text>
+        <text data-viz="serviceText" x="460" y="169" text-anchor="middle" fill="var(--xp-ink)" font-size="12">service</text>
+        <path d="M306 163 H424" stroke="var(--xp-accent)" stroke-opacity=".55"/>
+
+        <path d="M260 220 V262" stroke="var(--xp-accent)" stroke-dasharray="4 5"/>
+        <text x="260" y="283" text-anchor="middle" fill="var(--xp-muted)" font-size="12">Stored results</text>
+        <text data-viz="status" x="260" y="305" text-anchor="middle" fill="var(--xp-accent)" font-size="11">READY / AWAITING ACTIVATION</text>
+      </svg>
+    </div>
+
+    <div class="xp-panel">
+      <p class="xp-lab-label">Control surface</p>
+
+      <label class="xp-label" for="col-criteria">Search criteria</label>
+      <select class="xp-select" id="col-criteria" data-act="criteria">
+        <option value="all">All local events</option>
+        <option value="music">Concerts</option>
+        <option value="culture">Exhibitions and lectures</option>
+      </select>
+
+      <label class="xp-label" for="col-schedule">Activation schedule</label>
+      <select class="xp-select" id="col-schedule" data-act="schedule">
+        <option value="on">Every simulated hour</option>
+        <option value="off">Manual only</option>
+      </select>
+
+      <div class="xp-controls">
+        <button type="button" data-act="refresh">Refresh now</button>
+        <button type="button" data-act="advance">Advance 1 hour</button>
+        <button type="button" data-act="disconnect">Disconnect app</button>
+        <button type="button" data-act="failure">Simulate service failure</button>
+        <button type="button" data-act="reset">Reset</button>
+      </div>
+      <p class="xp-note">Manual controls represent an authorized operator. Disconnecting removes only the viewing application.</p>
+    </div>
+  </div>
+
+  <div class="xp-metrics">
+    <div><small>Simulated time</small><b data-viz="time">09:00</b></div>
+    <div><small>Stored results</small><b data-viz="count">0</b></div>
+    <div><small>Successful refreshes</small><b data-viz="runs">0</b></div>
+  </div>
+
+  <div class="xp-ledger">
+    <div>
+      <h3>Entity state / accumulated results</h3>
+      <ul class="xp-events" data-viz="events"><li>No results yet. Activate the collector.</li></ul>
+    </div>
+    <div>
+      <h3>Execution journal</h3>
+      <ul class="xp-log" data-viz="log" aria-live="polite"></ul>
+    </div>
+  </div>
+
+  <p class="xp-lab-foot">
+    Browser simulation with fictional event data. No live search, server connection or background
+    execution. A refresh adds matching unseen records; a failed execution retains existing state.
+  </p>
+</section>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-collector-lab]');
+    if (!root) return;
+    const el = (name) => root.querySelector(`[data-viz="${name}"]`);
+    const controls = (name) => root.querySelector(`[data-act="${name}"]`);
+
+    const events = [
+      ['Chamber music recital', 'music'],
+      ['Photography exhibition', 'culture'],
+      ['Jazz evening', 'music'],
+      ['Lecture on geometry', 'culture'],
+      ['String quartet', 'music'],
+      ['Design exhibition', 'culture'],
+    ];
+
+    let hour = 9;
+    let connected = true;
+    let failing = false;
+    let runs = 0;
+    let records = [];
+    let journal = [];
+    let busy = false;
+    let timer = null;
+
+    const clock = () => String(hour).padStart(2, '0') + ':00';
+
+    const log = (text) => {
+      journal.unshift([clock(), text]);
+      draw();
+    };
+
+    const draw = () => {
+      el('time').textContent = clock();
+      el('count').textContent = String(records.length);
+      el('runs').textContent = String(runs);
+      el('appText').textContent = connected ? 'Application' : 'Disconnected';
+      el('appLine').style.opacity = connected ? '1' : '.13';
+      el('appBox').style.opacity = connected ? '1' : '.25';
+      el('serviceText').textContent = failing ? 'offline' : 'service';
+      controls('disconnect').textContent = connected ? 'Disconnect app' : 'Reconnect app';
+      controls('failure').textContent = failing ? 'Restore service' : 'Simulate service failure';
+
+      el('events').replaceChildren();
+      if (records.length === 0) {
+        const item = document.createElement('li');
+        item.textContent = 'No results yet. Activate the collector.';
+        el('events').append(item);
+      } else {
+        for (const record of records) {
+          const item = document.createElement('li');
+          item.textContent = record[0];
+          const when = document.createElement('small');
+          when.textContent = `Fictional event · ${record[2]}`;
+          item.append(when);
+          el('events').append(item);
+        }
+      }
+
+      el('log').replaceChildren();
+      for (const [at, text] of journal) {
+        const item = document.createElement('li');
+        item.textContent = text;
+        const when = document.createElement('small');
+        when.textContent = at;
+        item.append(when);
+        el('log').append(item);
+      }
+
+      const locked = busy || !connected;
+      controls('refresh').disabled = busy || !connected;
+      controls('criteria').disabled = locked;
+      controls('schedule').disabled = busy;
+      controls('failure').disabled = busy;
+      controls('advance').disabled = busy || hour >= 23;
+      controls('reset').disabled = false;
+    };
+
+    const activate = (trigger) => {
+      if (busy) return;
+      busy = true;
+      el('triggerText').textContent = trigger;
+      el('status').textContent = 'EXECUTING / ' + trigger.toUpperCase();
+      draw();
+      timer = setTimeout(() => {
+        busy = false;
+        if (failing) {
+          el('status').textContent = 'FAILED / STATE RETAINED';
+          log(trigger + ' refresh failed: service unavailable.');
+          return;
+        }
+        runs += 1;
+        const choice = controls('criteria').value;
+        const fresh = events
+          .filter((event) => (choice === 'all' || event[1] === choice)
+            && !records.some((record) => record[0] === event[0]))
+          .slice(0, 2);
+        records = records.concat(fresh.map((event) => [...event, clock()]));
+        el('status').textContent = 'COMPLETE / STATE RETAINED';
+        log(trigger + ' refresh: ' + fresh.length + ' new result(s).');
+      }, 850);
+    };
+
+    controls('refresh').addEventListener('click', () => activate('Manual'));
+    controls('advance').addEventListener('click', () => {
+      if (hour >= 23) return;
+      hour += 1;
+      if (controls('schedule').value === 'on') activate('Scheduled');
+      else log('Clock advanced; no scheduled activation.');
+    });
+    controls('disconnect').addEventListener('click', () => {
+      connected = !connected;
+      log(connected ? 'Application reconnected.' : 'Application disconnected; entity retained.');
+    });
+    controls('failure').addEventListener('click', () => {
+      failing = !failing;
+      log(failing ? 'External service set offline.' : 'External service restored.');
+    });
+    controls('criteria').addEventListener('change', () => log('Search criteria updated.'));
+    controls('schedule').addEventListener('change', () => log('Activation schedule updated.'));
+    controls('reset').addEventListener('click', () => {
+      clearTimeout(timer);
+      busy = false;
+      hour = 9;
+      connected = true;
+      failing = false;
+      runs = 0;
+      records = [];
+      journal = [];
+      controls('criteria').value = 'all';
+      controls('schedule').value = 'on';
+      el('status').textContent = 'READY / AWAITING ACTIVATION';
+      el('triggerText').textContent = 'Manual';
+      log('Collector initialized.');
+    });
+
+    draw();
+  })();
+</script>
