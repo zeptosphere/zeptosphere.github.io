@@ -17,8 +17,10 @@ import { AxeBuilder } from '@axe-core/playwright';
 const ROOT = process.cwd();
 const DIST = path.join(ROOT, 'dist');
 const SHOTS = path.join(ROOT, 'screenshots');
-const PORT = 4505;
-const ORIGIN = `http://127.0.0.1:${PORT}`;
+// An ephemeral port: two suites started at once used to collide on a fixed one, and the second
+// died with EADDRINUSE while the first quietly left its own results file in place.
+const PORT = 0;
+let ORIGIN = '';
 
 const ROUTES = [
   '/', '/start/', '/start/manifesto/', '/start/entities/', '/start/behaviour/', '/start/structure/',
@@ -60,6 +62,7 @@ const server = createServer(async (request, response) => {
   }
 });
 await new Promise((resolve) => server.listen(PORT, '127.0.0.1', resolve));
+ORIGIN = `http://127.0.0.1:${server.address().port}`;
 
 await mkdir(SHOTS, { recursive: true });
 
@@ -593,6 +596,8 @@ server.close();
 
 const summary = {
   generatedAt: new Date().toISOString(),
+  origin: ORIGIN,
+  build: DIST,
   counts: results.reduce((accumulator, item) => {
     accumulator[item.status] = (accumulator[item.status] || 0) + 1;
     return accumulator;
