@@ -3,7 +3,7 @@
   "approved": true,
   "approvedBy": "Henk Mulder",
   "approvedAt": "2026-12-09",
-  "approvedCommit": null,
+  "approvedCommit": "36d1ac0b749928cff4ac812ccdc4d27d070f943e",
   "canonicalOrigin": "https://zeptosphere.github.io/",
   "routes": [
     "//",
