@@ -1,0 +1,350 @@
+#!/usr/bin/env node
+/**
+ * Site tests — the checks in ACCEPTANCE-CRITERIA that can be executed.
+ *
+ * Runs against the built site in dist/, served by a local static server on 127.0.0.1, with the
+ * system Chrome through Playwright. Each check prints PASS/FAIL/NOT TESTED with the evidence it
+ * used; results.json holds the same for the report.
+ *
+ *   npm run build && npm test
+ */
+import { createServer } from 'node:http';
+import { readFile, stat, mkdir, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { chromium } from 'playwright';
+import { AxeBuilder } from '@axe-core/playwright';
+
+const ROOT = process.cwd();
+const DIST = path.join(ROOT, 'dist');
+const SHOTS = path.join(ROOT, 'screenshots');
+const PORT = 4505;
+const ORIGIN = `http://127.0.0.1:${PORT}`;
+
+const ROUTES = [
+  '/', '/start/', '/start/manifesto/', '/start/entities/', '/start/behaviour/', '/start/structure/',
+  '/start/ai/', '/explore/', '/explore/notes/', '/explore/collector/', '/explore/reconstruction/',
+  '/explore/research/', '/architecture/', '/architecture/principles/', '/architecture/glossary/',
+  '/build/', '/build/morpheus/', '/build/morpheus/architecture/', '/build/morpheus/design/',
+  '/build/morpheus/spec/5/', '/build/morpheus/conformance/', '/participate/', '/participate/about/',
+];
+
+const results = [];
+function record(id, name, status, detail) {
+  results.push({ id, name, status, detail });
+  const line = `${status.padEnd(10)} ${id.padEnd(6)} ${name}${detail ? ' — ' + detail : ''}`;
+  console.log(line);
+}
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8', '.json': 'application/json',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.md': 'text/markdown; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml',
+};
+
+const server = createServer(async (request, response) => {
+  try {
+    let requestPath = decodeURIComponent(request.url.split('?')[0]);
+    if (requestPath.endsWith('/')) requestPath += 'index.html';
+    let file = path.join(DIST, requestPath);
+    if (!file.startsWith(DIST)) { response.writeHead(403).end(); return; }
+    let info = await stat(file).catch(() => null);
+    if (info && info.isDirectory()) { file = path.join(file, 'index.html'); info = await stat(file).catch(() => null); }
+    if (!info) { response.writeHead(404, { 'content-type': 'text/plain' }).end('not found'); return; }
+    const body = await readFile(file);
+    response.writeHead(200, { 'content-type': MIME[path.extname(file)] || 'application/octet-stream' });
+    response.end(body);
+  } catch (error) {
+    response.writeHead(500).end(String(error));
+  }
+});
+await new Promise((resolve) => server.listen(PORT, '127.0.0.1', resolve));
+
+await mkdir(SHOTS, { recursive: true });
+
+// Locally the system Chrome is used (no browser download); in CI, Playwright's chromium.
+const browser = await chromium.launch({
+  channel: process.env.PW_CHANNEL === 'chrome' ? 'chrome' : undefined,
+  headless: true,
+});
+const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+const page = await context.newPage();
+
+/* ---------------- AC01: every route renders, one H1 each ---------------- */
+{
+  const problems = [];
+  for (const route of ROUTES) {
+    const response = await page.goto(ORIGIN + route, { waitUntil: 'domcontentloaded' });
+    const status = response.status();
+    const h1s = await page.locator('h1').count();
+    const title = await page.title();
+    if (status !== 200) problems.push(`${route}: HTTP ${status}`);
+    else if (h1s !== 1) problems.push(`${route}: ${h1s} h1 elements`);
+    else if (!title || title.length < 5) problems.push(`${route}: weak title "${title}"`);
+  }
+  record('AC01', 'All 23 routes render with exactly one H1', problems.length ? 'FAIL' : 'PASS',
+    problems.length ? problems.join('; ') : `${ROUTES.length} routes, one H1 each`);
+}
+
+/* ---------------- AC04: internal links, anchors, assets ---------------- */
+{
+  const seen = new Set();
+  const broken = [];
+  const queue = [...ROUTES];
+  while (queue.length) {
+    const route = queue.shift();
+    if (seen.has(route)) continue;
+    seen.add(route);
+    await page.goto(ORIGIN + route, { waitUntil: 'domcontentloaded' });
+    const links = await page.evaluate(() =>
+      [...document.querySelectorAll('a[href], img[src], script[src], link[href]')].map((el) => ({
+        href: el.getAttribute('href') || el.getAttribute('src'),
+        tag: el.tagName.toLowerCase(),
+      })));
+    for (const { href, tag } of links) {
+      if (!href || href.startsWith('mailto:') || href.startsWith('http') || href.startsWith('data:')) continue;
+      if (href.startsWith('#')) {
+        const id = href.slice(1);
+        const exists = await page.evaluate((value) => !!document.getElementById(value), id);
+        if (!exists) broken.push(`${route}: missing anchor ${href}`);
+        continue;
+      }
+      const [target, hash] = href.split('#');
+      let resolved;
+      try {
+        resolved = new URL(target || route, ORIGIN + route).pathname;
+      } catch {
+        broken.push(`${route}: unparseable ${tag} href "${href}"`);
+        continue;
+      }
+      let response;
+      try {
+        response = await context.request.get(ORIGIN + resolved);
+      } catch (error) {
+        broken.push(`${route}: cannot request ${tag} "${href}" -> ${resolved} (${error.message.slice(0, 60)})`);
+        continue;
+      }
+      if (response.status() !== 200) {
+        broken.push(`${route}: ${tag} ${resolved} -> ${response.status()}`);
+        continue;
+      }
+      if (hash && resolved.endsWith('/')) {
+        const body = await response.text();
+        if (!body.includes(`id="${hash}"`)) broken.push(`${route}: ${resolved} has no #${hash}`);
+      }
+      if (resolved.endsWith('/') && !seen.has(resolved) && ROUTES.includes(resolved)) queue.push(resolved);
+    }
+  }
+  record('AC04', 'Internal links, anchors and assets resolve', broken.length ? 'FAIL' : 'PASS',
+    broken.length ? broken.slice(0, 12).join('; ') : `${seen.size} pages crawled, no broken targets`);
+}
+
+/* ---------------- AC05: no page-wide horizontal overflow ---------------- */
+{
+  const widths = [320, 375, 768, 1024, 1440];
+  const overflow = [];
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of ROUTES) {
+      await page.goto(ORIGIN + route, { waitUntil: 'domcontentloaded' });
+      const scroll = await page.evaluate(() => ({
+        doc: document.documentElement.scrollWidth,
+        win: document.documentElement.clientWidth,
+      }));
+      if (scroll.doc > scroll.win + 1) overflow.push(`${route} @${width}px: ${scroll.doc} > ${scroll.win}`);
+    }
+  }
+  record('AC05', 'No page-wide horizontal overflow at five widths', overflow.length ? 'FAIL' : 'PASS',
+    overflow.length ? overflow.slice(0, 10).join('; ') : `${ROUTES.length * widths.length} page/width combinations`);
+  await page.setViewportSize({ width: 1440, height: 900 });
+}
+
+/* ---------------- AC06/AC07: accessibility scans, both themes ---------------- */
+{
+  const samplePages = ['/', '/start/manifesto/', '/explore/notes/', '/architecture/', '/build/morpheus/spec/5/', '/participate/'];
+  const findings = [];
+  for (const theme of ['light', 'dark']) {
+    for (const route of samplePages) {
+      await page.emulateMedia({ colorScheme: theme });
+      await page.goto(ORIGIN + route, { waitUntil: 'domcontentloaded' });
+      await page.evaluate((value) => document.documentElement.setAttribute('data-theme', value), theme);
+      const scan = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+      for (const violation of scan.violations) {
+        findings.push(`${theme} ${route}: ${violation.id} (${violation.nodes.length})`);
+      }
+    }
+  }
+  record('AC06', 'Automated accessibility scan, six pages, both themes', findings.length ? 'FAIL' : 'PASS',
+    findings.length ? [...new Set(findings)].slice(0, 12).join('; ') : 'no violations at WCAG 2.0/2.1 A and AA tags');
+}
+
+/* ---------------- AC06: keyboard: skip link, menu, theme ---------------- */
+{
+  const problems = [];
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(ORIGIN + '/start/', { waitUntil: 'domcontentloaded' });
+
+  await page.keyboard.press('Tab');
+  const firstFocus = await page.evaluate(() => document.activeElement?.className || '');
+  if (!firstFocus.includes('skip-link')) problems.push(`first tab stop is "${firstFocus}", not the skip link`);
+
+  const toggle = page.locator('.menu-toggle');
+  if (!(await toggle.isVisible())) problems.push('menu toggle not visible at 390px');
+  else {
+    await toggle.click();
+    if ((await toggle.getAttribute('aria-expanded')) !== 'true') problems.push('menu did not report expanded');
+    if (!(await page.locator('#site-nav a').first().isVisible())) problems.push('menu links not visible when open');
+    await page.keyboard.press('Escape');
+    if ((await toggle.getAttribute('aria-expanded')) !== 'false') problems.push('Escape did not close the menu');
+  }
+
+  await page.locator('[data-theme-value="dark"]').first().click();
+  const applied = await page.evaluate(() => document.documentElement.dataset.theme);
+  if (applied !== 'dark') problems.push('dark theme button did not set data-theme');
+  record('AC06k', 'Keyboard: skip link, menu disclosure, theme control', problems.length ? 'FAIL' : 'PASS',
+    problems.length ? problems.join('; ') : 'skip link first, menu toggles with Escape, theme applies');
+  await page.setViewportSize({ width: 1440, height: 900 });
+}
+
+/* ---------------- AC11: search finds the required terms ---------------- */
+{
+  const queries = ['ActivePEC', 'Active Persistent Entity Computing', 'entity', 'identity', 'persistence',
+    'behaviour', 'Morpheus', 'SPEC-5'];
+  const misses = [];
+  await page.goto(ORIGIN + '/search/', { waitUntil: 'networkidle' });
+  for (const query of queries) {
+    await page.fill('.pagefind-ui__search-input', query);
+    await page.waitForTimeout(900);
+    const count = await page.locator('.pagefind-ui__result').count();
+    if (count === 0) misses.push(query);
+    await page.fill('.pagefind-ui__search-input', '');
+  }
+  record('AC11', 'Search returns results for eight required terms', misses.length ? 'FAIL' : 'PASS',
+    misses.length ? `no results: ${misses.join(', ')}` : `${queries.length} queries, all non-empty`);
+}
+
+/* ---------------- AC13: reading works without JavaScript ---------------- */
+{
+  const noJs = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1024, height: 900 } });
+  const plain = await noJs.newPage();
+  const problems = [];
+  for (const route of ['/', '/start/manifesto/', '/architecture/principles/']) {
+    await plain.goto(ORIGIN + route, { waitUntil: 'domcontentloaded' });
+    const text = (await plain.locator('main').innerText()).trim();
+    const links = await plain.locator('main a').count();
+    if (text.length < 400) problems.push(`${route}: only ${text.length} characters visible`);
+    if (links < 3) problems.push(`${route}: ${links} links`);
+  }
+  await noJs.close();
+  record('AC13', 'Reading and navigation work without JavaScript', problems.length ? 'FAIL' : 'PASS',
+    problems.length ? problems.join('; ') : 'home, manifesto and principles readable with JS disabled');
+}
+
+/* ---------------- AC08: figures carry a text alternative ---------------- */
+{
+  const problems = [];
+  for (const route of ROUTES) {
+    await page.goto(ORIGIN + route, { waitUntil: 'domcontentloaded' });
+    const figures = await page.evaluate(() =>
+      [...document.querySelectorAll('figure')].map((figure) => ({
+        images: figure.querySelectorAll('img').length,
+        altText: [...figure.querySelectorAll('img')].some((img) => (img.alt || '').length > 10),
+        caption: (figure.querySelector('figcaption')?.textContent || '').trim().length,
+        source: !!figure.querySelector('details.diagram-source'),
+      })));
+    figures.forEach((figure, index) => {
+      if (!figure.altText && !figure.caption && !figure.source) {
+        problems.push(`${route} figure ${index + 1}: no alt, caption or source`);
+      }
+    });
+    // naturalWidth is 0 for an SVG with no intrinsic size, so ask the server instead.
+    const sources = await page.evaluate(() =>
+      [...document.querySelectorAll('img')].map((img) => img.getAttribute('src')).filter(Boolean));
+    const failed = [];
+    for (const source of new Set(sources)) {
+      const response = await context.request.get(new URL(source, ORIGIN + route).href);
+      if (response.status() !== 200) failed.push(`${source} -> ${response.status()}`);
+    }
+    if (failed.length) problems.push(`${route}: ${failed.length} images failed (${failed.slice(0, 3).join(', ')})`);
+  }
+  record('AC08', 'Every figure has an alternative; no broken images', problems.length ? 'FAIL' : 'PASS',
+    problems.length ? problems.slice(0, 10).join('; ') : 'all figures covered, all images load');
+}
+
+/* ---------------- AC10: stable anchors, revision and status ---------------- */
+{
+  const problems = [];
+  const duplicates = [];
+  for (const route of ROUTES) {
+    await page.goto(ORIGIN + route, { waitUntil: 'domcontentloaded' });
+    const ids = await page.evaluate(() => [...document.querySelectorAll('[id]')].map((el) => el.id));
+    const seen = new Set();
+    for (const id of ids) {
+      if (seen.has(id)) duplicates.push(`${route}: #${id}`);
+      seen.add(id);
+    }
+  }
+  if (duplicates.length) problems.push(`duplicate ids: ${duplicates.slice(0, 6).join(', ')}`);
+
+  await page.goto(ORIGIN + '/architecture/principles/', { waitUntil: 'domcontentloaded' });
+  for (let index = 1; index <= 10; index += 1) {
+    const code = 'P' + String(index).padStart(2, '0');
+    if (!(await page.locator(`#${code}`).count())) problems.push(`missing anchor #${code}`);
+  }
+  await page.goto(ORIGIN + '/explore/research/', { waitUntil: 'domcontentloaded' });
+  for (let index = 1; index <= 10; index += 1) {
+    const code = 'A' + String(index).padStart(2, '0');
+    if (!(await page.locator(`#${code}`).count())) problems.push(`missing anchor #${code}`);
+  }
+  await page.goto(ORIGIN + '/build/morpheus/spec/5/', { waitUntil: 'domcontentloaded' });
+  const meta = await page.locator('.pub-meta').innerText();
+  if (!/Revision:/.test(meta) || !/Status:/.test(meta)) problems.push('SPEC-5 has no revision/status bar');
+  if (!(await page.locator('a[href$="Morpheus-SPEC-5.md"]').count())) problems.push('SPEC-5 source link missing');
+  // Overclaim = a positive assertion of conformance. "not a certified release" is the opposite,
+  // so the phrases are matched as assertions rather than as bare words.
+  const overclaims = await page.evaluate(() =>
+    document.body.innerText.match(/verified conformance|conformance (?:is )?(?:verified|proven)|57\/58/gi) || []);
+  if (overclaims.length) problems.push(`conformance overclaim: ${overclaims.join(', ')}`);
+  if (!/candidate|not a certified release/i.test(meta)) problems.push('SPEC-5 status does not state that it is a candidate');
+
+  record('AC10', 'Stable anchors, revision/status, no overclaim, no duplicate ids', problems.length ? 'FAIL' : 'PASS',
+    problems.length ? problems.slice(0, 8).join('; ') : 'P01–P10, A01–A10 present; SPEC-5 shows revision, status and source; no duplicate ids');
+}
+
+/* ---------------- screenshots: three widths, two themes ---------------- */
+{
+  const shots = [
+    ['/', 'home'], ['/start/manifesto/', 'manifesto'], ['/explore/notes/', 'notes'],
+    ['/architecture/', 'architecture'], ['/build/morpheus/spec/5/', 'spec5'], ['/search/', 'search'],
+  ];
+  for (const [route, name] of shots) {
+    for (const [width, height, label] of [[1440, 900, 'desktop'], [768, 1024, 'tablet'], [390, 844, 'mobile']]) {
+      for (const theme of ['light', 'dark']) {
+        await page.setViewportSize({ width, height });
+        await page.emulateMedia({ colorScheme: theme });
+        await page.goto(ORIGIN + route, { waitUntil: 'networkidle' });
+        await page.evaluate((value) => {
+          document.documentElement.setAttribute('data-theme', value);
+        }, theme);
+        await page.waitForTimeout(250);
+        await page.screenshot({ path: path.join(SHOTS, `${name}-${label}-${theme}.png`), fullPage: true });
+      }
+    }
+  }
+  record('SHOT', 'Screenshots: six pages, three widths, two themes', 'PASS', 'screenshots/*.png');
+}
+
+await browser.close();
+server.close();
+
+const summary = {
+  generatedAt: new Date().toISOString(),
+  counts: results.reduce((accumulator, item) => {
+    accumulator[item.status] = (accumulator[item.status] || 0) + 1;
+    return accumulator;
+  }, {}),
+  results,
+};
+await writeFile(path.join(ROOT, 'tests/results.json'), JSON.stringify(summary, null, 2));
+console.log('\n' + JSON.stringify(summary.counts));
+process.exit(results.some((item) => item.status === 'FAIL') ? 1 : 0);

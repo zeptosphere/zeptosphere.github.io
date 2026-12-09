@@ -1,0 +1,97 @@
+---
+import { withBase } from '../lib/url';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <div class="footer-brand">
+      <span class="brand-text">ActivePEC</span>
+      <p class="muted">Active Persistent Entity Computing</p>
+    </div>
+
+    <nav class="footer-nav" aria-label="Footer">
+      <div>
+        <h2 class="footer-head">Publication</h2>
+        <ul>
+          <li><a href={withBase('/start/')}>Start here</a></li>
+          <li><a href={withBase('/architecture/glossary/')}>Glossary</a></li>
+          <li><a href={withBase('/build/morpheus/spec/5/')}>SPEC-5</a></li>
+          <li><a href={withBase('/search/')}>Search</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-head">Sources</h2>
+        <ul>
+          <li><a href={withBase('/downloads/morpheus/Morpheus-SPEC-5.md')}>SPEC-5 source</a></li>
+          <li><a href={withBase('/downloads/foundations/ActivePEC-ARCHITECTURE.md')}>Architecture source</a></li>
+          <li><a href={withBase('/downloads/foundations/PRINCIPLES.md')}>Principles source</a></li>
+          <li><a href={withBase('/downloads/foundations/GLOSSARY.md')}>Glossary source</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-head">Status</h2>
+        <ul>
+          <li>Draft publication, not released</li>
+          <li>Licensing not yet decided</li>
+          <li>No analytics, accounts or cookies</li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="shell footer-base">
+    <p>© {year} ActivePEC. An open technology initiative.</p>
+    <p class="muted">Computing beyond applications. Identity persists. State evolves. Entities can act.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-9);
+    border-top: var(--rule);
+    padding-block: var(--space-7) var(--space-6);
+    font-size: 0.9375rem;
+  }
+  .footer-inner {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) 2fr;
+    gap: var(--space-7);
+  }
+  .brand-text {
+    font-family: var(--sans);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
+  .footer-brand p { margin: var(--space-2) 0 0; }
+  .footer-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: var(--space-5);
+  }
+  .footer-head {
+    font: 600 0.8125rem/1.4 var(--sans);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 var(--space-3);
+  }
+  .footer-nav ul { list-style: none; margin: 0; padding: 0; }
+  .footer-nav li { margin: 0 0 var(--space-2); color: var(--muted); }
+  .footer-nav a { color: var(--ink); text-decoration-color: var(--line); }
+  .footer-nav a:hover { text-decoration-color: var(--accent); }
+  .footer-base {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    justify-content: space-between;
+    margin-top: var(--space-7);
+    padding-top: var(--space-4);
+    border-top: var(--hairline);
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  .footer-base p { margin: 0; }
+  @media (max-width: 760px) {
+    .footer-inner { grid-template-columns: 1fr; gap: var(--space-6); }
+  }
+</style>

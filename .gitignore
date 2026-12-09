@@ -1,0 +1,25 @@
+node_modules/
+dist/
+dist-sub/
+.astro/
+tmp-diagrams/
+tmp/
+.DS_Store
+
+# Generated from content-source by scripts/prepare.mjs — never edited, never committed.
+src/pages/start/
+src/pages/explore/
+src/pages/build/
+src/pages/participate/
+src/content/docs/architecture/
+src/content/docs/build/
+public/assets/
+public/downloads/
+public/robots.txt
+
+# Rendered Mermaid is committed: it is deterministic, hash-named, and rendering it in CI
+# would need a browser that the CI runner does not have.
+!public/diagrams/
+
+# Test output: 36 full-page captures, kept on disk and shipped in the delivery zip.
+screenshots/

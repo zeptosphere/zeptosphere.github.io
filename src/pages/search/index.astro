@@ -1,0 +1,107 @@
+---
+import '../../styles/tokens.css';
+import '../../styles/editorial.css';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { withBase } from '../../lib/url';
+
+const title = 'Search';
+const description = 'Search the ActivePEC publication: essays, examples, principles, glossary and technical contracts.';
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://activepec.org').href;
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · ActivePEC</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={withBase('/assets/brand/mark.svg')} type="image/svg+xml" />
+    <script is:inline>
+      (() => {
+        try {
+          const stored = localStorage.getItem('activepec-theme');
+          if (stored === 'dark' || stored === 'light') {
+            document.documentElement.setAttribute('data-theme', stored);
+          }
+        } catch (error) { /* the media query decides */ }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header current={Astro.url.pathname} />
+
+    <main id="main" class="editorial-main">
+      <div class="shell">
+        <div class="editorial-column">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <ol>
+              <li><a href={withBase('/')}>Home</a></li>
+              <li aria-current="page">Search</li>
+            </ol>
+          </nav>
+          <h1 class="editorial-title">Search</h1>
+          <p class="standfirst">
+            Search the whole publication — essays, examples, principles, glossary and the technical
+            contracts — from one index built when the site was built. Nothing is sent to a search
+            provider.
+          </p>
+
+          <noscript>
+            <p class="draft-note">
+              Search needs JavaScript. The publication does not: every page is reachable from the
+              navigation, and the <a href={withBase('/start/')}>Start here</a> sequence lists the essays in order.
+            </p>
+          </noscript>
+
+          <div id="search" class="pagefind-host"></div>
+        </div>
+      </div>
+    </main>
+
+    <Footer />
+
+    <link rel="stylesheet" href={withBase('/pagefind/pagefind-ui.css')} />
+    <script is:inline define:vars={{ pagefindPath: withBase('/pagefind/') }}>
+      window.addEventListener('DOMContentLoaded', () => {
+        const load = () => new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = pagefindPath + 'pagefind-ui.js';
+          script.onload = resolve;
+          script.onerror = reject;
+          document.head.appendChild(script);
+        });
+        load().then(() => {
+          new window.PagefindUI({
+            element: '#search',
+            showSubResults: true,
+            showImages: false,
+            translations: { placeholder: 'Search the publication' },
+          });
+        }).catch(() => {
+          document.getElementById('search').innerHTML =
+            '<p>Search could not be loaded. Browse from <a href="' +
+            pagefindPath.replace(/pagefind\/$/, '') + 'start/">Start here</a> instead.</p>';
+        });
+      });
+    </script>
+
+    <style is:global>
+      .pagefind-host { font-family: var(--sans); }
+      .pagefind-host .pagefind-ui__search-input {
+        font: 1rem/1.4 var(--sans);
+        color: var(--ink);
+        background: var(--panel);
+        border: 1px solid var(--outline);
+        border-radius: var(--radius-control);
+        min-height: 44px;
+      }
+      .pagefind-host .pagefind-ui__search-clear { color: var(--muted); }
+      .pagefind-host .pagefind-ui__result-title a { color: var(--accent); }
+      .pagefind-host .pagefind-ui__result-excerpt { color: var(--muted); font-family: var(--sans); }
+      .pagefind-host .pagefind-ui__message { color: var(--muted); }
+    </style>
+  </body>
+</html>

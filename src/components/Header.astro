@@ -1,0 +1,177 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import { NAV, withBase, isCurrent } from '../lib/url';
+
+interface Props { current?: string }
+const { current } = Astro.props;
+---
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href={withBase('/')} aria-label="ActivePEC home">
+      <span class="brand-text">ActivePEC</span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-icon" aria-hidden="true"></span>
+      Menu
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul>
+        {NAV.map((item) => (
+          <li>
+            <a
+              href={withBase(item.href)}
+              aria-current={isCurrent(current, item.href) ? 'page' : undefined}
+            >{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="utilities">
+      <a class="search-link" href={withBase('/search/')} aria-label="Search this site">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+        </svg>
+        <span>Search</span>
+      </a>
+      <ThemeToggle />
+    </div>
+  </div>
+</header>
+
+<noscript>
+  <style>
+    @media (max-width: 900px) {
+      .site-nav { display: block !important; }
+      .menu-toggle { display: none !important; }
+    }
+  </style>
+</noscript>
+
+<script is:inline>
+  (() => {
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.getElementById('site-nav');
+    if (!toggle || !nav) return;
+    const setState = (open) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('is-open', open);
+      if (!open) toggle.focus();
+    };
+    toggle.addEventListener('click', () => setState(toggle.getAttribute('aria-expanded') !== 'true'));
+    nav.addEventListener('click', (event) => {
+      if (event.target.closest('a')) setState(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') setState(false);
+    });
+  })();
+</script>
+
+<style>
+  .site-header {
+    border-bottom: var(--rule);
+    background: var(--surface);
+    position: relative;
+    z-index: 20;
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    min-height: 64px;
+    padding-block: var(--space-3);
+    flex-wrap: wrap;
+  }
+  .brand { text-decoration: none; color: var(--ink); }
+  .brand-text {
+    font-family: var(--sans);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
+  .site-nav { margin-inline: auto; }
+  .site-nav ul {
+    display: flex;
+    gap: var(--space-5);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+  }
+  .site-nav li + li { margin: 0; }
+  .site-nav a {
+    display: inline-block;
+    color: var(--muted);
+    text-decoration: none;
+    font: 500 0.9375rem/1.4 var(--sans);
+    padding: var(--space-2) 0;
+    border-bottom: 2px solid transparent;
+  }
+  .site-nav a:hover { color: var(--ink); }
+  .site-nav a[aria-current='page'] {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+  }
+  .utilities {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-left: auto;
+  }
+  .search-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--muted);
+    text-decoration: none;
+    font: 500 0.9375rem/1 var(--sans);
+    min-height: 32px;
+  }
+  .search-link:hover { color: var(--ink); }
+  .menu-toggle { display: none; }
+
+  @media (max-width: 900px) {
+    .header-inner { gap: var(--space-4); }
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      order: 2;
+      margin-left: auto;
+      background: transparent;
+      border: var(--rule);
+      border-radius: var(--radius-control);
+      color: var(--ink);
+      font: 500 0.9375rem/1 var(--sans);
+      padding: 0 var(--space-3);
+      min-height: 40px;
+      cursor: pointer;
+    }
+    .menu-icon {
+      width: 14px; height: 10px;
+      background:
+        linear-gradient(var(--ink), var(--ink)) top left / 100% 1.5px no-repeat,
+        linear-gradient(var(--ink), var(--ink)) center left / 100% 1.5px no-repeat,
+        linear-gradient(var(--ink), var(--ink)) bottom left / 100% 1.5px no-repeat;
+    }
+    .site-nav {
+      display: none;
+      order: 4;
+      flex-basis: 100%;
+      margin: 0;
+      padding-top: var(--space-3);
+      border-top: var(--rule);
+    }
+    .site-nav.is-open { display: block; }
+    .site-nav ul { flex-direction: column; gap: 0; }
+    .site-nav a { display: block; padding: var(--space-3) 0; }
+    .utilities { order: 3; flex-basis: 100%; margin-left: 0; }
+  }
+
+  @media (max-width: 380px) {
+    .search-link span { display: none; }
+  }
+</style>

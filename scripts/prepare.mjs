@@ -1,0 +1,315 @@
+#!/usr/bin/env node
+/**
+ * Prepare the publication tree from the approved construction package.
+ *
+ * The package in content-source/ is never edited. Every page file under src/pages and
+ * src/content/docs is generated from it, so a route cannot drift from its source: delete the
+ * generated files, run this again, and they are rebuilt from bytes whose hashes were checked
+ * first.
+ *
+ *   node scripts/prepare.mjs
+ */
+import { createHash } from 'node:crypto';
+import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+
+const ROOT = process.cwd();
+const SRC = path.join(ROOT, 'content-source');
+
+/** Routes rendered by Starlight (technical reading). Everything else is editorial. */
+const TECHNICAL = new Set([
+  '/architecture/',
+  '/architecture/principles/',
+  '/architecture/glossary/',
+  '/build/morpheus/architecture/',
+  '/build/morpheus/design/',
+  '/build/morpheus/spec/5/',
+]);
+
+/** Editorial section, ordering and onward reading. Labels come from WEBSITE-BRIEF §4. */
+const EDITORIAL = {
+  '/start/': { section: 'Start here', order: 0 },
+  '/start/manifesto/': { section: 'Start here', order: 1 },
+  '/start/entities/': { section: 'Start here', order: 2 },
+  '/start/behaviour/': { section: 'Start here', order: 3 },
+  '/start/structure/': { section: 'Start here', order: 4 },
+  '/start/ai/': { section: 'Start here', order: 5 },
+  '/explore/': { section: 'Explore', order: 0 },
+  '/explore/notes/': { section: 'Explore', order: 1 },
+  '/explore/collector/': { section: 'Explore', order: 2 },
+  '/explore/reconstruction/': { section: 'Explore', order: 3 },
+  '/explore/research/': { section: 'Explore', order: 4 },
+  '/build/': { section: 'Build', order: 0 },
+  '/build/morpheus/': { section: 'Build', order: 1 },
+  '/build/morpheus/conformance/': { section: 'Build', order: 2 },
+  '/participate/': { section: 'Participate', order: 0 },
+  '/participate/about/': { section: 'Participate', order: 1 },
+};
+
+/** Where the technical documents sit in the sidebar, and their publication status. */
+const TECHNICAL_META = {
+  '/architecture/': {
+    label: 'System architecture', order: 1, source: 'foundations/ActivePEC-ARCHITECTURE.md',
+    status: 'Proposed logical architecture', revision: 'Draft 0.1 · 9 December 2026',
+    description: 'The logical model of an ActivePEC environment: entities, identity, state, participants and authority.',
+  },
+  '/architecture/principles/': {
+    label: 'Principles', order: 2, source: 'foundations/PRINCIPLES.md',
+    status: 'Proposed architectural principles', revision: 'Draft 0.1 · 9 December 2026',
+    description: 'Ten principles, P01–P10, from persistent identity to the limits of authority.',
+  },
+  '/architecture/glossary/': {
+    label: 'Glossary', order: 3, source: 'foundations/GLOSSARY.md',
+    status: 'Proposed canonical vocabulary', revision: 'Draft 0.1 · 9 December 2026',
+    description: 'Canonical vocabulary: entity, object, state, behaviour, participant, entity space.',
+  },
+  '/build/morpheus/architecture/': {
+    label: 'Component architecture', order: 5, source: 'technical/morpheus/ARCHITECTURE.md',
+    status: 'Explanatory, non-normative', revision: '8 December 2026',
+    description: 'How the Morpheus server is organized, and which responsibilities it accepts.',
+  },
+  '/build/morpheus/design/': {
+    label: 'Functional design', order: 6, source: 'technical/morpheus/DESIGN.md',
+    status: 'Explanatory, non-normative', revision: '8 December 2026',
+    description: 'Operations, event sequences and dependencies of the Morpheus server.',
+  },
+  '/build/morpheus/spec/5/': {
+    label: 'SPEC-5', order: 7, source: 'technical/morpheus/Morpheus-SPEC-5.md',
+    status: 'Candidate contract, not a certified release', revision: 'Baseline 8 December 2026',
+    description: 'Morpheus SPEC-5: the server-only reconstruction contract, preserved verbatim.',
+  },
+};
+
+/** Reading sequence per section, as the brief's editorial order. */
+const SEQUENCE = {
+  'Start here': ['/start/', '/start/manifesto/', '/start/entities/', '/start/behaviour/',
+                 '/start/structure/', '/start/ai/'],
+  Explore: ['/explore/', '/explore/notes/', '/explore/collector/', '/explore/reconstruction/',
+            '/explore/research/'],
+  Build: ['/build/', '/build/morpheus/', '/build/morpheus/conformance/'],
+  Participate: ['/participate/', '/participate/about/'],
+};
+
+/** Descriptions for pages whose source carries none. Written from the page itself. */
+const DESCRIPTIONS = {
+  '/start/': 'A guided reading sequence through ActivePEC, from the manifesto to the architecture.',
+  '/start/manifesto/': 'The ActivePEC manifesto: computing beyond applications.',
+  '/explore/': 'Three experiments that ask what changes when applications become participants.',
+  '/explore/notes/': 'A note that keeps its identity when the application that created it is gone.',
+  '/explore/collector/': 'An entity whose behaviour can be activated periodically, and whose results persist.',
+  '/explore/reconstruction/': 'A behavioural contract that outlives the server that implemented it.',
+  '/explore/research/': 'Ten open questions, A01–A10, and the investigations they propose.',
+  '/build/': 'How to build a participant, and how to build an independent implementation.',
+  '/build/morpheus/': 'Morpheus, the experimental entity server that ActivePEC grew out of.',
+  '/build/morpheus/conformance/': 'What conformance means here, what has been reported, and what is not claimed.',
+  '/participate/': 'Ways to contribute without writing an entity server.',
+  '/participate/about/': 'Origins, scope, status and governance of the ActivePEC initiative.',
+};
+
+const titles = {};
+
+function sha256(buffer) {
+  return createHash('sha256').update(buffer).digest('hex');
+}
+
+function splitFrontmatter(text) {
+  if (!text.startsWith('---\n')) return { data: {}, body: text };
+  const end = text.indexOf('\n---\n', 4);
+  if (end === -1) return { data: {}, body: text };
+  const raw = text.slice(4, end);
+  const data = {};
+  for (const line of raw.split('\n')) {
+    const match = line.match(/^([a-zA-Z_]+):\s*(.*)$/);
+    if (match) data[match[1]] = match[2].trim().replace(/^["']|["']$/g, '');
+  }
+  return { data, body: text.slice(end + 5) };
+}
+
+/** Remove the leading H1: the layout owns the page's single H1. */
+function stripLeadingH1(body) {
+  const match = body.match(/^\s*#\s+(.+?)\s*\n/);
+  if (!match) return { title: null, body };
+  return { title: match[1].replace(/\s+—\s+/g, ' — '), body: body.slice(match[0].length).replace(/^\n+/, '') };
+}
+
+/** Repoint package-relative asset paths at the published asset tree. */
+function rewriteAssets(body) {
+  return body
+    .replace(/\]\((?:\.\.\/)+assets\//g, '](/assets/')
+    .replace(/!\[([^\]]*)\]\(\.\.\/assets\//g, '![$1](/assets/');
+}
+
+/**
+ * Cross-references between the source documents are written as sibling file names
+ * ("PRINCIPLES.md"), which mean nothing on the web. Each is mapped to the route — or the download —
+ * where that document actually lives. The source files are not edited: the mapping happens here,
+ * when the page is generated.
+ */
+const MD_LINKS = {
+  'MANIFESTO.md': '/start/manifesto/',
+  'PRINCIPLES.md': '/architecture/principles/',
+  'GLOSSARY.md': '/architecture/glossary/',
+  'POSITIONING.md': '/downloads/foundations/POSITIONING.md',
+  'Morpheus-SPEC-5.md': '/build/morpheus/spec/5/',
+  'DESIGN.md': '/build/morpheus/design/',
+  'ARCHITECTURE.md': '/architecture/',
+};
+const MD_LINKS_TECHNICAL = {
+  'ARCHITECTURE.md': '/build/morpheus/architecture/',
+  'DESIGN.md': '/build/morpheus/design/',
+  'Morpheus-SPEC-5.md': '/build/morpheus/spec/5/',
+  'PRINCIPLES.md': '/architecture/principles/',
+  'GLOSSARY.md': '/architecture/glossary/',
+};
+
+/**
+ * `<path:oid>` in a route table is a literal parameter name, but CommonMark reads `<scheme:rest>`
+ * as an autolink and renders a link to nowhere. Escaping the angle brackets keeps the exact
+ * characters visible as text, which is what the contract means.
+ */
+function escapeAutolinkLookalikes(body) {
+  return body.replace(/<(path:[a-zA-Z0-9_]+)>/g, '&lt;$1&gt;');
+}
+
+function rewriteCrossReferences(body, sourceFile) {
+  const map = sourceFile.startsWith('technical/morpheus/')
+    ? { ...MD_LINKS, ...MD_LINKS_TECHNICAL }
+    : MD_LINKS;
+  return body.replace(/\]\((?:[^)]*\/)?([A-Za-z0-9._-]+\.md)(#[^)]*)?\)/g, (whole, name, hash) => {
+    const route = map[name];
+    if (!route) return whole;
+    return `](${route}${hash || ''})`;
+  });
+}
+
+async function main() {
+  // 0 — the package's own hashes, checked before anything is read from it.
+  const sums = (await readFile(path.join(SRC, 'SHA256SUMS'), 'utf8')).trim().split('\n');
+  const failures = [];
+  for (const line of sums) {
+    const match = line.match(/^([a-f0-9]{64})\s+\*?(.+)$/);
+    if (!match) continue;
+    const [, expected, file] = match;
+    const actual = sha256(await readFile(path.join(SRC, file)));
+    if (actual !== expected) failures.push(file);
+  }
+  if (failures.length) {
+    console.error('Source hashes do not match SHA256SUMS:', failures.join(', '));
+    process.exit(1);
+  }
+  console.log(`sources: ${sums.length} files verified against SHA256SUMS`);
+
+  const routes = JSON.parse(await readFile(path.join(SRC, 'ROUTES.json'), 'utf8'));
+
+  // 1 — clean generated trees.
+  await rm(path.join(ROOT, 'src/pages/start'), { recursive: true, force: true });
+  await rm(path.join(ROOT, 'src/pages/explore'), { recursive: true, force: true });
+  await rm(path.join(ROOT, 'src/pages/build'), { recursive: true, force: true });
+  await rm(path.join(ROOT, 'src/pages/participate'), { recursive: true, force: true });
+  await rm(path.join(ROOT, 'src/content/docs/architecture'), { recursive: true, force: true });
+  await rm(path.join(ROOT, 'src/content/docs/build'), { recursive: true, force: true });
+  await rm(path.join(ROOT, 'public/assets'), { recursive: true, force: true });
+  await rm(path.join(ROOT, 'public/downloads'), { recursive: true, force: true });
+
+  await cp(path.join(SRC, 'assets'), path.join(ROOT, 'public/assets'), { recursive: true });
+
+  // 2 — downloads: the raw artefacts, byte for byte.
+  const downloads = [
+    ['technical/morpheus/Morpheus-SPEC-5.md', 'downloads/morpheus/Morpheus-SPEC-5.md'],
+    ['technical/morpheus/Morpheus-SPEC-5-uncertainties.json', 'downloads/morpheus/Morpheus-SPEC-5-uncertainties.json'],
+    ['technical/morpheus/ARCHITECTURE.md', 'downloads/morpheus/ARCHITECTURE.md'],
+    ['technical/morpheus/DESIGN.md', 'downloads/morpheus/DESIGN.md'],
+    ['foundations/ActivePEC-ARCHITECTURE.md', 'downloads/foundations/ActivePEC-ARCHITECTURE.md'],
+    ['foundations/PRINCIPLES.md', 'downloads/foundations/PRINCIPLES.md'],
+    ['foundations/GLOSSARY.md', 'downloads/foundations/GLOSSARY.md'],
+    ['foundations/MANIFESTO.md', 'downloads/foundations/MANIFESTO.md'],
+    ['foundations/POSITIONING.md', 'downloads/foundations/POSITIONING.md'],
+  ];
+  const manifest = [];
+  for (const [from, to] of downloads) {
+    const bytes = await readFile(path.join(SRC, from));
+    const target = path.join(ROOT, 'public', to);
+    await mkdir(path.dirname(target), { recursive: true });
+    await writeFile(target, bytes);
+    manifest.push({ source: from, published: '/' + to, bytes: bytes.length, sha256: sha256(bytes) });
+  }
+
+  // 3 — the pages. Titles are resolved first so prev/next labels can name pages not yet written.
+  const prepared = [];
+  for (const [route, sourceFile] of Object.entries(routes)) {
+    if (route === '/') continue; // composed by hand in src/pages/index.astro
+    const raw = await readFile(path.join(SRC, sourceFile), 'utf8');
+    const { data, body } = splitFrontmatter(raw);
+    const stripped = stripLeadingH1(body);
+    prepared.push({
+      route, sourceFile, data, body: stripped.body,
+      title: data.title || stripped.title || route,
+    });
+    titles[route] = data.title || stripped.title || route;
+  }
+
+  const written = [];
+  for (const item of prepared) {
+    const { route, sourceFile, data, body, title } = item;
+    const description = data.description || DESCRIPTIONS[route] || '';
+    const cleanBody = escapeAutolinkLookalikes(rewriteCrossReferences(rewriteAssets(body), sourceFile));
+
+    if (TECHNICAL.has(route)) {
+      const meta = TECHNICAL_META[route];
+      const target = path.join(ROOT, 'src/content/docs', route.slice(1), 'index.md');
+      await mkdir(path.dirname(target), { recursive: true });
+      const front = [
+        '---',
+        `title: ${JSON.stringify(title)}`,
+        `description: ${JSON.stringify(description)}`,
+        `sidebar:`,
+        `  label: ${JSON.stringify(meta.label)}`,
+        `  order: ${meta.order}`,
+        `publicationStatus: ${JSON.stringify(meta.status)}`,
+        `revision: ${JSON.stringify(meta.revision)}`,
+        `sourceFile: ${JSON.stringify(meta.source)}`,
+        `---`,
+        '',
+      ].join('\n');
+      await writeFile(target, front + cleanBody);
+      written.push({ route, kind: 'technical', source: sourceFile, title });
+    } else {
+      const target = path.join(ROOT, 'src/pages', route.slice(1), 'index.md');
+      await mkdir(path.dirname(target), { recursive: true });
+      const depth = route.slice(1).split('/').filter(Boolean).length;
+      const layout = path.relative(path.dirname(target), path.join(ROOT, 'src/layouts/Editorial.astro'));
+      const section = EDITORIAL[route].section;
+      const sequence = SEQUENCE[section];
+      const index = sequence.indexOf(route);
+      const prev = index > 0 ? sequence[index - 1] : null;
+      const next = index >= 0 && index < sequence.length - 1 ? sequence[index + 1] : null;
+      const front = [
+        '---',
+        `layout: ${JSON.stringify(layout)}`,
+        `title: ${JSON.stringify(title)}`,
+        `description: ${JSON.stringify(description)}`,
+        `section: ${JSON.stringify(section)}`,
+        `status: ${JSON.stringify(data.status || 'draft')}`,
+        prev ? `prevHref: ${JSON.stringify(prev)}` : 'prevHref: null',
+        prev ? `prevLabel: ${JSON.stringify(titles[prev] || prev)}` : 'prevLabel: null',
+        next ? `nextHref: ${JSON.stringify(next)}` : 'nextHref: null',
+        next ? `nextLabel: ${JSON.stringify(titles[next] || next)}` : 'nextLabel: null',
+        '---',
+        '',
+      ].join('\n');
+      await writeFile(target, front + cleanBody);
+      written.push({ route, kind: 'editorial', source: sourceFile, title });
+    }
+  }
+
+  await writeFile(path.join(ROOT, 'src/data/routes.json'),
+    JSON.stringify({ routes: written, downloads: manifest }, null, 2));
+
+  console.log(`pages: ${written.length} generated (${written.filter((p) => p.kind === 'technical').length} technical, ${written.filter((p) => p.kind === 'editorial').length} editorial)`);
+  console.log(`downloads: ${manifest.length} raw artefacts copied`);
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

@@ -1,0 +1,49 @@
+---
+/**
+ * Technical page title, with the publication metadata the contract requires beside it:
+ * title, revision, status and a link to the exact source bytes that were rendered.
+ *
+ * Everything shown here comes from the document's own frontmatter, which prepare.mjs writes from
+ * the construction package. Nothing is summarised or paraphrased.
+ */
+const data = Astro.locals.starlightRoute.entry.data;
+// Starlight's own page-title anchor id, kept literal because the package does not export it.
+const PAGE_TITLE_ID = '_top';
+
+const slugs = {
+  'technical/morpheus/Morpheus-SPEC-5.md': '/downloads/morpheus/Morpheus-SPEC-5.md',
+  'technical/morpheus/ARCHITECTURE.md': '/downloads/morpheus/ARCHITECTURE.md',
+  'technical/morpheus/DESIGN.md': '/downloads/morpheus/DESIGN.md',
+  'foundations/ActivePEC-ARCHITECTURE.md': '/downloads/foundations/ActivePEC-ARCHITECTURE.md',
+  'foundations/PRINCIPLES.md': '/downloads/foundations/PRINCIPLES.md',
+  'foundations/GLOSSARY.md': '/downloads/foundations/GLOSSARY.md',
+};
+const download = data.sourceFile ? slugs[data.sourceFile] : undefined;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const downloadHref = download ? base + download : undefined;
+---
+<h1 id="_top">{data.title}</h1>
+
+<div class="pub-meta">
+  {data.revision && <span><strong>Revision:</strong> {data.revision}</span>}
+  {data.publicationStatus && <span><strong>Status:</strong> {data.publicationStatus}</span>}
+  {downloadHref && (
+    <span>
+      <a href={downloadHref}>Markdown source</a>
+      <span aria-hidden="true"> · </span>
+      <a href={base + '/downloads/morpheus/Morpheus-SPEC-5-uncertainties.json'}>Uncertainty register</a>
+    </span>
+  )}
+</div>
+
+<style>
+  h1 {
+    margin-top: 1rem;
+    font-size: var(--h1-technical);
+    line-height: 1.18;
+    font-weight: 600;
+    color: var(--sl-color-white);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+</style>

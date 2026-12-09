@@ -1,0 +1,103 @@
+---
+import '../styles/tokens.css';
+import '../styles/editorial.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { withBase } from '../lib/url';
+
+interface Props {
+  title: string;
+  description?: string;
+  section?: string;
+  status?: string;
+  prevHref?: string | null;
+  prevLabel?: string | null;
+  nextHref?: string | null;
+  nextLabel?: string | null;
+}
+
+const {
+  title, description, section, status,
+  prevHref, prevLabel, nextHref, nextLabel,
+} = Astro.props;
+
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site ?? 'https://activepec.org').href;
+const sectionHref = section
+  ? { 'Start here': '/start/', Explore: '/explore/', Build: '/build/', Participate: '/participate/' }[section]
+  : null;
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · ActivePEC</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={withBase('/assets/brand/mark.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#19272E" />
+    <meta property="og:title" content={`${title} · ActivePEC`} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:type" content="article" />
+    <script is:inline>
+      // Applied before first paint so the stored theme never flashes.
+      (() => {
+        try {
+          const stored = localStorage.getItem('activepec-theme');
+          if (stored === 'dark' || stored === 'light') {
+            document.documentElement.setAttribute('data-theme', stored);
+          }
+        } catch (error) { /* storage may be unavailable; the media query decides */ }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header current={path} />
+
+    <main id="main" class="editorial-main">
+      <div class="shell">
+        <div class="editorial-column">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <ol>
+              <li><a href={withBase('/')}>Home</a></li>
+              {section && sectionHref && (
+                <li><a href={withBase(sectionHref)}>{section}</a></li>
+              )}
+              <li aria-current="page">{title}</li>
+            </ol>
+          </nav>
+
+          {section && <p class="kicker">{section}</p>}
+          <h1 class="editorial-title">{title}</h1>
+          {description && <p class="standfirst">{description}</p>}
+          {status === 'draft' && <p class="draft-note">Draft — under editorial review.</p>}
+
+          <div class="prose">
+            <slot />
+          </div>
+
+          {(prevHref || nextHref) && (
+            <nav class="sequence" aria-label="Reading sequence">
+              {prevHref && (
+                <a class="sequence-prev" href={withBase(prevHref)}>
+                  <span class="sequence-label">Previous</span>
+                  <span class="sequence-title">{prevLabel}</span>
+                </a>
+              )}
+              {nextHref && (
+                <a class="sequence-next" href={withBase(nextHref)}>
+                  <span class="sequence-label">Next</span>
+                  <span class="sequence-title">{nextLabel}</span>
+                </a>
+              )}
+            </nav>
+          )}
+        </div>
+      </div>
+    </main>
+
+    <Footer />
+  </body>
+</html>

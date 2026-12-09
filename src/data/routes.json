@@ -1,0 +1,192 @@
+{
+  "routes": [
+    {
+      "route": "/architecture/",
+      "kind": "technical",
+      "source": "foundations/ActivePEC-ARCHITECTURE.md",
+      "title": "ActivePEC — Architecture"
+    },
+    {
+      "route": "/architecture/principles/",
+      "kind": "technical",
+      "source": "foundations/PRINCIPLES.md",
+      "title": "ActivePEC — Principles"
+    },
+    {
+      "route": "/architecture/glossary/",
+      "kind": "technical",
+      "source": "foundations/GLOSSARY.md",
+      "title": "ActivePEC — Glossary"
+    },
+    {
+      "route": "/build/morpheus/architecture/",
+      "kind": "technical",
+      "source": "technical/morpheus/ARCHITECTURE.md",
+      "title": "Morpheus — Architecture"
+    },
+    {
+      "route": "/build/morpheus/design/",
+      "kind": "technical",
+      "source": "technical/morpheus/DESIGN.md",
+      "title": "Morpheus — Functional design"
+    },
+    {
+      "route": "/build/morpheus/spec/5/",
+      "kind": "technical",
+      "source": "technical/morpheus/Morpheus-SPEC-5.md",
+      "title": "Morpheus — SPEC-5: server-only reconstruction contract"
+    },
+    {
+      "route": "/build/",
+      "kind": "editorial",
+      "source": "editorial/build/index.md",
+      "title": "Build"
+    },
+    {
+      "route": "/build/morpheus/conformance/",
+      "kind": "editorial",
+      "source": "editorial/build/morpheus/conformance.md",
+      "title": "Specifications and conformance"
+    },
+    {
+      "route": "/build/morpheus/",
+      "kind": "editorial",
+      "source": "editorial/build/morpheus/index.md",
+      "title": "Morpheus — an experimental entity server"
+    },
+    {
+      "route": "/explore/collector/",
+      "kind": "editorial",
+      "source": "editorial/explore/collector.md",
+      "title": "An entity that keeps looking"
+    },
+    {
+      "route": "/explore/",
+      "kind": "editorial",
+      "source": "editorial/explore/index.md",
+      "title": "Explore the possibilities"
+    },
+    {
+      "route": "/explore/notes/",
+      "kind": "editorial",
+      "source": "editorial/explore/notes.md",
+      "title": "A note that does not belong to a notes app"
+    },
+    {
+      "route": "/explore/reconstruction/",
+      "kind": "editorial",
+      "source": "editorial/explore/reconstruction.md",
+      "title": "Software that can be reconstructed"
+    },
+    {
+      "route": "/explore/research/",
+      "kind": "editorial",
+      "source": "editorial/explore/research.md",
+      "title": "Questions worth investigating"
+    },
+    {
+      "route": "/participate/about/",
+      "kind": "editorial",
+      "source": "editorial/participate/about.md",
+      "title": "About ActivePEC"
+    },
+    {
+      "route": "/participate/",
+      "kind": "editorial",
+      "source": "editorial/participate/index.md",
+      "title": "Participate"
+    },
+    {
+      "route": "/start/ai/",
+      "kind": "editorial",
+      "source": "editorial/start/ai.md",
+      "title": "A place for artificial intelligence"
+    },
+    {
+      "route": "/start/behaviour/",
+      "kind": "editorial",
+      "source": "editorial/start/behaviour.md",
+      "title": "When information can do something"
+    },
+    {
+      "route": "/start/entities/",
+      "kind": "editorial",
+      "source": "editorial/start/entities.md",
+      "title": "Things that endure"
+    },
+    {
+      "route": "/start/",
+      "kind": "editorial",
+      "source": "editorial/start/index.md",
+      "title": "Start here"
+    },
+    {
+      "route": "/start/manifesto/",
+      "kind": "editorial",
+      "source": "editorial/start/manifesto.md",
+      "title": "Computing beyond applications"
+    },
+    {
+      "route": "/start/structure/",
+      "kind": "editorial",
+      "source": "editorial/start/structure.md",
+      "title": "Structure through use"
+    }
+  ],
+  "downloads": [
+    {
+      "source": "technical/morpheus/Morpheus-SPEC-5.md",
+      "published": "/downloads/morpheus/Morpheus-SPEC-5.md",
+      "bytes": 64475,
+      "sha256": "b3866a8354ce3ecacee921751285fe69ba7dd51e77a40d5d6bfeb0f5c8aa7b9d"
+    },
+    {
+      "source": "technical/morpheus/Morpheus-SPEC-5-uncertainties.json",
+      "published": "/downloads/morpheus/Morpheus-SPEC-5-uncertainties.json",
+      "bytes": 20724,
+      "sha256": "6a9c21db276b25f58777a2b3b98a67dab1ec44516ad3949b02fd2eeaf4c5a749"
+    },
+    {
+      "source": "technical/morpheus/ARCHITECTURE.md",
+      "published": "/downloads/morpheus/ARCHITECTURE.md",
+      "bytes": 25013,
+      "sha256": "55003697e1d595cf9ce46f32f5e454c6e5585f854d1e922d34f3dd74ddfcdd10"
+    },
+    {
+      "source": "technical/morpheus/DESIGN.md",
+      "published": "/downloads/morpheus/DESIGN.md",
+      "bytes": 39599,
+      "sha256": "52f689fc4b1213c149e3514b7295839fde376cf81e2a08254e0f9551e986876c"
+    },
+    {
+      "source": "foundations/ActivePEC-ARCHITECTURE.md",
+      "published": "/downloads/foundations/ActivePEC-ARCHITECTURE.md",
+      "bytes": 31504,
+      "sha256": "73e42d7c9c97a83edb2de27ffad391679cbd8044c690dae1b0360257ac6386de"
+    },
+    {
+      "source": "foundations/PRINCIPLES.md",
+      "published": "/downloads/foundations/PRINCIPLES.md",
+      "bytes": 27256,
+      "sha256": "ccd7a2e15b90b72e79e4af3dce4340c5a1fe9b003343e78f46039b2ed7fc8a1a"
+    },
+    {
+      "source": "foundations/GLOSSARY.md",
+      "published": "/downloads/foundations/GLOSSARY.md",
+      "bytes": 29268,
+      "sha256": "24a6d6fe83ae08c547b180411421519572019497896d3d43885971cb50b035cc"
+    },
+    {
+      "source": "foundations/MANIFESTO.md",
+      "published": "/downloads/foundations/MANIFESTO.md",
+      "bytes": 12167,
+      "sha256": "98284dda4ad5b9e613a05a2ac8c4c1ce0539bb4befb4b0a935d65d04491f6960"
+    },
+    {
+      "source": "foundations/POSITIONING.md",
+      "published": "/downloads/foundations/POSITIONING.md",
+      "bytes": 19968,
+      "sha256": "bae5adabe7aa2086ca124544081946b0204b68f5170d1e1c93fb64687e75ab12"
+    }
+  ]
+}

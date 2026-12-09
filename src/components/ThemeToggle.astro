@@ -1,0 +1,65 @@
+---
+/**
+ * Theme control: System / Light / Dark.
+ *
+ * The stored choice is applied before first paint by the inline script in Editorial.astro and in
+ * the Starlight head; this component only reflects and changes it. With JavaScript unavailable the
+ * script never runs and the stylesheet's prefers-color-scheme rule decides — nothing here is inert
+ * in a way that breaks reading.
+ */
+---
+<div class="theme" role="group" aria-label="Colour theme">
+  <button type="button" data-theme-value="system" aria-pressed="false" title="Follow the system setting">Auto</button>
+  <button type="button" data-theme-value="light" aria-pressed="false" title="Light theme">Light</button>
+  <button type="button" data-theme-value="dark" aria-pressed="false" title="Dark theme">Dark</button>
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const buttons = document.querySelectorAll('[data-theme-value]');
+    const stored = localStorage.getItem('activepec-theme') || 'system';
+    const apply = (value) => {
+      if (value === 'system') root.removeAttribute('data-theme');
+      else root.setAttribute('data-theme', value);
+      buttons.forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.themeValue === value));
+      });
+    };
+    apply(stored);
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        localStorage.setItem('activepec-theme', button.dataset.themeValue);
+        apply(button.dataset.themeValue);
+      });
+    });
+  })();
+</script>
+
+<style>
+  .theme {
+    display: inline-flex;
+    border: var(--rule);
+    border-radius: var(--radius-control);
+    overflow: hidden;
+  }
+  .theme button {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    border-right: var(--rule);
+    color: var(--muted);
+    font: 500 0.75rem/1 var(--sans);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0 0.55rem;
+    min-height: 32px;
+    cursor: pointer;
+  }
+  .theme button:last-child { border-right: 0; }
+  .theme button:hover { color: var(--ink); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .theme button[aria-pressed='true'] {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+</style>

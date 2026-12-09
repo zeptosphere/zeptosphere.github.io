@@ -1,0 +1,68 @@
+{
+  "generatedAt": "2026-12-09T13:31:42.130Z",
+  "counts": {
+    "PASS": 10
+  },
+  "results": [
+    {
+      "id": "AC01",
+      "name": "All 23 routes render with exactly one H1",
+      "status": "PASS",
+      "detail": "23 routes, one H1 each"
+    },
+    {
+      "id": "AC04",
+      "name": "Internal links, anchors and assets resolve",
+      "status": "PASS",
+      "detail": "23 pages crawled, no broken targets"
+    },
+    {
+      "id": "AC05",
+      "name": "No page-wide horizontal overflow at five widths",
+      "status": "PASS",
+      "detail": "115 page/width combinations"
+    },
+    {
+      "id": "AC06",
+      "name": "Automated accessibility scan, six pages, both themes",
+      "status": "PASS",
+      "detail": "no violations at WCAG 2.0/2.1 A and AA tags"
+    },
+    {
+      "id": "AC06k",
+      "name": "Keyboard: skip link, menu disclosure, theme control",
+      "status": "PASS",
+      "detail": "skip link first, menu toggles with Escape, theme applies"
+    },
+    {
+      "id": "AC11",
+      "name": "Search returns results for eight required terms",
+      "status": "PASS",
+      "detail": "8 queries, all non-empty"
+    },
+    {
+      "id": "AC13",
+      "name": "Reading and navigation work without JavaScript",
+      "status": "PASS",
+      "detail": "home, manifesto and principles readable with JS disabled"
+    },
+    {
+      "id": "AC08",
+      "name": "Every figure has an alternative; no broken images",
+      "status": "PASS",
+      "detail": "all figures covered, all images load"
+    },
+    {
+      "id": "AC10",
+      "name": "Stable anchors, revision/status, no overclaim, no duplicate ids",
+      "status": "PASS",
+      "detail": "P01–P10, A01–A10 present; SPEC-5 shows revision, status and source; no duplicate ids"
+    },
+    {
+      "id": "SHOT",
+      "name": "Screenshots: six pages, three widths, two themes",
+      "status": "PASS",
+      "detail": "screenshots/*.png"
+    }
+  ]
+}

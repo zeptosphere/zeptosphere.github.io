@@ -1,0 +1,213 @@
+---
+import '../styles/tokens.css';
+import '../styles/editorial.css';
+import '../styles/home.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { withBase } from '../lib/url';
+
+const title = 'ActivePEC — Computing beyond applications';
+const description =
+  'ActivePEC is an open technology initiative exploring digital entities with identities of their own, information that can evolve, and behaviour that can be activated when needed.';
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://activepec.org').href;
+
+const examples = [
+  {
+    href: '/explore/notes/',
+    title: 'A note that does not belong to a notes app.',
+    body: 'Begin with the familiar: a note that keeps its identity across authorized interactions, whichever interface is open.',
+    image: 'continuity',
+    alt: 'Three snapshots of the same note, gaining a date and a relationship to a route while retaining identity N.',
+  },
+  {
+    href: '/explore/collector/',
+    title: 'An entity that keeps looking.',
+    body: 'A collector whose behaviour can be activated periodically, and whose results persist after the session that started it has ended.',
+    image: 'collector',
+    alt: 'A schedule initiates an execution operation associated with a collector; the operation queries a service and returns results or failure.',
+  },
+  {
+    href: '/explore/reconstruction/',
+    title: 'Software that can be reconstructed.',
+    body: 'A behavioural contract precise enough that a second implementation can be built from the document alone.',
+    image: 'explore-reconstruction',
+    alt: 'A specification is read by an independent implementer and judged by a conformance suite against the running system.',
+  },
+];
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={withBase('/assets/brand/mark.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#19272E" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'ActivePEC',
+      alternateName: 'Active Persistent Entity Computing',
+      url: 'https://activepec.org/',
+      description,
+    })} />
+    <script is:inline>
+      (() => {
+        try {
+          const stored = localStorage.getItem('activepec-theme');
+          if (stored === 'dark' || stored === 'light') {
+            document.documentElement.setAttribute('data-theme', stored);
+          }
+        } catch (error) { /* the media query decides */ }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header current={Astro.url.pathname} />
+
+    <main id="main">
+      <!-- 1 — the proposition, on the dark surface -->
+      <section class="hero on-dark" aria-labelledby="hero-title">
+        <div class="shell hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Active Persistent Entity Computing</p>
+            <h1 id="hero-title">Computing beyond applications.</h1>
+            <p class="hero-lead">
+              Imagine digital entities with identities of their own, information that can evolve, and
+              behaviour that can be activated when needed. Applications and AI agents can interact
+              with those entities without being the sole reason for their existence.
+            </p>
+            <p class="hero-lead hero-lead-quiet">
+              ActivePEC is an open technology initiative exploring this possibility through working
+              software, published architectures, precise specifications and independent
+              implementations.
+            </p>
+            <p class="hero-actions">
+              <a class="button-primary" href={withBase('/start/')}>Start here</a>
+              <a class="button-secondary" href={withBase('/architecture/')}>Explore the architecture</a>
+            </p>
+          </div>
+
+          <figure class="hero-figure">
+            <img class="hero-image" src={withBase('/assets/illustrations/hero-continuity-dark.svg')} alt="" loading="eager" decoding="async" width="640" height="420" />
+            <figcaption>
+              One identity at successive moments. The centre stays the same; state and optional
+              capabilities change around it. An illustration, not a stored revision history.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 2 — a different starting point -->
+      <section class="section" aria-labelledby="model-title">
+        <div class="shell">
+          <div class="section-head">
+            <h2 id="model-title">A different starting point</h2>
+            <p class="section-intro">
+              In the familiar arrangement, each application owns the information it creates. In the
+              arrangement ActivePEC investigates, participants interact with a shared space of
+              entities that outlive any one of them.
+            </p>
+          </div>
+
+          <figure class="compare">
+            <img class="only-light wide-image" src={withBase('/assets/illustrations/organizing-models.svg')} alt="" loading="lazy" decoding="async" />
+            <img class="only-dark wide-image" src={withBase('/assets/illustrations/organizing-models-dark.svg')} alt="" loading="lazy" decoding="async" />
+            <figcaption>
+              Two organizing models. Conventional applications can also share information; this is a
+              difference of architectural emphasis, not a claim that applications cannot share.
+              Neither model is labelled better.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 3 — three concrete examples -->
+      <section class="section section-alt" aria-labelledby="examples-title">
+        <div class="shell">
+          <h2 id="examples-title">Three ways to explore</h2>
+          <ul class="cards">
+            {examples.map((example) => (
+              <li class="card">
+                <a class="card-link" href={withBase(example.href)}>
+                  <img src={withBase(`/assets/illustrations/${example.image}.svg`)} alt="" loading="lazy" decoding="async" />
+                  <h3>{example.title}</h3>
+                  <p>{example.body}</p>
+                  <span class="card-more">Read the example</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4 — evidence and limits -->
+      <section class="section" aria-labelledby="evidence-title">
+        <div class="shell evidence-grid">
+          <div>
+            <h2 id="evidence-title">Grounded in experiments, not in claims</h2>
+            <p>
+              ActivePEC grew out of Sodea and the Morpheus server experiments: a single-server
+              environment in which objects persist across applications, carry optional behaviour, and
+              can be reconstructed from a written contract.
+            </p>
+            <p>
+              The scope is deliberately narrow. These are single-server experiments. Execution
+              isolation, governance, portability and distribution remain open questions, and the
+              published contract is a candidate revision rather than a standard.
+            </p>
+          </div>
+          <div class="evidence-links">
+            <p class="evidence-label">Where the evidence is</p>
+            <ul>
+              <li><a href={withBase('/explore/reconstruction/')}>The reconstruction experiment</a></li>
+              <li><a href={withBase('/build/morpheus/')}>Morpheus, the experimental server</a></li>
+              <li><a href={withBase('/build/morpheus/spec/5/')}>SPEC-5, the candidate contract</a></li>
+              <li><a href={withBase('/build/morpheus/conformance/')}>What conformance does and does not establish</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 — two reading paths -->
+      <section class="section section-alt" aria-labelledby="paths-title">
+        <div class="shell">
+          <h2 id="paths-title">Two ways in</h2>
+          <div class="paths">
+            <a class="path" href={withBase('/architecture/')}>
+              <span class="path-label">Architecture</span>
+              <span class="path-title">Why and how</span>
+              <span class="path-body">The logical model, ten principles and the vocabulary they are stated in.</span>
+            </a>
+            <a class="path" href={withBase('/build/')}>
+              <span class="path-label">Build</span>
+              <span class="path-title">What exactly to implement</span>
+              <span class="path-body">Component documents, the numbered contract, and how an implementation is judged.</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 — the invitation -->
+      <section class="section invitation on-dark" aria-labelledby="invite-title">
+        <div class="shell invitation-inner">
+          <h2 id="invite-title">An invitation</h2>
+          <p class="invitation-quote">
+            You do not have to write a server to contribute. Explore a use case, challenge a
+            principle, propose an experiment, improve a specification or implement a contract
+            independently.
+          </p>
+          <a class="button-primary" href={withBase('/participate/')}>Participate</a>
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+  </body>
+</html>

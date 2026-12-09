@@ -1,0 +1,154 @@
+/* Technical reading template — Starlight, restyled to the ActivePEC tokens.
+   DESIGN-SYSTEM §6 (technical document) and §4 (typography). */
+
+:root {
+  --sl-font: var(--sans);
+  --sl-font-mono: var(--mono);
+  --sl-content-width: 880px;
+  --sl-sidebar-width: 15rem;
+  --sl-line-height: 1.65;
+  --sl-text-base: 1rem;
+}
+
+/* Light theme */
+:root[data-theme='light'],
+:root:not([data-theme='dark']) {
+  --sl-color-bg: #F8F7F3;
+  --sl-color-bg-nav: #F8F7F3;
+  --sl-color-bg-sidebar: #F8F7F3;
+  --sl-color-bg-inline-code: #EDEFEF;
+  --sl-color-text: #19272E;
+  --sl-color-text-accent: #176477;
+  --sl-color-text-invert: #FFFFFF;
+  --sl-color-hairline: #CED5D5;
+  --sl-color-hairline-light: #DDE2E2;
+  --sl-color-hairline-shade: #CED5D5;
+  --sl-color-accent-low: #DCEAEE;
+  --sl-color-accent: #176477;
+  --sl-color-accent-high: #124E5C;
+  --sl-color-white: #19272E;
+  --sl-color-gray-1: #19272E;
+  --sl-color-gray-2: #35484F;
+  --sl-color-gray-3: #52636C;
+  --sl-color-gray-4: #647783;
+  --sl-color-gray-5: #A9B5B8;
+  --sl-color-gray-6: #CED5D5;
+  --sl-color-gray-7: #EDEFEF;
+  --sl-color-black: #FFFFFF;
+}
+
+/* Dark theme */
+:root[data-theme='dark'] {
+  --sl-color-bg: #19272E;
+  --sl-color-bg-nav: #19272E;
+  --sl-color-bg-sidebar: #19272E;
+  --sl-color-bg-inline-code: #101C23;
+  --sl-color-text: #E7EFF1;
+  --sl-color-text-accent: #A9D6E0;
+  --sl-color-text-invert: #19272E;
+  --sl-color-hairline: #526772;
+  --sl-color-hairline-light: #3D5561;
+  --sl-color-hairline-shade: #526772;
+  --sl-color-accent-low: #1D3B45;
+  --sl-color-accent: #A9D6E0;
+  --sl-color-accent-high: #CDE7EE;
+  --sl-color-white: #E7EFF1;
+  --sl-color-gray-1: #E7EFF1;
+  --sl-color-gray-2: #C6D5DB;
+  --sl-color-gray-3: #B9C9D1;
+  --sl-color-gray-4: #91A5AE;
+  --sl-color-gray-5: #526772;
+  --sl-color-gray-6: #38505A;
+  --sl-color-gray-7: #22343D;
+  --sl-color-black: #19272E;
+}
+
+/* The technical body is sans, at 80 characters, not the editorial serif. */
+.sl-markdown-content {
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  max-width: 80ch;
+}
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3,
+.sl-markdown-content h4 {
+  font-family: var(--sans);
+  letter-spacing: -0.012em;
+}
+.sl-markdown-content h2 {
+  font-size: 1.75rem;
+  line-height: 1.25;
+  margin-top: 2em;
+  padding-top: 0.6em;
+  border-top: 1px solid var(--sl-color-hairline-light);
+}
+.sl-markdown-content h3 { font-size: 1.25rem; }
+.sl-markdown-content :is(h1, h2, h3, h4) {
+  scroll-margin-top: 5rem;
+}
+.sl-markdown-content a { text-underline-offset: 0.18em; }
+.sl-markdown-content table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+  font-size: 0.9375rem;
+}
+.sl-markdown-content pre {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  border: 1px solid var(--sl-color-hairline-light);
+  border-radius: 4px;
+}
+.sl-markdown-content code { font-family: var(--mono); font-size: 0.875em; }
+.sl-markdown-content blockquote {
+  border-inline-start: 2px solid var(--sl-color-gray-4);
+  color: var(--muted);
+}
+.sl-markdown-content img { border-radius: 6px; }
+.sl-markdown-content .figure figcaption,
+.sl-markdown-content figcaption {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* Site title in the header: the wordmark, not a logo lockup. */
+.site-title {
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+/* Publication metadata bar inserted above the body. */
+.pub-meta {
+  margin: 0 0 2rem;
+  padding: 0.75rem 0 0.75rem 0.9rem;
+  border-left: 2px solid var(--sl-color-accent);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+}
+.pub-meta strong { color: var(--ink); font-weight: 600; }
+.pub-meta a { color: var(--accent); }
+
+@media (max-width: 767px) {
+  .sl-markdown-content { font-size: 1rem; }
+}
+
+/* Starlight's search button shows a keyboard hint that the accessible name does not contain,
+   which fails WCAG 2.5.3 (label in name). The shortcut still works; the hint is hidden so the
+   visible label and the accessible name agree. */
+button[data-open-modal] kbd { display: none; }
+
+/* Current page in the sidebar: the pill takes the accent colour, and the label was taking it too,
+   so the text disappeared into its own background. The label uses the on-accent colour instead. */
+.sidebar a[aria-current='page'],
+nav a[aria-current='page'] {
+  color: var(--sl-color-text-invert);
+  font-weight: 500;
+}

@@ -1,0 +1,13 @@
+{
+  "$comment": "Release allowlist. A release build refuses to run unless approved is true and the approved commit matches the checkout. Draft routes are preview-only until they are listed here.",
+  "approved": false,
+  "approvedBy": null,
+  "approvedAt": null,
+  "approvedCommit": null,
+  "canonicalOrigin": "https://activepec.org/",
+  "routes": [],
+  "notes": [
+    "Empty by design: the owner has approved local construction only, not publication.",
+    "Populating this file is a release decision, not an editorial one."
+  ]
+}
