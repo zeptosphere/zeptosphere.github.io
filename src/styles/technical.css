@@ -11,6 +11,10 @@
 :root {
   color-scheme: light;
 
+  /* Our header is taller than Starlight's, and Starlight positions the sticky mobile contents bar
+     and the scroll offsets from this value; leaving it unchanged put the bar behind the header. */
+  --sl-nav-height: 5.25rem;
+
   --sl-color-bg: #f6f5f1;
   --sl-color-bg-nav: #f6f5f1;
   --sl-color-bg-sidebar: #f6f5f1;
@@ -67,8 +71,47 @@
 header.header {
   border-bottom: 1px solid var(--sl-color-hairline);
   background: var(--sl-color-bg);
-  padding-block: 1.15rem;
+  padding: 0;
+  height: auto;
 }
+
+.xp-doc-header {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  /* The same column as the experience pages, so the wordmark does not move when a reader crosses
+     from an essay into a document. */
+  max-width: 1260px;
+  margin-inline: auto;
+  padding: 20px 36px;
+  width: 100%;
+}
+
+.xp-doc-nav {
+  display: flex;
+  gap: 26px;
+  margin-inline: auto;
+  font-size: 14px;
+  color: var(--sl-color-gray-3);
+}
+.xp-doc-nav a {
+  color: inherit;
+  text-decoration: none;
+}
+.xp-doc-nav a:hover { color: var(--sl-color-accent); }
+.xp-doc-nav a[aria-current='page'] {
+  color: var(--sl-color-text);
+  text-decoration: underline;
+  text-decoration-color: var(--sl-color-accent);
+  text-underline-offset: 6px;
+}
+
+.xp-doc-utilities {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.xp-doc-utilities .xp-search-link { margin: 0; }
 
 .site-title {
   font-family: var(--sans);
@@ -81,8 +124,6 @@ header.header {
 .site-title span { color: var(--sl-color-accent); }
 
 .xp-search-link {
-  margin-inline-start: auto;
-  margin-inline-end: 1rem;
   font-family: var(--mono);
   font-size: 12px;
   letter-spacing: 0.08em;
@@ -92,6 +133,43 @@ header.header {
   padding: 0.5rem 0;
 }
 .xp-search-link:hover { color: var(--sl-color-accent); }
+
+@media (max-width: 820px) {
+  .xp-doc-nav { display: none; }
+  .xp-doc-header { padding-inline: 20px; gap: 16px; padding-block: 18px; }
+  /* Search and the theme control live in the sidebar drawer at this width, where Starlight already
+     puts a menu button; repeating them in the header crowded the wordmark. */
+  .xp-doc-utilities { display: none; }
+}
+
+/* ---------- the opening of a document: the hero grammar of an essay ---------- */
+
+.xp-doc-hero { padding: 44px 0 10px; }
+
+/* The hero and the document flow together: the panel rule Starlight draws under the title made a
+   hard break between the opening and the text it opens. */
+.content-panel { border-top: 0; }
+
+.xp-doc-hero .eyebrow {
+  display: block;
+  margin: 0 0 18px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sl-color-accent);
+}
+
+.xp-doc-hero h1 {
+  margin: 0;
+  max-width: 30ch;
+  font-size: clamp(2rem, 4.2vw, 3.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  color: var(--sl-color-white);
+  text-wrap: balance;
+}
 
 /* The theme control: the same three buttons as every other page. */
 starlight-theme-select { display: inline-flex; }
@@ -173,7 +251,10 @@ starlight-theme-select { display: inline-flex; }
   font-family: var(--sans);
   font-size: 1rem;
   line-height: 1.7;
-  max-width: 80ch;
+  /* 80 characters where the column allows it, the column's own width where it does not: `ch` is
+     measured against the inherited font, so 80ch can be wider than the space between the sidebar
+     and the outline — and the text then ran under the outline. */
+  max-width: min(80ch, 100%);
 }
 .sl-markdown-content h1,
 .sl-markdown-content h2,
@@ -234,7 +315,7 @@ starlight-theme-select { display: inline-flex; }
 
 /* Publication metadata bar inserted above the body. */
 .pub-meta {
-  margin: 0 0 2rem;
+  margin: 26px 0 2.2rem;
   padding: 0.75rem 0 0.75rem 0.9rem;
   border-left: 2px solid var(--sl-color-accent);
   font-family: var(--mono);

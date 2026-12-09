@@ -27,6 +27,7 @@ export default defineConfig({
       components: {
         PageTitle: './src/components/starlight/PageTitle.astro',
         SiteTitle: './src/components/starlight/SiteTitle.astro',
+        Header: './src/components/starlight/Header.astro',
         ThemeSelect: './src/components/starlight/ThemeSelect.astro',
         Search: './src/components/starlight/Search.astro',
         Footer: './src/components/starlight/Footer.astro',

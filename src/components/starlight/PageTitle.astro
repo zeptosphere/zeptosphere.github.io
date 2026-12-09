@@ -1,12 +1,14 @@
 ---
 /**
- * Technical page title, with the publication metadata the contract requires beside it:
- * title, revision, status and a link to the exact source bytes that were rendered.
+ * The opening of a technical document: the same hero grammar as an essay — an eyebrow, the title
+ * at display scale, and the publication's metadata bar underneath.
  *
- * Everything shown here comes from the document's own frontmatter, which prepare.mjs writes from
- * the construction package. Nothing is summarised or paraphrased.
+ * Everything shown comes from the document's own frontmatter, which prepare.mjs writes from the
+ * construction package. Nothing is summarised or paraphrased.
  */
 const data = Astro.locals.starlightRoute.entry.data;
+const id = Astro.locals.starlightRoute.entry.id;
+
 // Starlight's own page-title anchor id, kept literal because the package does not export it.
 const PAGE_TITLE_ID = '_top';
 
@@ -21,29 +23,30 @@ const slugs = {
 const download = data.sourceFile ? slugs[data.sourceFile] : undefined;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const downloadHref = download ? base + download : undefined;
+
+const eyebrows = {
+  architecture: 'Architecture / document',
+  'architecture/principles': 'Architecture / principles',
+  'architecture/glossary': 'Architecture / glossary',
+  'build/morpheus/architecture': 'Build / Morpheus / component architecture',
+  'build/morpheus/design': 'Build / Morpheus / functional design',
+  'build/morpheus/spec/5': 'Build / Morpheus / specification',
+};
+const eyebrow = eyebrows[id] ?? 'Technical document';
 ---
-<h1 id="_top">{data.title}</h1>
+<div class="xp-doc-hero">
+  <p class="eyebrow">{eyebrow}</p>
+  <h1 id={PAGE_TITLE_ID}>{data.title}</h1>
 
-<div class="pub-meta">
-  {data.revision && <span><strong>Revision:</strong> {data.revision}</span>}
-  {data.publicationStatus && <span><strong>Status:</strong> {data.publicationStatus}</span>}
-  {downloadHref && (
-    <span>
-      <a href={downloadHref}>Markdown source</a>
-      <span aria-hidden="true"> · </span>
-      <a href={base + '/downloads/morpheus/Morpheus-SPEC-5-uncertainties.json'}>Uncertainty register</a>
-    </span>
-  )}
+  <div class="pub-meta">
+    {data.revision && <span><strong>Revision:</strong> {data.revision}</span>}
+    {data.publicationStatus && <span><strong>Status:</strong> {data.publicationStatus}</span>}
+    {downloadHref && (
+      <span>
+        <a href={downloadHref}>Markdown source</a>
+        <span aria-hidden="true"> · </span>
+        <a href={base + '/downloads/morpheus/Morpheus-SPEC-5-uncertainties.json'}>Uncertainty register</a>
+      </span>
+    )}
+  </div>
 </div>
-
-<style>
-  h1 {
-    margin-top: 1rem;
-    font-size: var(--h1-technical);
-    line-height: 1.18;
-    font-weight: 600;
-    color: var(--sl-color-white);
-    letter-spacing: -0.02em;
-    text-wrap: balance;
-  }
-</style>

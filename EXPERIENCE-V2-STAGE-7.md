@@ -60,3 +60,33 @@ axe: no violations on /architecture/, both themes, after the fixes
 
 Nineteen pages and six documents, one palette, one header, one footer, one theme control.
 Nothing published; the release gate still refuses with `approved is not true`.
+
+## Second pass, same day — the opening and the header
+
+The first pass aligned palette and chrome, and Henk's judgement was right: *"architecture doesn't
+align with build etc."* Colours matching is not the same as pages matching. A reader crossing from
+`/build/` into `/architecture/` still met a different header, a different opening and a wordmark in
+a different place.
+
+**The header is now the publication's own.** A `Header` override renders the wordmark, the five
+destinations with the current one underlined, the search link and the shared theme control — the
+same markup as the experience shell, in the same 1260px column, so the wordmark sits at the same
+x on every page. Below 820px the destinations are not repeated: Starlight's menu button opens the
+sidebar, and the search and theme control live there too, where Starlight already puts them.
+
+**The opening is a hero.** `PageTitle` now renders an eyebrow, the title at display scale
+(`clamp(2rem, 4.2vw, 3.5rem)`) and the publication metadata beneath it — the grammar of an essay,
+with the document's own revision, status and source links. The panel rule Starlight drew under the
+title is gone; the hero and the text it introduces flow together.
+
+**Three defects fixed on the way:**
+
+- **The body ran under the outline.** `max-width: 80ch` is measured against the inherited font, and
+  80ch came to 806px in a column 723px wide, so the last words of every long line disappeared
+  beneath the right-hand panel. Now `min(80ch, 100%)`.
+- **The mobile contents bar sat behind the header.** Starlight positions it from `--sl-nav-height`;
+  our header is 84px, Starlight's default value was smaller. Set to `5.25rem`.
+- **On a phone the header crowded the wordmark** — search, three theme buttons and the menu button.
+  The first two are hidden below 820px because the drawer already carries them.
+
+**16 checks pass, subpath clean at 25 routes, axe clean on the documents in both themes.**
