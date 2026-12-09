@@ -1,0 +1,65 @@
+name: Deploy to GitHub Pages
+
+# Every push to main builds the site and publishes it. The publication is a static build: Astro
+# renders it, Pagefind indexes it, and the artifact is uploaded — nothing runs on the server.
+#
+# The address is the repository's own: https://zeptosphere.github.io/ — the site is built at the
+# root, so no subpath is involved and no DNS record is touched.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        env:
+          SITE_URL: https://zeptosphere.github.io
+          SITE_BASE: /
+          RELEASE: '1'
+        run: npm run build
+
+      - name: Check the build is self-contained
+        run: |
+          test -f dist/index.html
+          test -f dist/pagefind/pagefind.js
+          # A URL escaping the root would break the published site.
+          ! grep -rl 'href="/ActivePEC' dist --include='*.html'
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

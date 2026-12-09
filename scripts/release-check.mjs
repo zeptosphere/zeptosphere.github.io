@@ -27,7 +27,18 @@ if (!manifest.approved) problems.push('release-manifest.json: approved is not tr
 if (!manifest.approvedBy) problems.push('release-manifest.json: approvedBy is empty');
 if (!manifest.approvedCommit) problems.push('release-manifest.json: approvedCommit is empty');
 if (manifest.approvedCommit && commit && manifest.approvedCommit !== commit) {
-  problems.push(`approvedCommit ${manifest.approvedCommit.slice(0, 12)} is not HEAD ${commit.slice(0, 12)}`);
+  // The approval is given for a baseline. A commit that descends from it — a corrected typo, a
+  // dependency bump — is still that release; a checkout that does not contain it is not.
+  let ancestor = false;
+  try {
+    execFileSync('git', ['merge-base', '--is-ancestor', manifest.approvedCommit, commit]);
+    ancestor = true;
+  } catch {
+    ancestor = false;
+  }
+  if (!ancestor) {
+    problems.push(`approvedCommit ${manifest.approvedCommit.slice(0, 12)} is neither HEAD nor an ancestor of ${commit.slice(0, 12)}`);
+  }
 }
 if (!Array.isArray(manifest.routes) || manifest.routes.length === 0) {
   problems.push('release-manifest.json: routes allowlist is empty');

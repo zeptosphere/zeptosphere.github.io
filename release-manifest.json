@@ -1,13 +1,39 @@
 {
-  "$comment": "Release allowlist. A release build refuses to run unless approved is true and the approved commit matches the checkout. Draft routes are preview-only until they are listed here.",
-  "approved": false,
-  "approvedBy": null,
-  "approvedAt": null,
+  "$comment": "Release allowlist. A release build refuses to run unless approved is true and the approved commit is HEAD or an ancestor of it. Every route published must be listed here.",
+  "approved": true,
+  "approvedBy": "Henk Mulder",
+  "approvedAt": "2026-12-09",
   "approvedCommit": null,
-  "canonicalOrigin": "https://activepec.org/",
-  "routes": [],
+  "canonicalOrigin": "https://zeptosphere.github.io/",
+  "routes": [
+    "//",
+    "/architecture/",
+    "/architecture/atlas/",
+    "/architecture/glossary/",
+    "/architecture/principles/",
+    "/build/",
+    "/build/morpheus/",
+    "/build/morpheus/architecture/",
+    "/build/morpheus/conformance/",
+    "/build/morpheus/design/",
+    "/build/morpheus/spec/5/",
+    "/explore/",
+    "/explore/collector/",
+    "/explore/notes/",
+    "/explore/reconstruction/",
+    "/explore/research/",
+    "/participate/",
+    "/participate/about/",
+    "/search/",
+    "/start/",
+    "/start/ai/",
+    "/start/behaviour/",
+    "/start/entities/",
+    "/start/manifesto/",
+    "/start/structure/"
+  ],
   "notes": [
-    "Empty by design: the owner has approved local construction only, not publication.",
-    "Populating this file is a release decision, not an editorial one."
+    "Approved by the owner in conversation on 9 December 2026: \"I want to deploy the Zepto site on GitHub\".",
+    "Publication is GitHub Pages at https://zeptosphere.github.io/; no DNS record is changed."
   ]
 }

@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 import rehypePublish, { rehypeChapters } from './src/plugins/rehype-publish.mjs';
 import remarkMermaidStatic from './src/plugins/remark-mermaid-static.mjs';
 
@@ -14,6 +15,7 @@ export default defineConfig({
   server: { host: true, allowedHosts: ['mac-mini', 'mac-mini.tail724e49.ts.net', '.ts.net', '192.168.1.34', '100.103.54.79'] },
   preview: { host: true, allowedHosts: ['mac-mini', 'mac-mini.tail724e49.ts.net', '.ts.net', '192.168.1.34', '100.103.54.79'] },
   build: { format: 'directory' },
+  integrations: [sitemap()],
   markdown: {
     // Code is shown as the publication shows it — monospaced, on the panel colour — rather than in a
     // syntax theme that belongs to another design.
