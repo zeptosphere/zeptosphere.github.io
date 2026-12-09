@@ -4,6 +4,7 @@ import '../styles/editorial.css';
 import '../styles/home.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ThemeInit from '../components/ThemeInit.astro';
 import { withBase } from '../lib/url';
 
 const title = 'ActivePEC — Computing beyond applications';
@@ -56,16 +57,7 @@ const examples = [
       url: 'https://activepec.org/',
       description,
     })} />
-    <script is:inline>
-      (() => {
-        try {
-          const stored = localStorage.getItem('activepec-theme');
-          if (stored === 'dark' || stored === 'light') {
-            document.documentElement.setAttribute('data-theme', stored);
-          }
-        } catch (error) { /* the media query decides */ }
-      })();
-    </script>
+    <ThemeInit />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

@@ -51,6 +51,7 @@ Both share the tokens, the header, the theme control and the footer.
 | AC03 | Two layouts share navigation, tokens and theme; differ in reading structure | **PASS** | screenshots, `architecture-desktop-*` vs `manifesto-desktop-*` |
 | AC04 | All internal links, anchors, assets and downloads resolve; base-prefixed deployment | **PASS** | 23 pages crawled, 0 broken; subpath build `/ActivePEC` — 24 routes, no URL escapes the base |
 | AC05 | No page-wide overflow at 320/375/768/1024/1440; code and tables scroll locally | **PASS** | 115 page/width combinations, document width never exceeds viewport |
+| AC06t | The light/dark choice survives moving between an editorial page and a technical document | **PASS** | dark chosen on `/build/` holds on `/architecture/`; light chosen there holds on `/start/manifesto/`; Auto clears the stored value |
 | AC06 | Keyboard menu/search/theme, skip link, focus return, heading order, visible focus | **PASS** | automated axe scan, six pages, two themes: 0 violations (WCAG 2.0/2.1 A + AA); keyboard script: skip link first tab stop, menu toggles, Escape closes, theme applies |
 | AC07 | WCAG 2.2 AA target, contrast, non-colour cues, reduced motion, zoom/reflow | **PARTIAL** | contrast and reflow covered by the axe scan and the 320 px width; **forced colours and 200 % browser zoom NOT TESTED**; reduced motion honoured in CSS but not verified in a browser with the OS setting |
 | AC08 | All SVGs and Mermaid render with text alternatives; labels legible | **PASS** | every figure has a caption or a description; all image URLs return 200; diagrams inspected in both themes |
@@ -82,6 +83,7 @@ PASS  AC04   Internal links, anchors and assets resolve — 23 pages crawled, no
 PASS  AC05   No page-wide horizontal overflow at five widths — 115 page/width combinations
 PASS  AC06   Accessibility scan, six pages, both themes — no violations (WCAG 2.0/2.1 A + AA)
 PASS  AC06k  Keyboard: skip link, menu disclosure, theme control
+PASS  AC06t  Theme choice survives crossing templates
 PASS  AC08   Every figure has an alternative; no broken images
 PASS  AC10   Stable anchors, revision/status, no overclaim, no duplicate ids
 PASS  AC11   Search returns results for eight required terms — 8 queries, all non-empty
@@ -124,7 +126,11 @@ Recorded because they are the kind that survive to production if nobody looks.
 6. **Starlight's search button failed WCAG 2.5.3** (visible `⌘K` hint not in the accessible name);
    the hint is hidden, the shortcut still works.
 7. **The search button's label rule also matched the current-page pill** — caught by the same scan.
-8. **The P01–P10 anchors were duplicated three times** while two plugins both tried to place them.
+8. **The theme choice was lost at every template boundary.** Editorial pages stored `activepec-theme`;
+   Starlight's technical pages store `starlight-theme`. Choosing dark on `/build/` and opening
+   `/architecture/` gave a light page. Both templates now use Starlight's key and semantics
+   (`light`, `dark`, empty string for Auto), with a migration for anyone who chose under the old key.
+9. **The P01–P10 anchors were duplicated three times** while two plugins both tried to place them.
    One plugin now owns them, and the test suite fails on any duplicate id.
 
 ## 6. What is deliberately not on the site

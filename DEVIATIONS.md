@@ -131,3 +131,13 @@ No claim of capability, adoption, benchmark or readiness was added.
 - **Licensing**: stated as not yet decided, in the footer.
 - **Logo clearance**: the supplied mark is used unmodified as the favicon; no trademark claim is
   made.
+
+## 13. Two theme controls, one stored preference
+
+Editorial pages carry a three-button control (Auto · Light · Dark). Technical pages carry
+Starlight's own select, because replacing it means replacing a framework component whose behaviour
+(keyboard, icon states, system-scheme listener) is already correct. They are different controls
+over the same stored value — `starlight-theme`, with `light`, `dark`, or an empty string for Auto —
+so a choice made in one place holds in the other, which is what the earlier, per-template keys got
+wrong. Unifying the control itself is a design decision for the owner: replace Starlight's select
+with the segmented control, or bring the segmented control into line with the select.

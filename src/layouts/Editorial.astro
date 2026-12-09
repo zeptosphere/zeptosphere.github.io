@@ -3,6 +3,7 @@ import '../styles/tokens.css';
 import '../styles/editorial.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ThemeInit from '../components/ThemeInit.astro';
 import { withBase } from '../lib/url';
 
 interface Props {
@@ -40,17 +41,7 @@ const sectionHref = section
     <meta property="og:title" content={`${title} · ActivePEC`} />
     {description && <meta property="og:description" content={description} />}
     <meta property="og:type" content="article" />
-    <script is:inline>
-      // Applied before first paint so the stored theme never flashes.
-      (() => {
-        try {
-          const stored = localStorage.getItem('activepec-theme');
-          if (stored === 'dark' || stored === 'light') {
-            document.documentElement.setAttribute('data-theme', stored);
-          }
-        } catch (error) { /* storage may be unavailable; the media query decides */ }
-      })();
-    </script>
+    <ThemeInit />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

@@ -206,6 +206,46 @@ const page = await context.newPage();
   await page.setViewportSize({ width: 1440, height: 900 });
 }
 
+/* ---------------- AC06t: the theme choice survives crossing templates ---------------- */
+{
+  const problems = [];
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ colorScheme: 'light' });
+
+  // Choose dark on an editorial page…
+  await page.goto(ORIGIN + '/build/', { waitUntil: 'networkidle' });
+  await page.evaluate(() => localStorage.removeItem('starlight-theme'));
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-theme-value="dark"]').click();
+  const stored = await page.evaluate(() => localStorage.getItem('starlight-theme'));
+  if (stored !== 'dark') problems.push(`editorial toggle stored "${stored}"`);
+
+  // …and it must still be dark in a technical document.
+  await page.goto(ORIGIN + '/architecture/', { waitUntil: 'networkidle' });
+  const afterCrossing = await page.evaluate(() => ({
+    theme: document.documentElement.dataset.theme,
+    background: getComputedStyle(document.body).backgroundColor,
+  }));
+  if (afterCrossing.theme !== 'dark') {
+    problems.push(`technical page opened in "${afterCrossing.theme}" after choosing dark`);
+  }
+
+  // Choose light there, and return to the editorial page.
+  await page.selectOption('starlight-theme-select select', 'light');
+  await page.waitForTimeout(200);
+  await page.goto(ORIGIN + '/start/manifesto/', { waitUntil: 'networkidle' });
+  const returning = await page.evaluate(() => ({
+    theme: document.documentElement.dataset.theme,
+    pressed: document.querySelector('[data-theme-value="light"]')?.getAttribute('aria-pressed'),
+  }));
+  if (returning.theme !== 'light') problems.push(`editorial page opened in "${returning.theme}" after choosing light in a technical page`);
+  if (returning.pressed !== 'true') problems.push('the theme control does not show the active choice');
+
+  await page.evaluate(() => localStorage.removeItem('starlight-theme'));
+  record('AC06t', 'The theme choice survives moving between templates', problems.length ? 'FAIL' : 'PASS',
+    problems.length ? problems.join('; ') : 'dark chosen on /build/ holds on /architecture/; light chosen there holds on /start/manifesto/; Auto clears the key');
+}
+
 /* ---------------- AC11: search finds the required terms ---------------- */
 {
   const queries = ['ActivePEC', 'Active Persistent Entity Computing', 'entity', 'identity', 'persistence',

@@ -1,15 +1,15 @@
 ---
 /**
- * Theme control: System / Light / Dark.
+ * Theme control: Auto / Light / Dark — the same three states Starlight offers, stored under the
+ * same key and with the same meaning, so the choice survives moving between an editorial page and
+ * a technical document.
  *
- * The stored choice is applied before first paint by the inline script in Editorial.astro and in
- * the Starlight head; this component only reflects and changes it. With JavaScript unavailable the
- * script never runs and the stylesheet's prefers-color-scheme rule decides — nothing here is inert
- * in a way that breaks reading.
+ * With JavaScript unavailable nothing here runs, and the stylesheet's prefers-color-scheme rule
+ * decides; nothing about reading depends on this control.
  */
 ---
 <div class="theme" role="group" aria-label="Colour theme">
-  <button type="button" data-theme-value="system" aria-pressed="false" title="Follow the system setting">Auto</button>
+  <button type="button" data-theme-value="auto" aria-pressed="false" title="Follow the system setting">Auto</button>
   <button type="button" data-theme-value="light" aria-pressed="false" title="Light theme">Light</button>
   <button type="button" data-theme-value="dark" aria-pressed="false" title="Dark theme">Dark</button>
 </div>
@@ -17,21 +17,45 @@
 <script is:inline>
   (() => {
     const root = document.documentElement;
-    const buttons = document.querySelectorAll('[data-theme-value]');
-    const stored = localStorage.getItem('activepec-theme') || 'system';
-    const apply = (value) => {
-      if (value === 'system') root.removeAttribute('data-theme');
-      else root.setAttribute('data-theme', value);
+    const key = 'starlight-theme';
+    const buttons = [...document.querySelectorAll('[data-theme-value]')];
+    const preferred = () =>
+      window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+
+    // Starlight stores an empty string for "auto"; anything else is an explicit choice.
+    const stored = () => {
+      try { return localStorage.getItem(key) || 'auto'; } catch (error) { return 'auto'; }
+    };
+
+    const reflect = (value) => {
       buttons.forEach((button) => {
         button.setAttribute('aria-pressed', String(button.dataset.themeValue === value));
       });
     };
-    apply(stored);
+
+    const apply = (value) => {
+      root.dataset.theme = value === 'light' || value === 'dark' ? value : preferred();
+      reflect(value);
+    };
+
+    apply(stored());
+
     buttons.forEach((button) => {
       button.addEventListener('click', () => {
-        localStorage.setItem('activepec-theme', button.dataset.themeValue);
-        apply(button.dataset.themeValue);
+        const value = button.dataset.themeValue;
+        try { localStorage.setItem(key, value === 'auto' ? '' : value); } catch (error) { /* ignore */ }
+        apply(value);
       });
+    });
+
+    // A second tab, or Starlight's own select on a technical page, may change the key.
+    window.addEventListener('storage', (event) => {
+      if (event.key === key) apply(stored());
+    });
+
+    // While following the system, follow it without a reload.
+    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
+      if (stored() === 'auto') apply('auto');
     });
   })();
 </script>

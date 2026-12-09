@@ -1,0 +1,37 @@
+---
+/**
+ * Theme initialisation, inlined into <head> so there is no flash of the wrong theme.
+ *
+ * The storage contract is Starlight's, not ours: key `starlight-theme`, values `light`, `dark` or
+ * an empty string for "follow the system". A reader who chooses a theme on an editorial page and
+ * then opens a technical document must keep it, so both templates read and write the same key —
+ * a separate key per template would lose the choice at every crossing.
+ */
+---
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const key = 'starlight-theme';
+    let stored = null;
+    try {
+      stored = localStorage.getItem(key);
+      // Migrate a choice made under the earlier, site-only key.
+      if (stored === null) {
+        const legacy = localStorage.getItem('activepec-theme');
+        if (legacy === 'light' || legacy === 'dark') {
+          stored = legacy;
+          localStorage.setItem(key, legacy);
+        }
+        if (legacy === 'system') localStorage.setItem(key, '');
+        localStorage.removeItem('activepec-theme');
+      }
+    } catch (error) { /* storage unavailable: the media query decides */ }
+
+    const preferred = () =>
+      window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    const apply = (value) => {
+      root.dataset.theme = value === 'light' || value === 'dark' ? value : preferred();
+    };
+    apply(stored);
+  })();
+</script>
