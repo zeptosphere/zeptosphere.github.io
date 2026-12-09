@@ -72,7 +72,7 @@ const EDITORIAL = {
   '/participate/about/': { section: 'Participate', order: 1 },
 };
 
-/** Where the technical documents sit in the sidebar, and their publication status. */
+/** Section and order of each document, and its publication status. */
 const TECHNICAL_META = {
   '/architecture/': {
     label: 'System architecture', order: 1, source: 'foundations/ActivePEC-ARCHITECTURE.md',
@@ -104,6 +104,16 @@ const TECHNICAL_META = {
     status: 'Candidate contract, not a certified release', revision: 'Baseline 8 December 2026',
     description: 'Morpheus SPEC-5: the server-only reconstruction contract, preserved verbatim.',
   },
+};
+
+/** The eyebrow each document carries, in the publication's own voice. */
+const EYEBROWS = {
+  '/architecture/': 'Architecture / the system',
+  '/architecture/principles/': 'Architecture / principles',
+  '/architecture/glossary/': 'Architecture / glossary',
+  '/build/morpheus/architecture/': 'Build / Morpheus / component architecture',
+  '/build/morpheus/design/': 'Build / Morpheus / functional design',
+  '/build/morpheus/spec/5/': 'Build / Morpheus / specification',
 };
 
 /** Reading sequence per section, as the brief's editorial order. */
@@ -353,8 +363,8 @@ async function main() {
   await rm(path.join(ROOT, 'src/pages/explore'), { recursive: true, force: true });
   await rm(path.join(ROOT, 'src/pages/build'), { recursive: true, force: true });
   await rm(path.join(ROOT, 'src/pages/participate'), { recursive: true, force: true });
-  await rm(path.join(ROOT, 'src/content/docs/architecture'), { recursive: true, force: true });
-  await rm(path.join(ROOT, 'src/content/docs/build'), { recursive: true, force: true });
+  await rm(path.join(ROOT, 'src/content/documents/architecture'), { recursive: true, force: true });
+  await rm(path.join(ROOT, 'src/content/documents/build'), { recursive: true, force: true });
   await rm(path.join(ROOT, 'public/assets'), { recursive: true, force: true });
   await rm(path.join(ROOT, 'public/downloads'), { recursive: true, force: true });
 
@@ -403,18 +413,20 @@ async function main() {
 
     if (TECHNICAL.has(route)) {
       const meta = TECHNICAL_META[route];
-      const target = path.join(ROOT, 'src/content/docs', route.slice(1), 'index.md');
+      const target = path.join(ROOT, 'src/content/documents', route.slice(1), 'index.md');
       await mkdir(path.dirname(target), { recursive: true });
+      const section = route.startsWith('/architecture/') ? 'Architecture' : 'Build / Morpheus';
+      const eyebrow = `${section.toLowerCase()} / ${meta.label.toLowerCase()}`;
       const front = [
         '---',
         `title: ${JSON.stringify(title)}`,
         `description: ${JSON.stringify(description)}`,
-        `sidebar:`,
-        `  label: ${JSON.stringify(meta.label)}`,
-        `  order: ${meta.order}`,
+        `eyebrow: ${JSON.stringify(EYEBROWS[route] || eyebrow)}`,
         `publicationStatus: ${JSON.stringify(meta.status)}`,
         `revision: ${JSON.stringify(meta.revision)}`,
         `sourceFile: ${JSON.stringify(meta.source)}`,
+        `section: ${JSON.stringify(section)}`,
+        `order: ${meta.order}`,
         `---`,
         '',
       ].join('\n');

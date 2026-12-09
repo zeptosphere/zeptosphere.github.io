@@ -1,0 +1,43 @@
+---
+/**
+ * The six technical documents, generated from `src/content/documents`.
+ *
+ * One dynamic route rather than six files: the documents are generated from the construction
+ * package by `scripts/prepare.mjs`, so the route table is derived from the same source as the
+ * Markdown. The document's path is its collection id, which is its URL.
+ */
+import { getCollection, render } from 'astro:content';
+import Document from '../layouts/Document.astro';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('documents');
+  const items = docs
+    .map((doc) => ({
+      id: doc.id,
+      route: `/${doc.id}/`,
+      title: doc.data.title,
+      section: doc.data.section,
+      order: doc.data.order,
+      doc,
+    }))
+    .sort((a, b) => a.section.localeCompare(b.section) || a.order - b.order);
+
+  return items.map((item, index) => ({
+    params: { doc: item.id },
+    props: {
+      doc: item.doc,
+      siblings: items
+        .filter((other) => other.section === item.section)
+        .map(({ route, title }) => ({ route, title })),
+      prev: items[index - 1] ? { route: items[index - 1].route, title: items[index - 1].title } : null,
+      next: items[index + 1] ? { route: items[index + 1].route, title: items[index + 1].title } : null,
+    },
+  }));
+}
+
+const { doc, siblings, prev, next } = Astro.props;
+const { Content, headings } = await render(doc);
+---
+<Document doc={doc} headings={headings} siblings={siblings} prev={prev} next={next}>
+  <Content />
+</Document>

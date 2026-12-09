@@ -554,7 +554,7 @@ const page = await context.newPage();
     if (!(await page.locator(`#${code}`).count())) problems.push(`missing anchor #${code}`);
   }
   await page.goto(ORIGIN + '/build/morpheus/spec/5/', { waitUntil: 'domcontentloaded' });
-  const meta = await page.locator('.pub-meta').innerText();
+  const meta = await page.locator('[data-doc-meta]').innerText();
   if (!/Revision:/.test(meta) || !/Status:/.test(meta)) problems.push('SPEC-5 has no revision/status bar');
   if (!(await page.locator('a[href$="Morpheus-SPEC-5.md"]').count())) problems.push('SPEC-5 source link missing');
   // Overclaim = a positive assertion of conformance. "not a certified release" is the opposite,

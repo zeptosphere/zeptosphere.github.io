@@ -1,0 +1,151 @@
+---
+/**
+ * A technical document, in the publication's own layout.
+ *
+ * The opening is the publication's hero — eyebrow, display title, revision and status — and the
+ * body is the same prose the essays use, with the document's own headings as a contents column.
+ * There is no document framework here: the Markdown goes through the same pipeline as every other
+ * page, so figures, tables, anchors and the deployment base behave identically.
+ */
+import '../styles/tokens.css';
+import '../styles/experience.css';
+import '../styles/document.css';
+import ExperienceShell from '../components/experience/ExperienceShell.astro';
+import ThemeInit from '../components/ThemeInit.astro';
+import { withBase } from '../lib/url';
+
+const { doc, headings, prev, next, siblings } = Astro.props;
+const data = doc.data;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const downloads = {
+  'technical/morpheus/Morpheus-SPEC-5.md': '/downloads/morpheus/Morpheus-SPEC-5.md',
+  'technical/morpheus/ARCHITECTURE.md': '/downloads/morpheus/ARCHITECTURE.md',
+  'technical/morpheus/DESIGN.md': '/downloads/morpheus/DESIGN.md',
+  'foundations/ActivePEC-ARCHITECTURE.md': '/downloads/foundations/ActivePEC-ARCHITECTURE.md',
+  'foundations/PRINCIPLES.md': '/downloads/foundations/PRINCIPLES.md',
+  'foundations/GLOSSARY.md': '/downloads/foundations/GLOSSARY.md',
+};
+const download = data.sourceFile ? downloads[data.sourceFile] : undefined;
+
+const sections = headings.filter((heading) => heading.depth <= 3);
+const title = data.title;
+const description = data.description || 'A technical document of the ActivePEC publication.';
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://activepec.org').href;
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · ActivePEC</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={withBase('/assets/brand/mark.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#0b1e2a" />
+    <ThemeInit />
+  </head>
+  <body class="xp">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <ExperienceShell current="/architecture/">
+      <div class="xp-doc-masthead">
+        <p class="eyebrow">{data.eyebrow}</p>
+        <h1>{title}</h1>
+        <div class="xp-doc-meta" data-doc-meta>
+          {data.revision && <span><b>Revision:</b> {data.revision}</span>}
+          {data.publicationStatus && <span><b>Status:</b> {data.publicationStatus}</span>}
+          {download && (
+            <span>
+              <a href={withBase(download)}>Markdown source</a>
+              <span aria-hidden="true"> · </span>
+              <a href={withBase('/downloads/morpheus/Morpheus-SPEC-5-uncertainties.json')}>Uncertainty register</a>
+            </span>
+          )}
+        </div>
+      </div>
+
+      <div class="xp-doc-layout">
+        <article class="xp-doc-body" data-doc-body>
+          <slot />
+        </article>
+
+        <aside class="xp-doc-aside" aria-label="On this page and nearby documents">
+          {sections.length > 2 && (
+            <details class="xp-doc-contents" data-contents>
+              <summary>On this page</summary>
+              <ul>
+                {sections.map((heading) => (
+                  <li class={`depth-${heading.depth}`}>
+                    <a href={`#${heading.slug}`}>{heading.text}</a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+
+          {siblings.length > 1 && (
+            <nav class="xp-doc-siblings" aria-label={`Other documents in ${data.section}`}>
+              <p class="label">{data.section}</p>
+              <ul>
+                {siblings.map((item) => (
+                  <li>
+                    <a href={withBase(item.route)} aria-current={item.route === Astro.url.pathname ? 'page' : undefined}>
+                      {item.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+        </aside>
+      </div>
+
+      <nav class="xp-doc-next" aria-label="Document sequence">
+        {prev && <a class="prev" href={withBase(prev.route)}><span>Previous</span>{prev.title}</a>}
+        {next && <a class="next" href={withBase(next.route)}><span>Next</span>{next.title}</a>}
+      </nav>
+    </ExperienceShell>
+
+    <script is:inline>
+      // The contents column marks the section the reader is in. Progressive: without it the links
+      // still work, they simply do not show position.
+      (() => {
+        const nav = document.querySelector('[data-contents]');
+        if (!nav || !('IntersectionObserver' in window)) return;
+        const links = [...nav.querySelectorAll('a')];
+        const byId = new Map(links.map((link) => [link.getAttribute('href').slice(1), link]));
+        const headings = [...document.querySelectorAll('[data-doc-body] h2, [data-doc-body] h3')]
+          .filter((heading) => byId.has(heading.id));
+        if (!headings.length) return;
+        const mark = (id) => {
+          links.forEach((link) => link.removeAttribute('aria-current'));
+          const link = byId.get(id);
+          if (link) link.setAttribute('aria-current', 'true');
+        };
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.filter((entry) => entry.isIntersecting);
+            if (visible.length) mark(visible[0].target.id);
+          },
+          { rootMargin: '-84px 0px -70% 0px', threshold: 0 }
+        );
+        headings.forEach((heading) => observer.observe(heading));
+      })();
+    </script>
+
+    <style>
+      .skip-link {
+        position: absolute;
+        left: 16px;
+        top: -100px;
+        z-index: 100;
+        background: #45ddcf;
+        color: #0b1e2a;
+        padding: 12px 16px;
+        font: 500 15px/1 system-ui, sans-serif;
+      }
+      .skip-link:focus { top: 16px; }
+    </style>
+  </body>
+</html>

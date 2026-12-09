@@ -1,0 +1,307 @@
+/* ============================================================================
+   Technical documents — the publication's prose, at the technical measure
+   ----------------------------------------------------------------------------
+   The documents are read, not browsed: sans body at 80 characters, hairlines
+   between sections, a contents column on the right that marks the reader's
+   place, and none of the framework's chrome.
+   ============================================================================ */
+
+.xp-doc-masthead {
+  padding: 54px 0 34px;
+  border-bottom: 1px solid var(--xp-line);
+}
+
+.xp-doc-masthead h1 {
+  margin: 0;
+  max-width: 22ch;
+  font-size: clamp(2.4rem, 5.2vw, 4.2rem);
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  color: var(--xp-ink);
+  text-wrap: balance;
+}
+
+.xp-doc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 26px;
+  padding-left: 14px;
+  border-left: 2px solid var(--xp-accent);
+  font-family: var(--xp-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--xp-muted);
+}
+.xp-doc-meta b {
+  color: var(--xp-ink);
+  font-weight: 500;
+  margin-right: 6px;
+}
+.xp-doc-meta a { color: var(--xp-accent); }
+
+/* ---------- the two columns: text, and where the reader is ---------- */
+
+.xp-doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  gap: 64px;
+  align-items: start;
+  padding: 40px 0 60px;
+}
+
+.xp-doc-body {
+  min-width: 0;
+  /* A long path or identifier in the source would otherwise set the width of the page. Only when a
+     word cannot fit on its own line is it broken. */
+  overflow-wrap: break-word;
+  max-width: 80ch;
+  font-family: var(--xp-sans);
+  font-size: 16px;
+  line-height: 1.72;
+  color: var(--xp-body);
+}
+
+.xp-doc-aside {
+  position: sticky;
+  top: 96px;
+  display: grid;
+  gap: 34px;
+  font-size: 13px;
+  /* A long document has a long contents list: it scrolls on its own rather than running past the
+     bottom of the window. */
+  max-height: calc(100vh - 130px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-right: 4px;
+}
+
+.xp-doc-aside .label {
+  margin: 0 0 10px;
+  font-family: var(--xp-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--xp-muted);
+}
+
+.xp-doc-contents ul,
+.xp-doc-siblings ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+
+.xp-doc-contents summary {
+  cursor: pointer;
+  list-style: none;
+  margin: 0 0 10px;
+  font-family: var(--xp-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--xp-muted);
+}
+.xp-doc-contents summary::-webkit-details-marker { display: none; }
+.xp-doc-contents summary::after { content: ' +'; }
+.xp-doc-contents[open] summary::after { content: ' –'; }
+.xp-doc-contents summary:hover { color: var(--xp-accent); }
+
+/* On a wide screen the list simply stands open: there is room, and a disclosure the reader has to
+   open to see where they are is worse than the list itself. */
+@media (min-width: 1001px) {
+  /* The browser hides the contents of a closed <details> with a selector of its own; the list is
+     shown here on purpose, because a wide screen has room for it. */
+  /* Chrome renders a closed <details>' content with `content-visibility: hidden`: the box keeps its
+     size but nothing is painted, which is exactly the blank column this replaces. */
+  details.xp-doc-contents:not([open]) > ul {
+    display: grid !important;
+  }
+  /* Chromium renders the content of a closed <details> through a ::details-content pseudo-element
+     with content-visibility: hidden — the box keeps its size and nothing is painted. */
+  details.xp-doc-contents::details-content {
+    content-visibility: visible;
+    display: block;
+  }
+  .xp-doc-contents summary { cursor: default; pointer-events: none; }
+  .xp-doc-contents summary::after { content: ''; }
+}
+
+.xp-doc-contents a,
+.xp-doc-siblings a {
+  color: var(--xp-soft);
+  text-decoration: none;
+  line-height: 1.4;
+  display: block;
+}
+.xp-doc-contents a:hover,
+.xp-doc-siblings a:hover { color: var(--xp-accent); }
+.xp-doc-contents .depth-3 { padding-left: 12px; font-size: 12.5px; color: var(--xp-muted); }
+.xp-doc-contents a[aria-current='true'] {
+  color: var(--xp-accent);
+  border-left: 2px solid var(--xp-accent);
+  padding-left: 9px;
+  margin-left: -11px;
+}
+.xp-doc-siblings a[aria-current='page'] {
+  color: var(--xp-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--xp-accent);
+  text-underline-offset: 5px;
+}
+
+/* ---------- the document's own prose ---------- */
+
+.xp-doc-body > :first-child { margin-top: 0; }
+
+.xp-doc-body h2 {
+  margin: 2.6em 0 0.7em;
+  padding-top: 0.8em;
+  border-top: 1px solid var(--xp-line);
+  font-size: 1.7rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  color: var(--xp-ink);
+  scroll-margin-top: 96px;
+}
+
+.xp-doc-body h3 {
+  margin: 2em 0 0.5em;
+  font-size: 1.18rem;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+  color: var(--xp-ink);
+  scroll-margin-top: 96px;
+}
+
+.xp-doc-body h4 {
+  margin: 1.6em 0 0.4em;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--xp-ink);
+}
+
+.xp-doc-body p { margin: 0 0 1.1em; }
+.xp-doc-body strong { color: var(--xp-ink); font-weight: 600; }
+.xp-doc-body a {
+  color: var(--xp-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.xp-doc-body ul,
+.xp-doc-body ol { margin: 0 0 1.2em; padding-left: 1.3em; }
+.xp-doc-body li { margin: 0.35em 0; }
+
+.xp-doc-body blockquote {
+  margin: 1.6em 0;
+  padding: 0.2em 0 0.2em 1.1em;
+  border-left: 2px solid var(--xp-line-strong);
+  color: var(--xp-soft);
+}
+
+.xp-doc-body code {
+  overflow-wrap: anywhere;
+  font-family: var(--xp-mono);
+  font-size: 0.875em;
+  background: var(--xp-panel);
+  padding: 0.12em 0.36em;
+  border-radius: 2px;
+}
+
+.xp-doc-body pre {
+  margin: 1.4em 0;
+  max-width: 100%;
+  padding: 18px;
+  overflow-x: auto;
+  background: var(--xp-panel);
+  border: 1px solid var(--xp-line);
+  font-family: var(--xp-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--xp-body);
+  min-height: 0;
+}
+.xp-doc-body pre:focus-visible { outline: 2px solid var(--xp-accent); outline-offset: 2px; }
+.xp-doc-body pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+
+.xp-doc-body .table-scroll { overflow-x: auto; margin: 1.4em 0; }
+.xp-doc-body .table-scroll:focus-visible { outline: 2px solid var(--xp-accent); outline-offset: 3px; }
+.xp-doc-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.xp-doc-body th {
+  text-align: left;
+  font-family: var(--xp-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--xp-muted);
+  font-weight: 500;
+  padding: 0 14px 8px 0;
+  border-bottom: 1px solid var(--xp-line-strong);
+}
+.xp-doc-body td {
+  padding: 9px 14px 9px 0;
+  border-bottom: 1px solid var(--xp-line);
+  vertical-align: top;
+}
+
+.xp-doc-body figure { margin: 1.8em 0; }
+.xp-doc-body figcaption {
+  margin-top: 10px;
+  font-family: var(--xp-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--xp-muted);
+}
+.xp-doc-body img { max-width: 100%; height: auto; }
+.xp-doc-body hr { border: 0; border-top: 1px solid var(--xp-line); margin: 2.4em 0; }
+
+/* ---------- onward ---------- */
+
+.xp-doc-next {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  border-top: 1px solid var(--xp-line);
+  padding: 26px 0 70px;
+}
+.xp-doc-next a {
+  display: block;
+  color: var(--xp-ink);
+  text-decoration: none;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+.xp-doc-next a span {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--xp-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--xp-muted);
+}
+.xp-doc-next a:hover { color: var(--xp-accent); }
+.xp-doc-next .next { text-align: right; }
+
+@media (max-width: 1000px) {
+  .xp-doc-layout { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .xp-doc-aside { position: static; order: -1; }
+  .xp-doc-masthead { padding-top: 34px; }
+  .xp-doc-body h2 { font-size: 1.5rem; }
+}
+
+@media (max-width: 700px) {
+  .xp-doc-next { grid-template-columns: 1fr; }
+  .xp-doc-next .next { text-align: left; }
+}

@@ -9,7 +9,7 @@
     "prepare:robots": "node scripts/robots.mjs",
     "prebuild": "npm run prepare:content && npm run prepare:diagrams && npm run prepare:robots",
     "dev": "astro dev",
-    "build": "astro build && node scripts/postprocess-docs.mjs",
+    "build": "astro build && node scripts/search-index.mjs",
     "build:release": "node scripts/release-check.mjs && RELEASE=1 npm run build",
     "preview": "astro preview",
     "check": "node scripts/check.mjs",
@@ -17,12 +17,12 @@
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",
-    "@astrojs/starlight": "^0.43.2",
     "astro": "^7.4.14"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@mermaid-js/mermaid-cli": "^12.2.0",
+    "pagefind": "^1.6.0",
     "playwright": "^1.65.2"
   }
 }
