@@ -68,18 +68,20 @@ for (const entry of routes) {
     '@id': id(entry.route),
     '@type': 'Document',
     route: entry.route,
+    slug: id(entry.route),
     title: entry.title,
     source: entry.source,
     section: sectionFor(entry.route),
     category: 'zs site',
-    markdown,
+    body: markdown,
+    format: 'markdown',
     fileModified: new Date(mtime).toISOString(),
   };
 
   const before = existing.get(object['@id']);
 
   if (before) {
-    if (before.markdown === markdown && before.section === object.section
+    if (before.body === markdown && before.section === object.section
         && before.category === object.category) {
       console.log(`same     ${entry.route}`);
       continue;

@@ -37,7 +37,7 @@ const written = [];
 const missing = [];
 
 for (const doc of documents) {
-  if (!doc.source || typeof doc.markdown !== 'string') continue;
+  if (!doc.source || typeof doc.body !== 'string') continue;
   const file = path.join(ROOT, 'content-source', doc.source);
   let onDisk = null;
   try {
@@ -46,8 +46,8 @@ for (const doc of documents) {
     missing.push(doc.source);
     continue;
   }
-  if (onDisk === doc.markdown) continue;
-  written.push({ route: doc.route, source: doc.source, file, markdown: doc.markdown });
+  if (onDisk === doc.body) continue;
+  written.push({ route: doc.route, source: doc.source, file, markdown: doc.body });
 }
 
 if (!written.length) {
