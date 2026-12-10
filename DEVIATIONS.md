@@ -141,3 +141,21 @@ over the same stored value — `starlight-theme`, with `light`, `dark`, or an em
 so a choice made in one place holds in the other, which is what the earlier, per-template keys got
 wrong. Unifying the control itself is a design decision for the owner: replace Starlight's select
 with the segmented control, or bring the segmented control into line with the select.
+
+## 14. One editorial page has been edited since delivery, through Morpheus
+
+**What changed.** `editorial/start/index.md` — the opening of *Start here*. The single paragraph under
+*A different starting point* was replaced by eight paragraphs explaining persistent entity computing
+before the five essays are listed.
+
+**Where it came from.** The owner edited the document in the object space, as Morpheus object
+`documents/start`, version 8, on 2026-12-10 at 11:24 UTC, and queued it for publication. The body
+was taken from that object verbatim and written to the source file; nothing was retyped.
+
+**Hashes.** Delivered `338b39e0f34384c5…`, as published `a3850a562e740689…`, recorded in `content-source/SHA256SUMS`.
+
+**Why the manifest is updated rather than left failing.** `SHA256SUMS` proves the construction
+package is what arrived. Once the owner edits content, that proof would either block every build or
+become a permanently red check. It is kept as the record of *what is published*, and the edit is
+recorded here with its object id and version, which is the trace a hash alone cannot carry.
+

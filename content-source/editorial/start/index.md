@@ -2,7 +2,21 @@
 
 ## A different starting point
 
-We explore a different starting point for computing: digital entities with identities of their own, information that can evolve, and optional behaviour that can be activated when needed.
+We explore a different starting point for computing: not the applications we use, but the information we need. Imagine digital entities with identities of their own, existing independently of any application. We are not starting with a database and its predefined schema, but with familiar things: an employee's address, a song we once wrote, or the value of a stock we own.
+
+We have grown accustomed to working through applications: a notes app, a portfolio manager, a development environment or an accounting system. Yet fundamentally, we use these applications to interact with information — to retrieve, edit, share or analyse it.
+
+Behind the scenes, applications do considerably more. They remove paid invoices from outstanding payment lists, calculate portfolio values and alert project managers when deadlines are missed.
+
+But what if the information itself could do some of this work? What if it could answer questions, perform calculations or take action?
+
+This is the essence of **Persistent Entity Computing**: digital entities that exist independently of applications and can possess capabilities of their own. They remain available even when an application is replaced or discarded.
+
+Adding AI introduces further possibilities. Imagine an organizational chart in which the entity representing the CEO's role discovers an authorized announcement from the board and updates its occupant. The change is initiated by the entity itself, rather than by a dedicated organizational chart application.
+
+In such an environment, creating an organizational chart becomes remarkably simple. Retrieve the roles, follow their relationships and draw the chart. Anyone with the appropriate access could create their own version, whenever they wanted.
+
+The application becomes almost incidental. The entities maintain the information and capabilities that give it meaning.
 
 ## Five essays
 
