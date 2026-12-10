@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T11:42:07.327Z",
-  "origin": "http://127.0.0.1:54017",
+  "generatedAt": "2026-12-10T15:09:39.016Z",
+  "origin": "http://127.0.0.1:50179",
   "build": "/Users/henkmulder/dev/activepec/website/dist",
   "counts": {
     "PASS": 16

@@ -1,7 +1,9 @@
 # Morpheus — Functional design
 
-**Sodea · 8 December 2026**  
-**Companion documents:** [Architecture](ARCHITECTURE.md) · [SPEC-5](Morpheus-SPEC-5.md)  
+**Reconstructed from Zeptosphere predecessors 'Sodea' on 8 December 2026**  
+
+**Companion documents:** [Architecture](ARCHITECTURE.md) · [SPEC-5](Morpheus-SPEC-5.md)
+  
 **Status:** explanatory design of the server-only baseline; non-normative
 
 > An object has a persistent identity and state. Morpheus provides the operations through which clients address that state, activate behaviour, coordinate changes and transfer the space between implementations.

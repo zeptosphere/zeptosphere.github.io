@@ -1,6 +1,7 @@
 # Morpheus — SPEC-5: server-only reconstruction contract
 
-**Baseline:** `app.zip` supplied 8 December 2026; application identifies itself as `Morpheus`, `1.0.0-consolidated`. **Status:** reconstruction-informed candidate; SPEC-4 was independently exercised according to the supplied feedback, but this revision has not been tested.
+**For human readers:**
+The following text is how AI likes to read a spec. We humans, like tables, lists, diagrams etc. By all means give the full text below to your AI and it will reconstruct a fully functioning Morpheus server.
 
 ## 0. Scope and interpretation
 

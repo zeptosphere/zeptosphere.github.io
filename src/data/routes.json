@@ -143,8 +143,8 @@
     {
       "source": "technical/morpheus/Morpheus-SPEC-5.md",
       "published": "/downloads/morpheus/Morpheus-SPEC-5.md",
-      "bytes": 64475,
-      "sha256": "b3866a8354ce3ecacee921751285fe69ba7dd51e77a40d5d6bfeb0f5c8aa7b9d"
+      "bytes": 64430,
+      "sha256": "affcf60db27ace921b787bbc9d519f7143ed8f5bab7765b4302a6d375408d605"
     },
     {
       "source": "technical/morpheus/Morpheus-SPEC-5-uncertainties.json",
@@ -161,8 +161,8 @@
     {
       "source": "technical/morpheus/DESIGN.md",
       "published": "/downloads/morpheus/DESIGN.md",
-      "bytes": 39599,
-      "sha256": "52f689fc4b1213c149e3514b7295839fde376cf81e2a08254e0f9551e986876c"
+      "bytes": 39647,
+      "sha256": "c3174da525d54dd14d3b7943756ad59ec83d35f43ff5e75a89a15874ad819d21"
     },
     {
       "source": "foundations/ActivePEC-ARCHITECTURE.md",

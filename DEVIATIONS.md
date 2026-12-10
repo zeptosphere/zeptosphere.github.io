@@ -159,3 +159,9 @@ package is what arrived. Once the owner edits content, that proof would either b
 become a permanently red check. It is kept as the record of *what is published*, and the edit is
 recorded here with its object id and version, which is the trace a hash alone cannot carry.
 
+**Later edits, same route.** `editorial/start/manifesto.md` (object `documents/start-manifesto`, version 5),
+`technical/morpheus/DESIGN.md` (`documents/build-morpheus-design`, version 6) and
+`technical/morpheus/Morpheus-SPEC-5.md` (`documents/build-morpheus-spec-5`, version 5) were queued and
+published on 2026-12-10 at 15:06 UTC. Their hashes in `content-source/SHA256SUMS` were updated in the same
+commit. The manifest therefore records what is published; this section records why each file differs from
+the package as delivered.
