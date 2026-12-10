@@ -31,3 +31,6 @@ scripts/_*.cjs
 dist-a/
 dist-b/
 dist-sub/
+
+# editor backups
+*.bak-*
