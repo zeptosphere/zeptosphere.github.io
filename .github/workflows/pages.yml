@@ -3,7 +3,7 @@ name: Deploy to GitHub Pages
 # Every push to main builds the site and publishes it. The publication is a static build: Astro
 # renders it, Pagefind indexes it, and the artifact is uploaded — nothing runs on the server.
 #
-# The address is the repository's own: https://zeptosphere.github.io/ — the site is built at the
+# The address is the domain the publication serves: https://zeptosphere.org/ — the site is built at the
 # root, so no subpath is involved and no DNS record is touched.
 
 on:
@@ -36,7 +36,7 @@ jobs:
 
       - name: Build
         env:
-          SITE_URL: https://zeptosphere.github.io
+          SITE_URL: https://zeptosphere.org
           SITE_BASE: /
           RELEASE: '1'
         run: npm run build
