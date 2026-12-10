@@ -1,0 +1,20 @@
+# ActivePEC website — instructions for Hermes
+Draft 0.1 | 9 December 2026 | Local construction authorized by owner when handed over; public release requires separate explicit approval.
+
+## Mission
+Implement the supplied publication as an Astro static website with Starlight for technical documentation. Do not redesign the concept or rewrite technical contracts. Read this file, IMPLEMENTATION-SPEC.md, ACCEPTANCE-CRITERIA.md, CONTENT-INVENTORY.md, ROUTES.json, design/WEBSITE-BRIEF.md and design/DESIGN-SYSTEM.md first. Read the foundational documents before composing any new connective copy.
+
+## Sequence
+1. Inventory package and verify SHA256SUMS. Check Node/npm, git and `gh auth status` (never print tokens). Identify a new dedicated local workspace; do not modify Morpheus, Fountain, Mixer, existing repositories or existing deployed sites. Record environment and missing prerequisites. Work locally even if GitHub access is unavailable.
+2. Scaffold Astro + Starlight, lock compatible dependencies, and prove a sample editorial page and a technical page, Mermaid, search, source download and subpath deployment. Use official documentation. Record versions and any deviations. If the combination cannot satisfy the contract, present alternatives rather than silently switching.
+3. Import sources using ROUTES.json; preserve originals; implement design tokens, global navigation, two page layouts and all 23 local preview routes. Use the homepage copy in the brief, existing SVGs and theme variants. No fabricated evidence, contacts or repository links. Keep internal materials out of static output. Implement a release allowlist defaulting to no public release.
+4. Execute acceptance checks. Provide a locally accessible preview URL (bind to localhost by default; LAN only when owner requests), screenshots at mobile/tablet/desktop, light/dark, technical and editorial, and an evidence report with pass/fail/not tested. Report missing evidence and approvals. Do not claim completion for untested checks.
+5. Prepare GitHub workflow without enabling deployment. Ask owner to confirm repository owner/name, visibility, GitHub Pages entitlement, public content allowlist, licenses and intended release commit. Do not push this internal package into a public repository. Private repository creation/push only when authorized; never overwrite existing repositories or change their settings without permission. Preview via local server or approved private mechanism; a GitHub Pages URL may be public even when its source repository is private.
+6. STOP for owner review before any public push, Pages enablement/deployment or DNS change. Present the exact release diff, approved files, checks, unresolved questions and proposed deployment plan. An approval for local construction is not public publication approval.
+7. After explicit approval, configure Pages with GitHub Actions, publish only the approved commit and artifact, confirm HTTPS, validate final URL and links. Configure activepec.org only after domain ownership, DNS records and authority are confirmed; preserve unrelated records. Confirm rollback procedure and report final commit, URL and workflow run.
+
+## Deliver back
+Local project path, README with commands, source-to-route map, dependency lock, screenshots, test report, decision/deviation register, release allowlist and manifest, deployment workflow, and publication/rollback instructions. Report actual state of GitHub and domain configuration. No secrets in any report.
+
+## Boundaries
+This is a website project, not a Morpheus deployment or conformance run. Existing specification is a candidate; exact historical suite and judging profile are missing. Do not publish internal evidence, app archives, private entity data, or default development credentials as operational guidance. Technical originals must undergo explicit review; if redaction is required create a separately identified edition, not a silent edit. No network analytics, forms, accounts, or cloud backend unless separately authorized.

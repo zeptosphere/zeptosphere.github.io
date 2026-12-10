@@ -1,0 +1,80 @@
+[
+  {
+    "name": "mark",
+    "title": "ActivePEC mark",
+    "description": "Central identity and circular boundary with three satellite nodes.",
+    "folder": "brand"
+  },
+  {
+    "name": "favicon",
+    "title": "ActivePEC favicon",
+    "description": "Central identity and circular boundary.",
+    "folder": "brand"
+  },
+  {
+    "name": "wordmark",
+    "title": "ActivePEC wordmark",
+    "description": "Central identity and circular boundary with three satellite nodes.",
+    "folder": "brand"
+  },
+  {
+    "name": "continuity",
+    "title": "Things that endure",
+    "description": "Three snapshots of note N; title, date and route association change. Not a stored revision history.",
+    "folder": "illustrations"
+  },
+  {
+    "name": "hero-continuity",
+    "title": "Continuity through change",
+    "description": "Same entity at successive times with optional behaviour appearing in the final snapshot.",
+    "folder": "illustrations"
+  },
+  {
+    "name": "organizing-models",
+    "title": "Two organizing models",
+    "description": "Applications with separate collections contrasted with clients sharing an entity space. Conventional applications may also share data.",
+    "folder": "illustrations"
+  },
+  {
+    "name": "collector",
+    "title": "When information can do something",
+    "description": "Schedule initiates execution of collector behaviour; external service returns results or failure under authority and limits.",
+    "folder": "illustrations"
+  },
+  {
+    "name": "structure",
+    "title": "Structure through use",
+    "description": "Task evolves; a separate shared contract is proposed, not automatically enforced.",
+    "folder": "illustrations"
+  },
+  {
+    "name": "participants",
+    "title": "A place for artificial intelligence",
+    "description": "Person, AI and program access related research entities subject to permission; collector optional.",
+    "folder": "illustrations"
+  },
+  {
+    "name": "explore-note",
+    "title": "A note beyond its application",
+    "description": "Existing original notes client; proposed second client reads the same note identity after original closes.",
+    "folder": "illustrations"
+  },
+  {
+    "name": "explore-collector",
+    "title": "An entity that keeps looking",
+    "description": "Proposed controlled experiment: participant leaves, server remains running, scheduled execution yields stored observations or failure.",
+    "folder": "illustrations"
+  },
+  {
+    "name": "explore-reconstruction",
+    "title": "Software that can be reconstructed",
+    "description": "Reference informs contract; independent candidate undergoes tests, reported 57 of 58; discrepancies feed review distinguishing requirements, incidental behaviour and defects.",
+    "folder": "illustrations"
+  },
+  {
+    "name": "explore-research",
+    "title": "Research directions",
+    "description": "Existing examples motivate open questions, not resolved findings.",
+    "folder": "illustrations"
+  }
+]
