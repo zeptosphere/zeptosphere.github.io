@@ -37,7 +37,7 @@ const {
 const longTitle = String(title).length > 24;
 
 const path = Astro.url.pathname;
-const canonical = new URL(path, Astro.site ?? 'https://activepec.org').href;
+const canonical = new URL(path, Astro.site ?? 'https://zeptosphere.org').href;
 
 // Landing pages carry a contents column instead of a drawing: the section headings, read from the
 // page's own rendered body, so the list cannot drift from the text below it.

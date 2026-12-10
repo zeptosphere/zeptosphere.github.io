@@ -9,7 +9,7 @@
 import { writeFile } from 'node:fs/promises';
 
 const release = process.env.RELEASE === '1';
-const origin = process.env.SITE_URL || 'https://activepec.org';
+const origin = process.env.SITE_URL || 'https://zeptosphere.org';
 const base = (process.env.SITE_BASE || '/').replace(/\/+$/, '');
 
 const body = release

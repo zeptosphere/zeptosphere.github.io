@@ -22,7 +22,7 @@ const {
 } = Astro.props;
 
 const path = Astro.url.pathname;
-const canonical = new URL(path, Astro.site ?? 'https://activepec.org').href;
+const canonical = new URL(path, Astro.site ?? 'https://zeptosphere.org').href;
 const sectionHref = section
   ? { 'Start here': '/start/', Explore: '/explore/', Build: '/build/', Participate: '/participate/' }[section]
   : null;

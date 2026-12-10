@@ -6,7 +6,7 @@ import remarkMermaidStatic from './src/plugins/remark-mermaid-static.mjs';
 const base = process.env.SITE_BASE || '/';
 
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://activepec.org',
+  site: process.env.SITE_URL || 'https://zeptosphere.org',
   base,
   trailingSlash: 'always',
   outDir: process.env.OUT_DIR || './dist',

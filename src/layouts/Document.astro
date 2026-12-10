@@ -32,7 +32,7 @@ const download = data.sourceFile ? downloads[data.sourceFile] : undefined;
 const sections = headings.filter((heading) => heading.depth === 2);
 const title = data.title;
 const description = data.description || 'A technical document of the Zeptosphere publication.';
-const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://activepec.org').href;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://zeptosphere.org').href;
 
 // The documents of this section, in reading order, with this one marked.
 const groups = siblings.reduce((accumulator, item) => {
