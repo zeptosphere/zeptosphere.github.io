@@ -13,7 +13,8 @@
     "build:release": "node scripts/release-check.mjs && RELEASE=1 npm run build",
     "preview": "astro preview",
     "check": "node scripts/check.mjs",
-    "test": "node tests/run.mjs"
+    "test": "node tests/run.mjs",
+    "reseal": "node scripts/reseal.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",
