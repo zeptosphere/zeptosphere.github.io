@@ -14,7 +14,9 @@
     "preview": "astro preview",
     "check": "node scripts/check.mjs",
     "test": "node tests/run.mjs",
-    "reseal": "node scripts/reseal.mjs"
+    "reseal": "node scripts/reseal.mjs",
+    "morpheus:seed": "node scripts/morpheus-seed.mjs",
+    "morpheus:export": "node scripts/morpheus-export.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",
