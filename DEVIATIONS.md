@@ -165,3 +165,10 @@ recorded here with its object id and version, which is the trace a hash alone ca
 published on 2026-12-10 at 15:06 UTC. Their hashes in `content-source/SHA256SUMS` were updated in the same
 commit. The manifest therefore records what is published; this section records why each file differs from
 the package as delivered.
+
+**The architecture page was replaced wholesale, 11 December 2026.** `foundations/ActivePEC-ARCHITECTURE.md` is now
+the owner's revised document, `documents/architecture` version 7 with nine sections, taken verbatim from the text he
+supplied. The fifteen sections of the earlier draft are gone with it. Hash: `d476b499075c…` → `f0523b101b18…`.
+
+The six diagrams the document proposes are not yet in the text: the owner is drawing them, and they will be inserted
+at the places it names (§2.2, start of §3, §4.2, §5.1, §6.4, §7.1) when the images arrive.

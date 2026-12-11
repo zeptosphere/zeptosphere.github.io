@@ -17,482 +17,467 @@ nextLabel: null
 ---
 [Interactive atlas](/architecture/atlas/) · [Principles](/architecture/principles/) · [Glossary](/architecture/glossary/) · [Markdown source](/downloads/foundations/ActivePEC-ARCHITECTURE.md)
 
-**Active Persistent Entity Computing**  
-Foundational document · Draft 0.1 · 9 December 2026  
-Status: proposed logical architecture; explanatory, not a component conformance specification
+*Computing beyond applications.*
 
-> Computing beyond applications.
-
-## 1. Purpose and reading map
-
-We explore a computing environment in which persistent digital entities are the primary organizing units of information and associated behaviour. Applications, conventional programs and AI agents participate in that environment rather than defining the lifetime of everything within it.
-
-This document describes the architecture of that environment, not the architecture of a particular server. It follows [POSITIONING.md](/start/positioning/), [PRINCIPLES.md](/architecture/principles/) and [GLOSSARY.md](/architecture/glossary/). The [manifesto](/start/manifesto/) provides the accessible introduction. The existing Morpheus architecture and functional design describe a concrete realization; [Morpheus SPEC-5](/build/morpheus/spec/5/) governs its compatibility profile.
-
-The architectural question is: **what must be sustained by the environment so that an entity remains meaningful and usable when its creator, representation or implementation changes?**
-
-Three statuses are used throughout:
+Active Persistent Entity Computing
 
-| Status | Meaning |
-|---|---|
-| Baseline | Present in the existing Morpheus/Sodea engineering baseline, subject to its documented limitations |
-| Proposed | A logical responsibility or architectural commitment, not an assertion of implemented behaviour |
-| Open | A question whose contract or design has not yet been settled |
+Architecture v0.1 · December 2026
 
-Diagrams express responsibilities and relationships. They do not prescribe a network topology, process boundary, storage engine or wire protocol. All normative component behaviour remains in the relevant specifications.
+## 1. The architectural idea
 
-## 2. Architectural overview
-
-The architecture has three distinct concerns: the participants that use the environment, the entity model that gives it meaning, and the infrastructure that sustains it. Neither an application nor an AI agent is privileged as the organizing centre.
-
-```mermaid
-flowchart TB
-    subgraph Participants[Participants]
-        H[Human through application]
-        A[AI agent]
-        P[Program or script]
-    end
-    H --> I[Entity interaction interface]
-    A --> I
-    P --> I
-    subgraph Space[Logical entity space]
-        I --> E[Identity, state and relationships]
-        I --> B[Associated behaviour]
-        B --> X[Execution and activation]
-        X --> E
-        G[Governance and authority] -. governs .-> I
-        G -. governs .-> X
-        E --> D[Persistence and lifecycle]
-        C[Coordination and discovery] --> X
-        C --> E
-    end
-    X --> W[External services and information]
-    D --> R[Storage and recovery infrastructure]
-```
+Zeptosphere explores a computing environment in which digital entities exist independently of the applications that create, display or use them.
 
-The space is a logical environment: it is not synonymous with a database, a physical machine or an unrestricted global namespace. The interaction interface gives participants a way to resolve and operate on entities. Persistence sustains their state; execution supplies active capabilities; governance constrains both. Coordination makes interactions possible beyond a single direct request.
+An entity can represent information, a physical thing, a relationship, a computational capability or an entirely digital construct. It has its own identity, persistent state and, where useful, associated behaviour.
 
-### 2.1 Responsibilities
+Consider an AI agent investigating a research question. It creates an entity representing the question, associates it with a capability that searches for relevant publications and establishes relationships with the resulting findings.
 
-| Responsibility | Architectural purpose | Related principles |
-|---|---|---|
-| Identity and resolution | Recognize the same entity across changes and locate its representation | P01, P03, P05 |
-| Persistence and lifecycle | Sustain existence beyond client participation and manage deliberate change or removal | P02, P03 |
-| Relationship and discovery | Find and connect entities across client boundaries | P05, P06 |
-| Behaviour and execution | Associate and exercise computational capabilities | P04, P07 |
-| Coordination | Initiate operations by requests, events, schedules or work | P04, P07 |
-| Governance | Determine permitted participation, state change and execution | P08 |
-| Evolution and compatibility | Manage changing shapes and behaviour contracts | P03, P06, P10 |
-| Participant integration | Enable conventional and AI clients without dependency on either | P05, P09 |
-| Recovery and interchange | Preserve meaningful continuity when infrastructure changes | P01–P04, P10 |
+The original agent session ends, but the research can continue. Another agent can interpret the findings. A human can explore them through an application that did not exist when the research began.
 
-These are logical responsibilities, not nine mandatory deployable services. A single server can fulfill several of them; a distributed implementation may allocate them differently.
+The continuity of the research is sustained by the computational environment rather than by any particular application or agent.
 
-## 3. The entity model
+This leads to our central architectural question:
 
-### 3.1 Entity, object and referent
-
-An entity is an independently identifiable digital construct. An object is its technical representation. A referent, when there is one, is what the entity represents. For example, a physical sensor is a referent; its digital entity may hold observations and refresh behaviour; a JSON object can encode that entity.
-
-```mermaid
-flowchart LR
-    R[Physical or conceptual referent] -. represented by .-> E[Entity]
-    E --> I[Identity]
-    E --> S[State]
-    E --> L[Relationships]
-    E --> B[Optional behaviour]
-    O[Technical object] -. encodes .-> E
-    V[Application view] -. presents .-> E
-```
-
-An entity may have no external referent at all: a research question, a software capability or a class definition can be a digital construct in its own right. Conversely, multiple entities may represent the same referent for different purposes. Identity does not establish semantic equivalence or truth.
-
-Following PRINCIPLES §2, the explanatory model is
-
-$$E_i(t)=(i,S_i(t),R_i(t),B_i(t)).$$
-
-Here identity $i$ is distinguished from changing state, relationships and optional behaviour. Policy and execution context govern the operations on the entity. The notation implies neither continuous execution nor retention of every previous state. It is not a storage schema.
-
-### 3.2 Identity, naming and continuity
-
-An identifier is a value used to refer to an identity within a defined scope. Names and addresses help participants locate entities but are not necessarily identities. A change of name, storage location or representation need not imply a change of identity.
-
-```mermaid
-flowchart LR
-    A[Participant reference] --> R[Resolution]
-    N[Name or alias] --> R
-    I[Identifier] --> R
-    R --> E[Entity identity in scope]
-    E --> O[Current representation]
-    O -. representation may change .-> O2[Later representation]
-    E --> O2
-```
-
-The baseline uses explicit object IDs and human-readable slugs. Its alias rules are implementation-specific and do not establish global identity resolution. The proposed architecture requires a defined identity scope, while global identifier allocation, name uniqueness across spaces and transfer between authorities remain open.
-
-Persistence means continuity beyond a participating process, not immortality. Deletion, retention, recreation, copying, merging and splitting require explicit semantics. A copy need not be the same entity; two equal documents need not denote the same identity. The architecture does not yet decide whether deleted identities can be reused or what references to removed entities should resolve to.
-
-## 4. Entity space and participation
-
-PEC names the computational approach; a persistent entity space (PES) is its supporting logical environment. A persistent active entity space (PAES) is a PES that additionally supports associated executable behaviour. The latter is not a space restricted to active entities.
-
-```mermaid
-flowchart TB
-    PEC[Persistent Entity Computing] --> PES[Persistent Entity Space]
-    PES --> PAES[Execution-capable entity space]
-    PAES --> P[Passive entities]
-    PAES --> A[Active entities]
-    PAES --> C[Class and collection entities]
-```
-
-These are proposed conceptual distinctions, not separate wire-level profiles. For introductory material, the simpler term *entity space* is sufficient.
-
-### 4.1 Applications as participants
-
-An application can provide a view, a specialized workflow or a domain-specific interface. It can maintain its own temporary state or local preferences. It need not surrender every responsibility to the space. The relevant distinction is that the identity and persistent state of shared entities need not be owned by that application.
-
-```mermaid
-sequenceDiagram
-    participant A as Creating application
-    participant S as Entity space
-    participant B as Independent participant
-    A->>S: Create entity and establish identity
-    S-->>A: Acknowledge persistence
-    Note over A,S: Creating application stops participating
-    B->>S: Resolve identity and request state
-    S-->>B: Authorized representation
-    B->>S: Request permitted modification
-    S-->>B: Result
-```
-
-This illustrates P02 and P05. The later participant needs adequate semantic knowledge and authority; shared storage alone does not ensure intelligible reuse. A common logical environment does not imply public access or universal agreement about meaning.
-
-### 4.2 Interaction surface
-
-A complete interaction model needs to address the following families of operations. The table states architectural roles; exact requests, status codes, response envelopes and ordering belong in a future entity-space interface contract or the existing Morpheus contract as appropriate.
-
-| Operation family | Purpose |
-|---|---|
-| Resolve and discover | Find an entity by a reference or locate relevant entities by criteria |
-| Read and represent | Obtain authorized state or an appropriate representation |
-| Create, change and retire | Manage persistent lifecycle and state |
-| Invoke | Request an associated computational capability |
-| Coordinate | Publish or consume events; arrange activation or work |
-| Validate and migrate | Establish or evolve shared structural contracts |
-| Export and restore | Transfer representations and associated dependencies under explicit policy |
-
-The baseline realizes many of these through HTTP routes, hooks and backup tooling. No new endpoint is defined here. In particular, semantic discovery and cross-space operations are not implied by the existence of a collection endpoint.
-
-## 5. Behaviour and execution
-
-Behaviour is associated with an entity; execution takes place in an execution environment. This separation is important. An entity carrying code is not itself a continuously running process. Nor must the implementation store code physically inside every object. A reference to a reusable operation can express the association.
-
-```mermaid
-flowchart TB
-    E[Entity] --> S[Persistent state]
-    E --> B[Behaviour definition or reference]
-    T[Activation request] --> X[Execution environment]
-    B --> X
-    G[Execution authority and limits] -. constrains .-> X
-    X --> S
-    X --> O[Other authorized entities]
-    X --> W[External service]
-    X --> Q[Result or failure]
-```
-
-### 5.1 Capability, activation and agency
-
-| Concept | Meaning |
-|---|---|
-| Behaviour | Capability associated with an entity |
-| Invocation | Explicit request to exercise a capability |
-| Activation | Initiation of execution, including automatic triggers |
-| Execution | Actual computational activity |
-| Agency | Capacity to pursue goals through decisions and actions |
-
-A passive entity can be fully useful. A callable entity may never be invoked. A scheduled collector can act without being an agent. A goal-directed AI agent can participate from outside the space without itself being a persistent entity. These distinctions follow P07 and P09.
-
-### 5.2 Execution context
-
-A proposed execution architecture separates the subject entity, behaviour definition, initiating event or request, execution authority, dependencies and result. This permits reasoning about what a behaviour may do without confusing the entity's identity with the identity of the caller.
-
-```mermaid
-sequenceDiagram
-    participant P as Participant or trigger
-    participant X as Execution environment
-    participant G as Policy service
-    participant E as Entity state
-    participant W as External dependency
-    P->>X: Request activation
-    X->>G: Determine permitted execution context
-    G-->>X: Decision and constraints
-    alt Authorized
-        X->>E: Resolve behaviour and state
-        E-->>X: Required representation
-        opt External operation permitted
-            X->>W: Request service
-            W-->>X: Result
-        end
-        X->>E: Request permitted state transition
-        X-->>P: Result or failure
-    else Refused
-        X-->>P: Refusal
-    end
-```
-
-This is a target logical flow, not a trace of current Morpheus. The current hooks expose state and service helpers, and direct hook saves do not follow the same validation and versioning path as HTTP writes. The baseline does not provide a hardened sandbox or a complete execution-principal model. Future authority, isolation, resource budgeting, dependency pinning, side-effect handling and cancellation contracts remain to be established.
-
-## 6. Time, coordination and continuity
-
-Persistence gives the entity a lifetime. Coordination gives the environment ways to initiate computation during that lifetime. The architecture distinguishes three common sources of activation.
-
-```mermaid
-flowchart LR
-    A[Explicit invocation] --> X[Activation]
-    B[Matching event] --> X
-    C[Schedule or pending work] --> X
-    X --> E[Associated behaviour]
-    E --> R[Result or state change]
-    E -. optional publication .-> B
-```
-
-An event records or communicates something relevant to participants; a subscription expresses interest in a class of events; a schedule expresses a temporal activation condition; work represents a pending computational task. Exact guarantees depend on the execution and coordination contract.
-
-The baseline supports event subscriptions, scheduled hooks and a work processor. It is not a durable distributed messaging or workflow system. In-memory scheduling state and synchronous event processing must not be interpreted as guarantees of exactly-once execution, ordered delivery, durable retries or recovery of in-flight work.
-
-For a future coordination profile, each activation mechanism needs an explicit answer to: who owns the activation, what happens when the same activation arrives twice, what state is committed before an external effect, and what happens after a crash? These are open questions, not implementation instructions.
-
-## 7. Structure, meaning and evolution
-
-An entity environment can support useful state before every domain property has been formalized. This is not a rejection of schemas. It changes when and where structural contracts become necessary.
-
-```mermaid
-flowchart LR
-    A[Establish entity] --> B[Interact and evolve]
-    B --> C[Identify shared meaning and shape]
-    C --> D{Shared contract needed?}
-    D -->|Not yet| B
-    D -->|Yes| E[Define shape or behaviour contract]
-    E --> F[Validate or migrate]
-    F --> B
-```
-
-An individual participant might initially create a research task with a title and a question. Later it may add a status, sources, a review date and links to findings. When another application depends on these properties, a shared shape contract becomes valuable. A class entity can represent such a definition, but a class definition and enforcement of its constraints are different things.
-
-Three levels of agreement must be kept distinct:
-
-| Level | Example | What it does not ensure |
-|---|---|---|
-| Representation | A field contains a string | What the string means |
-| Shape | A due-date field is required and has a defined format | That the date is correct or actionable |
-| Semantics | Participants agree what the due date denotes | That a process will actually meet it |
-
-The Morpheus baseline has schema validation for HTTP PUT, direct storage paths that can bypass it, and migration preview/apply/undo operations. It does not enforce universal entity invariants. Class entities and inferred structure remain areas for architectural development. No automatic schema inference or ontology reasoning is promised by this architecture.
-
-A future contract should define which operations preserve a declared shape, how incompatible versions are negotiated, and what changes preserve identity. The aim is to make structural evolution deliberate where others depend on it, without requiring every experimental entity to conform to a fully specified domain model from birth.
-
-## 8. Governance and trust boundaries
-
-An environment shared by independent participants needs more than addressability. It needs a meaningful distinction between knowing an identity and possessing authority to act on it. P08 is a target principle, not a claim about the security guarantees of the current server.
-
-```mermaid
-flowchart TB
-    subgraph Outside[Participant and external boundary]
-        P[Human, application or agent]
-        W[External API or model]
-    end
-    P --> A[Authentication]
-    A --> Z[Operation authorization]
-    subgraph Inside[Entity environment]
-        Z --> R[Read or state transition]
-        Z --> X[Execution admission]
-        X --> L[Execution authority and isolation]
-        L --> R
-        R --> D[Persistent entity state]
-        L --> F[Controlled external access]
-    end
-    F --> W
-```
-
-Governance must consider at least the following distinct questions: who is the participant, what may it discover or read, what may it change, what behaviour may it activate, and under whose authority does that behaviour subsequently act? A scheduled invocation has no live client by default, so its execution authority cannot simply be inferred from an incoming HTTP request.
-
-The baseline has credential and ACL mechanisms, but the development-mode `X-Actor` header is caller-asserted; endpoint enforcement and execution isolation have documented gaps. Collection projection is not a general confidentiality guarantee. The baseline should therefore be treated as a controlled deployment, not as evidence of safe untrusted multi-tenant operation.
-
-Proposed governance work includes authenticated principals, operation-specific permissions, least-authority execution, external-service restrictions, provenance and revocation. None is claimed to be fully implemented. The exact policy model, ownership semantics, secret handling and audit obligations remain open. In particular, generated behaviour must not acquire authority merely because an AI produced it.
-
-## 9. Persistence, recovery and portability
-
-Application independence depends on more than retaining a JSON document. To preserve meaningful continuity across infrastructure changes, an entity may require its identifier, state, relationships, behaviour definitions and dependencies, together with the policies that make its operations legitimate.
-
-```mermaid
-flowchart LR
-    subgraph Source[Source environment]
-        E[Entity representations]
-        B[Behaviour and dependencies]
-        P[Policy and operational context]
-    end
-    E --> M[Portable export and manifest]
-    B --> M
-    P -. authorized transfer or reprovision .-> M
-    M --> V[Verify and resolve dependencies]
-    V --> T[Target environment]
-    T --> C[Check identity and behavioural continuity]
-```
-
-The diagram expresses the target portability problem, not an existing complete export format. Morpheus backup bundles preserve object records through an export/import and verification procedure; media bytes, external schemas, credentials, runtime scheduling progress and other deployment dependencies need separate treatment. Backup of objects is not equivalent to full operational recovery.
-
-| Concern | Question for a portability contract |
-|---|---|
-| Identity | Is the identifier preserved or explicitly remapped? |
-| State and references | Are relationships still resolvable and current state interpretable? |
-| Behaviour | Are executable definitions and dependencies available and compatible? |
-| Authority | Which policies transfer, and which permissions require re-establishment? |
-| Activation | Which schedules or pending operations resume, and how are duplicate effects prevented? |
-| Verification | What evidence establishes successful restoration? |
-
-Persistence, conformance and portability are related but independent properties. Two servers can satisfy the same API contract without automatically exchanging every entity, and an entity can be imported without every external capability being operational. Full portability should therefore be specified and tested separately.
-
-## 10. From a single space to multiple servers
-
-A logical entity space can be realized by one server. This is the current experimental starting point. Multiple servers could eventually realize a shared logical space or connect distinct spaces through federation. These are different architectural choices.
-
-```mermaid
-flowchart TB
-    subgraph Single[Baseline: one server]
-        C1[Participants] --> S1[Entity server]
-        S1 --> D1[(Local persistent state)]
-    end
-    subgraph Distributed[Possible future: one logical space]
-        C2[Participants] --> I[Logical interaction and resolution]
-        I --> S2[Server A]
-        I --> S3[Server B]
-        S2 -. proposed coordination .-> S3
-    end
-    subgraph Federated[Possible future: distinct spaces]
-        F1[Space A and authority] -. negotiated interaction .-> F2[Space B and authority]
-    end
-```
-
-Distribution concerns placement and execution across infrastructure. Federation concerns interaction across separately governed spaces. A deployment might use either or both. Neither follows automatically from storing objects in a shared database or exposing HTTP endpoints.
-
-Before choosing a distributed implementation, we need requirements for identity scope, authoritative placement, resolution, write conflicts, behaviour dependencies, execution ownership, event routing, partitions and recovery. The desired scale of a space is an experimental question: a million entities or large numbers of active processes are not demonstrated capabilities in the supplied baseline. No consistency algorithm, replication scheme or federation protocol is selected here.
-
-## 11. AI as a participant
-
-An agent can create persistent entities that remain useful beyond its session. It can interpret state, add relationships, formulate operations and configure bounded activation. Other participants can continue the work. This is a more durable arrangement than requiring all relevant context to be reconstructed from a conversation, but its benefits depend on semantic agreement, authority and reliable persistence.
-
-### 11.1 Illustrative scenario: a research collector
-
-```mermaid
-sequenceDiagram
-    participant A as Creating agent
-    participant S as Entity space
-    participant T as Scheduler
-    participant W as Search service
-    participant U as Later application
-    A->>S: Create question, collector and relationships
-    A->>S: Associate bounded refresh behaviour and schedule
-    Note over A,S: Agent session ends
-    T->>S: Activate collector when due
-    S->>W: Execute permitted search
-    W-->>S: Observations
-    S->>S: Update collector or related findings
-    U->>S: Read results and unresolved questions
-    S-->>U: Authorized persistent state
-```
-
-This is an explanatory scenario inspired by the existing event-search and information-collection experiments, not a captured trace. The particular activation and authority contracts depend on the implementation. A deterministic collector need not be a goal-directed agent; model calls are optional. An agent's initiative must be governed independently of its ability to generate executable code.
-
-Possible experiments include replacing the original application, using a second agent to interpret the resulting entities, comparing explicit versus emergent shape contracts, and restoring a collector in a new environment. Each experiment should specify its success criteria and distinguish observed behaviour from extrapolation.
-
-## 12. Mapping to the experimental implementation
-
-Persistent entity computing is the architectural proposition explored in this publication. Sodea is the experimental environment from which it emerged. The existing components illustrate responsibilities without defining them exclusively.
-
-| Component | Present role | Architectural interpretation |
-|---|---|---|
-| Morpheus | Persistent object server with CRUD, hooks, coordination and maintenance facilities | Experimental realization of an active entity space |
-| Fountain | Object editor | Human-facing entity participant |
-| Mixer | Script engine | Programmatic construction and maintenance participant |
-| Hermes integration | Agent using the space through interfaces | AI participation |
-| Notes, news and event applications | Domain-specific presentations and interactions | Independent application participants |
-| SPEC-5 and conformance suite | Behavioural reconstruction contract and executable checks | Implementation-independent engineering baseline |
-
-The component names are retained for traceability. No existing namespace, identifier, route or persisted object is renamed by this document. Client applications remain outside the Morpheus server reconstruction scope.
-
-| Capability | Baseline evidence or limitation | Proposed direction |
-|---|---|---|
-| Persistent identity and flexible state | Object IDs and open JSON representation | Explicit identity lifecycle and representation independence |
-| Associated behaviour | Python/JavaScript hooks and references | Governed, dependency-aware execution |
-| Shared environment | Single-server interaction surface | Interoperability and potentially federation |
-| Evolving shape | Optional type schemas and migrations, uneven write-path enforcement | Explicit shared shape and evolution contracts |
-| Coordination | Events, schedules and work | Defined failure, delivery and recovery semantics |
-| Governance | Credentials and ACL mechanisms with known gaps | Stronger principal and authority model |
-| Portability | Object backup bundles, incomplete deployment capture | Verified entity and operational continuity |
-| AI participation | Reported agent and application experiments | Bounded initiative and repeatable evaluation |
-| Implementation independence | Reported successful reconstruction from SPEC-5 | Reproducible, versioned conformance profiles |
-
-## 13. Implementation-independent engineering
-
-The technology must not be identified solely with one server's source code. P10 establishes the separation between intention, design, contract, verification and execution.
-
-```mermaid
-flowchart TB
-    P[Positioning, principles and glossary] --> A[entity-space architecture]
-    A --> D[Component architecture and functional design]
-    D --> S[Versioned observable specification]
-    S --> T[Conformance suite]
-    S --> I[Independent implementation]
-    I --> T
-    T --> R[Classify differences]
-    R -. specification gap .-> S
-    R -. implementation error .-> I
-    Q[Decision and uncertainty registers] -. inform .-> A
-    Q -. inform .-> S
-```
-
-The reported reconstruction of Morpheus from SPEC-5 demonstrates the usefulness of this method within the tested domain. It does not establish coverage of every configuration or security property. The exact successful suite revision and logs have not been independently verified here.
-
-A specification should expose observable requirements, explicit refusal semantics, known uncertainties and the exact judgment profile. Incidental implementation details and defects do not become architectural commitments merely because they occur in a reference implementation. The declared conformance suite arbitrates the judged profile; discrepancies between it and the document are recorded, not silently resolved. New architectural commitments must become precise and tested contracts before they are described as conformance requirements.
-
-## 14. Architectural decisions and research agenda
-
-The following are proposed priorities, not a committed roadmap. They are ordered by dependency: reliable local authority and state transitions are a useful foundation for stronger coordination and wider deployment.
-
-| ID | Open architectural question | Suggested evidence or decision |
-|---|---|---|
-| A01 | Identity scope, reuse and transfer | Lifecycle scenarios and resolution contract |
-| A02 | State consistency across write paths | Concurrent update and validation tests |
-| A03 | Execution authority and isolation | Threat model and bounded-execution tests |
-| A04 | Shared behaviour evolution | Dependency/version policy and change-impact tests |
-| A05 | Shape contracts and semantic interoperability | Independent client experiments and migration fixtures |
-| A06 | Activation and failure recovery | Duplicate, restart and external-effect experiments |
-| A07 | Entity and operational portability | Restore with dependencies and verify resumed operations |
-| A08 | Distributed placement and federation | Explicit consistency and trust requirements before protocol selection |
-| A09 | AI initiative | Demonstrate useful entity creation with defined authority and review |
-| A10 | Conformance governance | Publish exact versioned suite, configuration and reproducible reconstruction evidence |
-
-The architectural tensions are not necessarily defects to eliminate. Flexibility and enforceable agreements, independence and shared semantics, active capability and safe execution, local simplicity and distributed resilience are competing considerations. Choices should be made in relation to a concrete use case and its required guarantees.
-
-## 15. Publication and maintenance
-
-The proposed document hierarchy deliberately separates the system-level architecture from component-level contracts. A repository could use `architecture/ARCHITECTURE.md` for this document and `components/morpheus/ARCHITECTURE.md` for the existing Morpheus document; the actual repository layout remains a publication decision.
-
-| Document | Function |
-|---|---|
-| POSITIONING | Purpose and scope |
-| PRINCIPLES | Foundational commitments P01–P10 |
-| GLOSSARY | Controlled vocabulary |
-| MANIFESTO | Accessible public narrative |
-| entity-space architecture | Logical responsibilities, interactions and open decisions |
-| Component architecture and design | Concrete functional realization |
-| Versioned component specification and tests | Observable implementation contract and evidence |
-| WEBSITE-BRIEF and DESIGN-SYSTEM | Publication experience and visual language |
-
-Source basis: the four foundational drafts, the supplied Morpheus ARCHITECTURE.md, and Morpheus SPEC-5 (especially §§2–8, 11 and 13), supplemented by the established component roles and reported experiments in the project conversation. The logical decomposition, proposed execution flow and open-decision register are architectural synthesis. Diagrams are explanatory Mermaid definitions, not execution traces; their rendering has not been independently tested. No existing document or contract is modified.
-
-When a principle or architecture changes, review its consequences for component design and specifications. When a component changes, assess whether this is an implementation choice or a change to the model. Maintain these distinctions so the public architecture neither overstates current capabilities nor becomes frozen by incidental choices in the first implementation.
+**What must the environment sustain so that an entity remains meaningful and usable when its creator, representation or implementation changes?**
+
+The Zeptosphere architecture explores the responsibilities, mechanisms and relationships needed to support such an environment.
+
+## 2. The entity
+
+The entity is the primary architectural unit. It provides continuity between information, computation and the participants that interact with it.
+
+### 2.1 Entity, object and referent
+
+We distinguish three concepts:
+
+| Concept  | Meaning                                                                                |
+| -------- | -------------------------------------------------------------------------------------- |
+| Entity   | An independently identifiable digital construct.                                       |
+| Object   | The technical representation of an entity within an implementation.                    |
+| Referent | The physical, conceptual or digital thing that an entity represents, where applicable. |
+
+Consider a temperature sensor. The physical sensor is the referent. Its digital entity may contain observations, calibration information, location and a capability to retrieve new measurements. A JSON object may provide its technical representation.
+
+An entity can also exist entirely within the digital environment. A research question, a mathematical conjecture or a computational capability need not represent anything external.
+
+Multiple entities may represent the same referent, each serving a different purpose.
+
+### 2.2 Anatomy of an entity
+
+An entity brings together four fundamental elements:
+
+- **Identity** — establishes which entity is being referenced.
+- **State** — contains its current information.
+- **Relationships** — connect it to other entities.
+- **Behaviour** — optionally associates computational capabilities with it.
+
+Identity provides continuity while state, relationships and behaviour evolve.
+
+An entity representing a project may accumulate tasks, change its status, acquire new relationships and develop additional computational capabilities while retaining its identity.
+
+The technical representation can evolve independently. Participants interact with the entity through representations and interfaces appropriate to their needs.
+
+![Anatomy of an entity: identity, state, relationships and optional behaviour inside it, with the referent above, the technical object on the left and an application view on the right](/images/entity-anatomy.png)
+
+### 2.3 Identity and lifecycle
+
+Identity is distinct from an entity's name, address or storage location. These provide ways of identifying or locating an entity within a defined scope.
+
+Renaming an entity, changing its representation or moving it to another implementation can preserve its identity.
+
+Entities also have lifecycles. They can be created, modified, archived, copied, merged or deliberately removed. These operations require explicit semantics, particularly where other entities depend on them.
+
+Persistence establishes continuity beyond the lifetime of a participating application or process.
+
+## 3. The entity space
+
+The entity space is the logical environment in which entities exist, interact and evolve.
+
+It sustains their identities, state, relationships and computational capabilities while providing interfaces through which humans, applications, programs and AI agents can participate.
+
+The architecture places entities at the centre of this environment. Applications and agents provide different ways of interacting with them.
+
+### 3.1 Architectural responsibilities
+
+The environment brings together a number of logical responsibilities.
+
+| Responsibility              | Purpose                                                                                           |
+| --------------------------- | ------------------------------------------------------------------------------------------------- |
+| Identity and resolution     | Establish and locate entities throughout their lifecycles.                                        |
+| Persistence                 | Sustain entity state independently of participating processes.                                    |
+| Relationships and discovery | Connect entities and enable participants to find relevant information and capabilities.           |
+| Behaviour and execution     | Associate computational capabilities with entities and provide an environment for executing them. |
+| Coordination                | Initiate activities through requests, events, schedules and pending work.                         |
+| Governance                  | Establish authority, permissions and operational boundaries.                                      |
+| Evolution                   | Support changes to state, structure and behaviour.                                                |
+| Recovery and portability    | Preserve meaningful continuity across infrastructure changes.                                     |
+| Participant integration     | Enable interaction by applications, programs, humans and AI agents.                               |
+
+These responsibilities may be provided by a single implementation or distributed across cooperating components.
+
+### 3.2 Applications as participants
+
+Applications remain an important part of the computing environment. They provide visual representations, specialized workflows, domain-specific interfaces and user experiences.
+
+Their relationship with persistent information changes, however.
+
+A notes application may create and organize entities representing notes. A research application may subsequently discover those notes and establish relationships with publications. An AI agent may analyse them and create new entities containing observations.
+
+Each participant contributes to the same environment without necessarily owning the information on which it operates.
+
+Replacing an application can therefore leave the underlying entities available to other participants.
+
+### 3.3 Interaction with the space
+
+Participants interact with the entity space through a common set of operation families:
+
+- Discover and resolve entities.
+- Read and interpret their representations.
+- Create, modify and retire entities.
+- Invoke associated computational capabilities.
+- Establish relationships and coordinate activities.
+- Define, validate and evolve structural agreements.
+- Export, transfer and restore entities.
+
+Participants can implement their own interfaces and workflows around these operations. Their ability to collaborate depends on shared meaning, compatible contracts and appropriate authority.
+
+## 4. Active entities
+
+Persistent information becomes computationally more interesting when behaviour can be associated with it.
+
+An entity representing a stock may retrieve its latest market price. A weather station entity may collect observations. A project entity may evaluate its progress. A research entity may search for publications or analyse accumulated findings.
+
+Behaviour can be implemented directly or associated through a reference to a reusable computational capability.
+
+This introduces the possibility of an environment containing both information and the capabilities required to act on that information.
+
+### 4.1 Behaviour, execution and agency
+
+Several distinct concepts underpin the active entity model.
+
+| Concept    | Meaning                                                         |
+| ---------- | --------------------------------------------------------------- |
+| Behaviour  | A computational capability associated with an entity.           |
+| Invocation | An explicit request to exercise a capability.                   |
+| Activation | The initiation of execution, including automatic triggers.      |
+| Execution  | The computational activity that exercises the capability.       |
+| Agency     | The ability to pursue objectives through decisions and actions. |
+
+These distinctions allow a broad range of entities to coexist.
+
+A note may simply contain information. A sensor entity may provide a callable refresh operation. A news collector may execute periodically. A more sophisticated construct may evaluate information and decide what actions to pursue.
+
+An entity can possess behaviour without being an autonomous agent. Similarly, an AI agent can participate in the environment without itself being represented as a persistent entity.
+
+### 4.2 Execution
+
+Behaviour is associated with an entity, while execution takes place in an execution environment.
+
+An execution brings together the entity, its associated behaviour, the initiating request or event, the required dependencies and the authority under which the operation takes place.
+
+During execution, a capability may:
+
+- Read or modify entity state.
+- Discover and interact with other entities.
+- Invoke other computational capabilities.
+- Access authorized external services.
+- Create new entities or relationships.
+- Produce results, observations or events.
+
+The separation between entity and execution allows a persistent capability to be exercised at different times and potentially through different execution mechanisms.
+
+### 4.3 Time and coordination
+
+Persistence gives entities continuity over time. Coordination enables computational activity during that lifetime.
+
+Three principal mechanisms initiate activity:
+
+| Mechanism  | Example                                                  |
+| ---------- | -------------------------------------------------------- |
+| Invocation | A participant requests an updated market valuation.      |
+| Event      | A change in one entity initiates related work elsewhere. |
+| Schedule   | A collector retrieves new information periodically.      |
+
+Pending work can also be represented within the environment, allowing activities to be deferred, coordinated or resumed.
+
+These mechanisms enable entities to participate in ongoing computational processes beyond individual application requests or agent sessions.
+
+Reliable coordination requires defined semantics for failures, repeated activation, concurrent changes and external effects. Such guarantees are especially important when activities affect external systems or other entities.
+
+## 5. Structure, meaning and evolution
+
+Conventional application development frequently begins by defining a data model. The resulting application operates on information organized according to that model.
+
+An entity space allows a complementary approach: structure can develop through use.
+
+### 5.1 Emergent structure
+
+Consider a simple project entity initially containing a title and an objective.
+
+As the project develops, participants add tasks, dates, responsibilities, progress information and relationships to documents or other projects.
+
+A recognizable structure emerges from these interactions. When that structure becomes useful to other participants, it can be formalized as a shared agreement.
+
+The progression is from establishing an entity, through interaction and discovery, to the definition of reusable structural contracts.
+
+This allows exploratory work to coexist with more established information models. Entities can begin with flexible representations and acquire stronger structural requirements as dependencies develop.
+
+### 5.2 Class entities and shared contracts
+
+An entity can describe the expected characteristics of other entities.
+
+Such a class entity may establish:
+
+- Required and optional properties.
+- Accepted representations and value constraints.
+- Expected relationships.
+- Associated computational capabilities.
+- Rules for compatibility and evolution.
+
+Representing these definitions as entities allows participants to discover, reference and potentially evolve them within the same environment.
+
+The enforcement of a contract remains an architectural responsibility in its own right. Defining a class and ensuring that operations preserve its constraints are separate concerns.
+
+### 5.3 Shared meaning
+
+Interoperability requires more than a common technical representation.
+
+| Level          | Example                                                                              |
+| -------------- | ------------------------------------------------------------------------------------ |
+| Representation | A value is represented as a string.                                                  |
+| Structure      | A project contains a required due-date property with a defined format.               |
+| Semantics      | Participants agree on what the due date represents and how it should be interpreted. |
+
+Shared meaning becomes particularly important when independent applications and agents interact with entities they did not create.
+
+Formal contracts, relationships, documentation and contextual information can all contribute to this understanding.
+
+The objective is to allow structure to evolve without sacrificing the agreements on which other participants depend.
+
+## 6. Governance and continuity
+
+An environment containing persistent information and executable capabilities requires mechanisms that establish who may interact with entities, under what conditions and with what consequences.
+
+Governance is part of the architecture from the outset.
+
+### 6.1 Identity and authority
+
+The identity of an entity establishes what is being referenced. The identity of a participant establishes who or what is requesting an operation.
+
+Authority determines whether that operation is permitted.
+
+The architectural model distinguishes permissions to:
+
+- Discover an entity.
+- Read its state or selected representations.
+- Modify its information or relationships.
+- Invoke associated behaviour.
+- Configure automatic activation.
+- Establish or change permissions.
+- Transfer, archive or remove an entity.
+
+Permissions may differ between participants and between entities.
+
+A participant permitted to read an entity does not necessarily have permission to modify it or execute its behaviour.
+
+### 6.2 Execution authority
+
+Associated behaviour introduces a further dimension of governance: the authority under which computation takes place.
+
+A scheduled operation may execute after the initiating participant has disconnected. A capability may interact with several entities or external services. An AI-generated operation may introduce dependencies or produce persistent changes.
+
+The architecture therefore requires execution to take place within an explicitly established context of permissions, resource constraints and external access.
+
+The authority to create computational behaviour is distinct from the authority to execute it.
+
+This distinction is particularly important for AI participation, where the ability to generate executable code can develop independently of the permissions required to use it.
+
+### 6.3 Persistence and recovery
+
+Maintaining an entity requires more than retaining its current data.
+
+Depending on its nature, meaningful recovery may require preserving its identity, relationships, behavioural definitions, dependencies, permissions and activation configuration.
+
+Restoring an information entity may be straightforward. Restoring an active collector may additionally require re-establishing its execution environment, external-service access and scheduling arrangements.
+
+Recovery should establish that the restored entity remains identifiable, interpretable and operational within its intended environment.
+
+### 6.4 Portability
+
+Portability extends continuity beyond a particular implementation.
+
+The architectural ambition is to enable entities to move between compatible environments while preserving the information and capabilities that make them useful.
+
+A portability contract must address several questions:
+
+| Concern       | Required consideration                                   |
+| ------------- | -------------------------------------------------------- |
+| Identity      | Preservation or explicit remapping of identifiers.       |
+| State         | Compatible and interpretable representations.            |
+| Relationships | Continued resolution of relevant references.             |
+| Behaviour     | Availability of executable definitions and dependencies. |
+| Authority     | Transfer or re-establishment of permissions.             |
+| Activation    | Recovery of scheduled or pending activities.             |
+| Verification  | Evidence of successful operational continuity.           |
+
+Persistence, interoperability and portability are related but distinct properties. Each requires appropriate contracts and verification.
+
+### 6.5 Distribution and federation
+
+An entity space is a logical environment rather than a physical server.
+
+A single server can provide such an environment. Multiple servers could cooperate to sustain a common logical space, distributing storage and computation across infrastructure.
+
+Separately governed spaces could also interact through federation, preserving their respective authority boundaries.
+
+Distribution and federation introduce questions of identity resolution, consistency, execution ownership, trust and recovery. Their design remains an area of architectural research.
+
+## 7. AI as a participant
+
+AI agents introduce an additional way of interacting with the entity space.
+
+They can discover entities, interpret information, establish relationships, generate computational capabilities and create new entities as part of their activities.
+
+The architectural opportunity goes beyond using AI to generate applications or analyse existing information.
+
+**An AI agent can create persistent computational constructs that become part of the environment in which subsequent work takes place.**
+
+These constructs can remain available to humans, applications and other agents beyond the lifetime of the original interaction.
+
+### 7.1 A research collector
+
+Consider a human asking an AI agent to investigate developments in a particular scientific field.
+
+The agent creates a research entity containing the question and its context. It then establishes a collection capability, associates it with the research entity and configures periodic activation within permitted operational boundaries.
+
+As the collector operates, it retrieves publications and creates related entities containing findings, references and observations.
+
+A possible sequence is:
+
+1. An agent establishes the research question.
+2. It creates a collector and configures its behaviour.
+3. The original interaction ends.
+4. The environment periodically activates the collector.
+5. Findings accumulate as persistent entities.
+6. Another agent analyses the findings and establishes new relationships.
+7. A human explores the resulting information through a research application.
+
+Different computational mechanisms can contribute to this process. Collection may be deterministic, interpretation may use an AI model and presentation may be handled by a conventional application.
+
+The research develops through the accumulated contributions of these participants.
+
+### 7.2 From generating applications to extending environments
+
+AI-assisted software development makes it increasingly easy to generate applications around specific requirements.
+
+Persistent entity computing offers a complementary possibility.
+
+| Application-oriented approach                   | Entity-oriented approach                                                |
+| ----------------------------------------------- | ----------------------------------------------------------------------- |
+| Generate an application.                        | Establish useful entities and relationships.                            |
+| Implement functionality within the application. | Associate reusable capabilities with entities.                          |
+| Define a data model.                            | Establish or progressively develop structural contracts.                |
+| Maintain a software artifact.                   | Sustain and evolve a computational environment.                         |
+| Use the resulting application.                  | Enable subsequent participants to interact with the resulting entities. |
+
+The two approaches can coexist. An AI agent may generate an application to interact with entities it has already created.
+
+The research question is whether agents can progressively construct useful computational environments through their own activities, and whether those environments can accumulate value as other participants contribute to them.
+
+This raises questions of discovery, semantic understanding, structural evolution, authority and the management of persistent computational activity.
+
+## 8. Experimental implementation
+
+The Zeptosphere architecture is being explored through an experimental implementation and a growing collection of participating applications.
+
+The implementation provides a means of investigating architectural ideas, identifying practical constraints and developing evidence for future specifications.
+
+### 8.1 Experimental components
+
+| Component    | Role                                                                                                                 |
+| ------------ | -------------------------------------------------------------------------------------------------------------------- |
+| Morpheus     | Persistent entity server providing object management, associated behaviour, coordination and maintenance facilities. |
+| Fountain     | Human-facing environment for exploring and managing entities.                                                        |
+| Mixer        | Script-based construction, transformation and maintenance of entities.                                               |
+| Hermes       | AI agent participating through the entity-space interfaces.                                                          |
+| Applications | Domain-specific interfaces for notes, news, events and other information.                                            |
+
+These components illustrate the architectural responsibilities described above. Alternative implementations and participant environments can explore the same architectural model.
+
+### 8.2 Architectural maturity
+
+We distinguish three levels of maturity throughout the project:
+
+| Status   | Meaning                                                                                         |
+| -------- | ----------------------------------------------------------------------------------------------- |
+| Baseline | A capability present in the experimental implementation, subject to its documented limitations. |
+| Proposed | An architectural responsibility or direction being developed.                                   |
+| Open     | A question for which the architectural contract remains unresolved.                             |
+
+The following table summarizes the relationship between the current implementation and the proposed architecture.
+
+| Area                        | Experimental baseline                                                                                                                                                      | Proposed direction                                                              |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Identity and persistence    | Explicit object identifiers and flexible JSON representations.                                                                                                             | Defined identity scopes, lifecycle semantics and representation independence.   |
+| Behaviour                   | Python and JavaScript hooks with state and service access.                                                                                                                 | Governed execution with explicit dependencies, authority and isolation.         |
+| Structure                   | Optional schemas and migration facilities; validation and versioning are uneven across write paths.                                                                        | Shared structural contracts enforced consistently across relevant operations.   |
+| Coordination                | Event subscriptions, schedules and work processing. Scheduling state is partly in memory; durable retries, ordered delivery and exactly-once execution are not guaranteed. | Defined activation, delivery, failure and recovery semantics.                   |
+| Governance                  | Credentials and access-control mechanisms. Development-mode actor identity can be caller-asserted; enforcement and execution isolation have gaps.                          | Authenticated principals, operation-specific permissions and bounded execution. |
+| Recovery                    | Object export, import and verification. External dependencies, media, credentials and runtime progress require separate treatment.                                         | Verified recovery of entity state and operational capabilities.                 |
+| Distribution                | Single-server environment.                                                                                                                                                 | Evaluation of distributed and federated architectures.                          |
+| AI participation            | Agent integration and application experiments.                                                                                                                             | Systematic evaluation of autonomous entity creation and bounded initiative.     |
+| Implementation independence | Reported reconstruction of Morpheus from its behavioural specification and tests.                                                                                          | Reproducible, versioned conformance profiles and independent implementations.   |
+
+The current experimental environment is intended for controlled deployments. Strong security isolation, untrusted multi-tenant operation, large-scale distribution and complete operational portability remain development and research objectives.
+
+### 8.3 Implementation independence
+
+Zeptosphere separates architectural intent from the implementation of individual components.
+
+Architectural principles establish the desired properties of the environment. Specifications define observable component behaviour. Conformance tests provide evidence that implementations satisfy those contracts.
+
+Morpheus provides one realization of the architecture and a means of exploring its practical consequences.
+
+As contracts mature, independent implementations can help distinguish essential architectural properties from incidental characteristics of a particular technology.
+
+Detailed component designs, specifications and conformance material are maintained in the Build section.
+
+## 9. Open architectural questions
+
+The development of persistent entity computing raises questions across identity, semantics, execution, governance and distributed systems.
+
+The following register identifies areas where architectural decisions require further reasoning, experimentation or specification.
+
+| ID  | Architectural question                             | Suggested evidence                                                                        |
+| --- | -------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| A01 | Identity scope, reuse and transfer                 | Lifecycle scenarios and an explicit resolution contract.                                  |
+| A02 | State consistency across write paths               | Concurrent-update experiments and validation tests.                                       |
+| A03 | Execution authority and isolation                  | Threat models and bounded-execution experiments.                                          |
+| A04 | Evolution of shared behaviour                      | Dependency and versioning policies supported by change-impact tests.                      |
+| A05 | Structural contracts and semantic interoperability | Independent participant experiments and migration tests.                                  |
+| A06 | Activation and failure recovery                    | Experiments involving repeated activation, interruption and external effects.             |
+| A07 | Entity and operational portability                 | Transfer and restoration of active entities with verified continuity.                     |
+| A08 | Distributed placement and federation               | Explicit consistency, ownership and trust requirements.                                   |
+| A09 | AI initiative                                      | Demonstration of useful, independently initiated entity creation under defined authority. |
+| A10 | Conformance governance                             | Versioned specifications, reproducible tests and independent implementation evidence.     |
+
+Several architectural tensions run through these questions:
+
+- Flexibility and enforceable agreements.
+- Independence and shared meaning.
+- Active capabilities and controlled execution.
+- Persistent activity and finite computational resources.
+- Local simplicity and distributed resilience.
+
+The appropriate balance depends on the nature of the entities, their participants and the guarantees required by their use.
+
+The architecture will evolve through the exploration of these questions, supported by experimental implementations and observable evidence.
 
 ---
 
-**Summary.** Persistent entity computing places persistent entities at the centre of a governed computational environment. Participants can come and go; representations and implementations can change; entities can retain meaningful continuity. Behaviour adds the possibility of action, not an obligation to act. The architectural task is to make this continuity useful, intelligible, interoperable and safe under explicitly defined conditions.
+Zeptosphere investigates an environment in which information and computational capabilities can exist, evolve and remain useful beyond the applications and processes that originally created them.
+
+The entity is its organizing unit.
+
+The entity space provides its continuity.
+
+Humans, applications and AI agents participate in its evolution.
