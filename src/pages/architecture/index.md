@@ -76,7 +76,7 @@ An entity representing a project may accumulate tasks, change its status, acquir
 
 The technical representation can evolve independently. Participants interact with the entity through representations and interfaces appropriate to their needs.
 
-![Anatomy of an entity: identity, state, relationships and optional behaviour inside it, with the referent above, the technical object on the left and an application view on the right](/images/entity-anatomy.png)
+![Anatomy of an entity: identity, state, relationships and optional behaviour inside it, with the referent above, the technical object on the left and an application view on the right](/images/entity-anatomy-v2.png)
 
 ### 2.3 Identity and lifecycle
 
