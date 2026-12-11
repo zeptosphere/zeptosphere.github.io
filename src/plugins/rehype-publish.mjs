@@ -92,8 +92,13 @@ export default function rehypePublish(options = {}) {
             const img = meaningful[0];
             const description = img.properties.alt || '';
             const src = String(img.properties.src || '');
-            const darkSrc = src.replace(/\.svg$/, '-dark.svg');
-            const hasDark = src.endsWith('.svg') && imageExists(darkSrc);
+            // A figure may come as one image or as a light/dark pair. The pair is only ever
+            // assumed when the twin actually exists — a single PNG used before this rule was
+            // given the light class and vanished on a dark page, which is how the first
+            // hand-drawn diagram disappeared.
+            const isDark = /-dark\.[a-z0-9]+$/i.test(src);
+            const darkSrc = src.replace(/(\.[a-z0-9]+)$/i, '-dark$1');
+            const hasDark = !isDark && imageExists(darkSrc);
 
             // The image inside this paragraph was never visited as an element, so it has not
             // been given the deployment base yet.
@@ -101,7 +106,9 @@ export default function rehypePublish(options = {}) {
             img.properties.alt = '';
             img.properties.loading = 'lazy';
             img.properties.decoding = 'async';
-            img.properties.class = ['figure-image', 'figure-light'];
+            img.properties.class = isDark
+              ? ['figure-image', 'figure-dark']
+              : (hasDark ? ['figure-image', 'figure-light'] : ['figure-image']);
 
             const images = [img];
             if (hasDark) {
