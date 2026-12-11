@@ -90,6 +90,8 @@ Persistence establishes continuity beyond the lifetime of a participating applic
 
 ## 3. The entity space
 
+![The entity space: applications, AI agents and programs participate in one environment, where information entities and active entities sit together, sustained by persistence, execution, governance, discovery, coordination and recovery.](/images/entity-space.png)
+
 The entity space is the logical environment in which entities exist, interact and evolve.
 
 It sustains their identities, state, relationships and computational capabilities while providing interfaces through which humans, applications, programs and AI agents can participate.
@@ -185,6 +187,8 @@ During execution, a capability may:
 
 The separation between entity and execution allows a persistent capability to be exercised at different times and potentially through different execution mechanisms.
 
+![Behaviour, execution and authority: an invocation, an event or a schedule activates an associated behaviour, which runs in an execution environment bounded by authority and acts on entity state, on other entities and on external services.](/images/behaviour-execution-authority.png)
+
 ### 4.3 Time and coordination
 
 Persistence gives entities continuity over time. Coordination enables computational activity during that lifetime.
@@ -220,6 +224,8 @@ A recognizable structure emerges from these interactions. When that structure be
 The progression is from establishing an entity, through interaction and discovery, to the definition of reusable structural contracts.
 
 This allows exploratory work to coexist with more established information models. Entities can begin with flexible representations and acquire stronger structural requirements as dependencies develop.
+
+![Emergent structure: an entity begins with a title and an objective, gains tasks, status, dates and relationships through use, and only when the pattern is recognised does it become a shared contract.](/images/emergent-structure.png)
 
 ### 5.2 Class entities and shared contracts
 
@@ -321,6 +327,8 @@ A portability contract must address several questions:
 
 Persistence, interoperability and portability are related but distinct properties. Each requires appropriate contracts and verification.
 
+![Entity portability: identity, state, relationships, behaviour and authority all travel — exported, dependency-checked, imported, activation re-established — and continuity is verified rather than assumed.](/images/entity-portability.png)
+
 ### 6.5 Distribution and federation
 
 An entity space is a logical environment rather than a physical server.
@@ -364,6 +372,8 @@ A possible sequence is:
 Different computational mechanisms can contribute to this process. Collection may be deterministic, interpretation may use an AI model and presentation may be handled by a conventional application.
 
 The research develops through the accumulated contributions of these participants.
+
+![A persistent research scenario: the agent that creates the question ends its session, the collector keeps searching, and the publications, observations and findings remain for a later agent and for a research application.](/images/research-scenario.png)
 
 ### 7.2 From generating applications to extending environments
 
