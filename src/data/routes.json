@@ -97,6 +97,12 @@
       "title": "About Zeptosphere"
     },
     {
+      "route": "/participate/origins/",
+      "kind": "editorial",
+      "source": "editorial/participate/origins.md",
+      "title": "Grounded in experience. Open to exploration."
+    },
+    {
       "route": "/start/",
       "kind": "editorial",
       "source": "editorial/start/index.md",

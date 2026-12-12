@@ -78,6 +78,7 @@ const EDITORIAL = {
   '/build/morpheus/conformance/': { section: 'Build', order: 2 },
   '/participate/': { section: 'Participate', order: 0 },
   '/participate/about/': { section: 'Participate', order: 1 },
+  '/participate/origins/': { section: 'Participate', order: 2 },
 };
 
 /** Section and order of each document, and its publication status. */
@@ -132,7 +133,7 @@ const SEQUENCE = {
   Explore: ['/explore/', '/explore/notes/', '/explore/collector/', '/explore/reconstruction/',
             '/explore/research/'],
   Build: ['/build/', '/build/morpheus/', '/build/morpheus/conformance/'],
-  Participate: ['/participate/', '/participate/about/'],
+  Participate: ['/participate/', '/participate/about/', '/participate/origins/'],
 };
 
 
@@ -165,6 +166,11 @@ const EXPERIENCE = {
     layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'Participate',
     eyebrow: 'Participate / ways in',
     heroNote: 'No contribution channel is established yet; this describes how participation is intended to work.',
+    art: false,
+  },
+  '/participate/origins/': {
+    layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'Origins',
+    eyebrow: 'Participate / origins',
     art: false,
   },
   '/participate/about/': {
@@ -289,6 +295,7 @@ const DESCRIPTIONS = {
   '/build/morpheus/conformance/': 'What conformance means here, what has been reported, and what is not claimed.',
   '/participate/': 'Ways to contribute without writing an entity server.',
   '/participate/about/': 'Origins, scope, status and governance of the research initiative.',
+  '/participate/origins/': 'Henk Mulder on where the ideas came from: ONE Record, air cargo, and why information itself might carry its own governance.',
 };
 
 const titles = {};

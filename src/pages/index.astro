@@ -63,7 +63,7 @@ const sections = [
       'Zeptosphere emerged from practical experience in the digital transformation of global air cargo, particularly the move from document exchange to shared authoritative information through IATA ONE Record.',
       'That experience raised architectural questions that extend well beyond aviation. Zeptosphere is an independent research and engineering initiative exploring them through architecture, open specifications, experimental implementations and real-world use cases.',
     ],
-    link: { href: '/participate/about/', label: 'Discover our origins' },
+    link: { href: '/participate/origins/', label: 'Discover our origins' },
   },
 ];
 ---
@@ -97,10 +97,21 @@ const sections = [
     <ExperienceShell current="/">
       <div class="home" id="home">
         <section class="home-hero" aria-labelledby="home-title">
+          <img
+            class="hero-art"
+            src={withBase('/images/home-hero.png')}
+            alt=""
+            width="1600"
+            height="900"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <div class="hero-inner">
           <h1 id="home-title">Software evolves.<br />Digital&nbsp;entities endure.</h1>
           <p class="home-lead">
             An open architecture for the emerging world of intelligent, interconnected digital ecosystems.
           </p>
+          </div>
         </section>
 
         {sections.map((section) => (
@@ -151,7 +162,34 @@ const sections = [
     padding: 0 var(--home-gutter) 40px;
   }
 
-  .home-hero { padding: clamp(40px, 6vw, 88px) 0 clamp(36px, 4vw, 64px); }
+  /* The plate sits behind the words, and the hero is exactly as tall as the words it carries. */
+  .home-hero {
+    position: relative;
+    margin: 0 calc(var(--home-gutter) * -1);
+    padding: clamp(48px, 7vw, 104px) var(--home-gutter) clamp(40px, 5vw, 72px);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 58% 45%;
+    opacity: 0.9;
+    z-index: -2;
+  }
+  .home-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(to right, rgba(11, 30, 42, 0.88) 0%, rgba(11, 30, 42, 0.55) 46%, rgba(11, 30, 42, 0.06) 78%),
+      linear-gradient(to bottom, rgba(11, 30, 42, 0.45) 0%, rgba(11, 30, 42, 0) 40%, rgba(11, 30, 42, 0.55) 100%);
+  }
+  .hero-inner { position: relative; }
   .home-hero h1 {
     font-size: clamp(40px, 5.4vw, 78px);
     line-height: 1.04;
