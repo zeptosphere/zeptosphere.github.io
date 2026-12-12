@@ -339,7 +339,7 @@ const DESCRIPTIONS = {
   '/start/ambition/': 'Why the architecture has to work beyond one organisation: assets that outlive their makers, and entities hosted across independent providers.',
   '/start/active-entities/': 'Active Persistent Entities and the proximity principle: intelligence and governance brought as close as practical to the information they concern.',
   '/start/journey/': 'Why sharing information is harder than exchanging documents, and what a more capable kind of information would change.',
-  '/explore/': 'What happens when we give information an existence of its own: six chapters on the architecture behind Zeptosphere.',
+  '/explore/': 'Six chapters on the architecture behind Zeptosphere: the ideas developed before the implementation.',
   '/explore/principles/': 'Continuity, granularity, proximity and independence — the four ideas the architecture rests on.',
   '/explore/entities/': 'What makes a digital entity persistent, and what makes it active.',
   '/explore/space/': 'How larger digital structures emerge from entities that discover and relate to one another.',

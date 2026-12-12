@@ -1,6 +1,9 @@
 # Intelligence in the entity space
 
+
 Much of the current exploration of artificial intelligence concerns how we can give agents access to information and the capabilities they need to act upon it.
+
+![Local intelligence at the centre and wider intelligence at the rim, interacting across scales.](/images/explore-05-intelligence.png)
 
 Developments such as MCP, skills and agentic software frameworks are making it easier to assemble these capabilities and integrate them into increasingly sophisticated workflows. At the same time, AI-assisted development is changing how we create and maintain the software that underpins those workflows.
 

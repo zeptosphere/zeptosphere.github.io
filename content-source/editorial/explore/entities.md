@@ -1,6 +1,9 @@
 # Active Persistent Entities
 
+
 We use the word entity to describe something that has a recognisable existence of its own. It might be a person, a shipment, a machine, a contract, a measurement or something that exists entirely within the digital world.
+
+![An entity at the centre, with identity, state, relationships, behaviour and history arranged around it.](/images/explore-02-entities.png)
 
 We already represent such things in software, of course. But their digital existence is usually defined by the systems that manage them. A customer exists as a record in a database, a machine as an entry in an asset management system, and a commercial commitment as information distributed across several applications.
 

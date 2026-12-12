@@ -416,7 +416,9 @@ html[data-theme='light'] .xp {
   font-weight: 600;
 }
 .xp-chapter-body code { font-family: var(--xp-mono); font-size: 0.85em; background: var(--xp-panel); padding: 0.1em 0.3em; }
-.xp-chapter-body figure { margin: 28px 0; max-width: 620px; }
+/* A supplied plate earns a wider measure than an inline illustration; 620px suits a drawing,
+   not a diagram whose own labels have to stay readable. */
+.xp-chapter-body figure { margin: 36px 0; max-width: 780px; }
 .xp-chapter-body figcaption { font: 13px/1.5 var(--xp-mono); color: var(--xp-muted); margin-top: 10px; }
 .xp-chapter-body table { display: block; overflow-x: auto; font: 15px/1.5 var(--xp-sans); border-collapse: collapse; margin: 0 0 24px; }
 .xp-chapter-body th, .xp-chapter-body td { border-bottom: 1px solid var(--xp-line); padding: 10px 14px; text-align: left; vertical-align: top; }

@@ -1,6 +1,9 @@
 # The entity space
 
+
 An individual Active Persistent Entity is interesting, but much of its potential emerges through its relationships with other entities.
+
+![A network of entities with no dominant centre, one node picked out in gold.](/images/explore-03-space.png)
 
 Think of a building. Its digital representation might be associated with the land on which it stands, the materials used in its construction, its energy consumption, maintenance activities, ownership arrangements and regulatory certifications. Each of these has a lifecycle of its own, and many involve organisations that have little direct connection with one another.
 

@@ -1,6 +1,9 @@
 # Exploring the possibilities
 
+
 An architectural proposition only becomes meaningful when we examine how it behaves in practice.
+
+![A path of growing complexity: three entities, then a cluster, then a network of thousands.](/images/explore-06-possibilities.png)
 
 Some of the ideas behind Zeptosphere can be explored through remarkably simple experiments. Others only become relevant when we consider the complexity of entire industrial ecosystems. We are interested in both ends of that spectrum, and particularly in understanding whether the same architectural principles can serve them.
 

@@ -1,6 +1,9 @@
 # Shared authority and governance
 
+
 Who owns a piece of shared information?
+
+![Overlapping domains of authority surrounding one shared entity.](/images/explore-04-governance.png)
 
 It is a question that sounds straightforward until we examine how information is actually created and used. In a cooperative industrial ecosystem, the organisation that originates information may not be the organisation that maintains it, and neither necessarily has exclusive authority over all the decisions that depend upon it.
 

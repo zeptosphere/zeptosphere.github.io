@@ -1,6 +1,9 @@
 # Four architectural principles
 
+
 The principles behind Zeptosphere emerged gradually from examining the difficulties of digital cooperation. They are deceptively simple, but together they suggest a different way of organising information and the systems that interact with it.
+
+![Four constructions side by side: nodes surviving along a timeline, a field of values with one entity singled out, an orbit of behaviour around a centre, and authority held above infrastructure.](/images/explore-01-principles.png)
 
 ## Continuity
 
