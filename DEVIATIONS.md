@@ -172,3 +172,8 @@ supplied. The fifteen sections of the earlier draft are gone with it. Hash: `d47
 
 The six diagrams the document proposes are not yet in the text: the owner is drawing them, and they will be inserted
 at the places it names (§2.2, start of §3, §4.2, §5.1, §6.4, §7.1) when the images arrive.
+
+**A new page was added to the publication, 12 December 2026.** *The unfinished journey of digitisation* is published at
+`/start/journey/` from `editorial/start/journey.md`, written by the owner. It is a route the construction package did not
+contain, so `ROUTES.json` gained an entry (hash `14b9cea1d80e…` → `7c95a072da5d…`) and the page takes its place in
+the Start here section and its reading sequence.

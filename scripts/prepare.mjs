@@ -56,9 +56,10 @@ const EDITORIAL = {
     art: 'structure',
     takeLead: true,
   },
-  '/start/entities/': { section: 'Start here', order: 2 },
-  '/start/behaviour/': { section: 'Start here', order: 3 },
-  '/start/structure/': { section: 'Start here', order: 4 },
+  '/start/journey/': { section: 'Start here', order: 2 },
+  '/start/entities/': { section: 'Start here', order: 3 },
+  '/start/behaviour/': { section: 'Start here', order: 4 },
+  '/start/structure/': { section: 'Start here', order: 5 },
   '/start/positioning/': {
     layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'Positioning',
     eyebrow: 'Start here / positioning',
@@ -66,7 +67,7 @@ const EDITORIAL = {
     art: false,
   },
   '/start/positioning/': { section: 'Start here', order: 1.5 },
-  '/start/ai/': { section: 'Start here', order: 5 },
+  '/start/ai/': { section: 'Start here', order: 6 },
   '/explore/': { section: 'Explore', order: 0 },
   '/explore/notes/': { section: 'Explore', order: 1 },
   '/explore/collector/': { section: 'Explore', order: 2 },
@@ -126,7 +127,7 @@ const EYEBROWS = {
 /** Reading sequence per section, as the brief's editorial order. */
 const SEQUENCE = {
   Architecture: ['/architecture/'],
-  'Start here': ['/start/', '/start/manifesto/', '/start/positioning/', '/start/entities/',
+  'Start here': ['/start/', '/start/manifesto/', '/start/journey/', '/start/positioning/', '/start/entities/',
                  '/start/behaviour/', '/start/structure/', '/start/ai/'],
   Explore: ['/explore/', '/explore/notes/', '/explore/collector/', '/explore/reconstruction/',
             '/explore/research/'],
@@ -242,6 +243,11 @@ const EXPERIENCE = {
     heroNote: 'A 4-minute exploration of persistent identity.',
     art: 'identity', takeLead: true,
   },
+  '/start/journey/': {
+    layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'The argument',
+    eyebrow: 'Start here / the argument for a different starting point',
+    art: false,
+  },
   '/start/behaviour/': {
     layout: 'src/layouts/ExperienceLab.astro', experience: 'chapters', chapterLabel: 'Behaviour',
     eyebrow: 'Start here / 03 — Behaviour',
@@ -272,6 +278,7 @@ const DESCRIPTIONS = {
   '/architecture/': 'Understand the computational environment, from persistent identity to execution and governance.',
   '/start/': 'A guided reading sequence through Zeptosphere, from the manifesto to the architecture.',
   '/start/manifesto/': 'Computing beyond applications — a manifesto: computing beyond applications.',
+  '/start/journey/': 'Why sharing information is harder than exchanging documents, and what a more capable kind of information would change.',
   '/explore/': 'Three experiments that ask what changes when applications become participants.',
   '/explore/notes/': 'A note that keeps its identity when the application that created it is gone.',
   '/explore/collector/': 'An entity whose behaviour can be activated periodically, and whose results persist.',

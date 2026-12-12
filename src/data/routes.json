@@ -7,22 +7,40 @@
       "title": "Architecture"
     },
     {
-      "route": "/architecture/principles/",
-      "kind": "technical",
-      "source": "foundations/PRINCIPLES.md",
-      "title": "Principles of persistent entity computing"
-    },
-    {
       "route": "/architecture/glossary/",
       "kind": "technical",
       "source": "foundations/GLOSSARY.md",
       "title": "Glossary of persistent entity computing"
     },
     {
+      "route": "/architecture/principles/",
+      "kind": "technical",
+      "source": "foundations/PRINCIPLES.md",
+      "title": "Principles of persistent entity computing"
+    },
+    {
+      "route": "/build/",
+      "kind": "editorial",
+      "source": "editorial/build/index.md",
+      "title": "Build"
+    },
+    {
+      "route": "/build/morpheus/",
+      "kind": "editorial",
+      "source": "editorial/build/morpheus/index.md",
+      "title": "Morpheus — an experimental entity server"
+    },
+    {
       "route": "/build/morpheus/architecture/",
       "kind": "technical",
       "source": "technical/morpheus/ARCHITECTURE.md",
       "title": "Morpheus — Architecture"
+    },
+    {
+      "route": "/build/morpheus/conformance/",
+      "kind": "editorial",
+      "source": "editorial/build/morpheus/conformance.md",
+      "title": "Specifications and conformance"
     },
     {
       "route": "/build/morpheus/design/",
@@ -37,34 +55,16 @@
       "title": "Morpheus — SPEC-5: server-only reconstruction contract"
     },
     {
-      "route": "/build/",
+      "route": "/explore/",
       "kind": "editorial",
-      "source": "editorial/build/index.md",
-      "title": "Build"
-    },
-    {
-      "route": "/build/morpheus/conformance/",
-      "kind": "editorial",
-      "source": "editorial/build/morpheus/conformance.md",
-      "title": "Specifications and conformance"
-    },
-    {
-      "route": "/build/morpheus/",
-      "kind": "editorial",
-      "source": "editorial/build/morpheus/index.md",
-      "title": "Morpheus — an experimental entity server"
+      "source": "editorial/explore/index.md",
+      "title": "Explore the possibilities"
     },
     {
       "route": "/explore/collector/",
       "kind": "editorial",
       "source": "editorial/explore/collector.md",
       "title": "An entity that keeps looking"
-    },
-    {
-      "route": "/explore/",
-      "kind": "editorial",
-      "source": "editorial/explore/index.md",
-      "title": "Explore the possibilities"
     },
     {
       "route": "/explore/notes/",
@@ -85,16 +85,22 @@
       "title": "Questions worth investigating"
     },
     {
+      "route": "/participate/",
+      "kind": "editorial",
+      "source": "editorial/participate/index.md",
+      "title": "Participate"
+    },
+    {
       "route": "/participate/about/",
       "kind": "editorial",
       "source": "editorial/participate/about.md",
       "title": "About Zeptosphere"
     },
     {
-      "route": "/participate/",
+      "route": "/start/",
       "kind": "editorial",
-      "source": "editorial/participate/index.md",
-      "title": "Participate"
+      "source": "editorial/start/index.md",
+      "title": "Start here"
     },
     {
       "route": "/start/ai/",
@@ -115,10 +121,10 @@
       "title": "Things that endure"
     },
     {
-      "route": "/start/",
+      "route": "/start/journey/",
       "kind": "editorial",
-      "source": "editorial/start/index.md",
-      "title": "Start here"
+      "source": "editorial/start/journey.md",
+      "title": "The unfinished journey of digitisation"
     },
     {
       "route": "/start/manifesto/",

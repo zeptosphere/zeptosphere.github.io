@@ -8,6 +8,64 @@ const title = 'Zeptosphere — Software evolves. Digital entities endure.';
 const description =
   'An open architecture for the emerging world of intelligent, interconnected digital ecosystems: Active Persistent Entities that carry identity, state, governance and behaviour with the information itself.';
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://zeptosphere.org').href;
+
+const sections = [
+  {
+    number: '01 / Context',
+    heading: 'The unfinished journey of digitisation.',
+    image: {
+      src: '/images/home-documents-to-entities.png',
+      alt: 'Three stages in a row: Documents, then Shared data as layered planes, then Active entities as a network of linked nodes.',
+      width: 1200, height: 400,
+    },
+    paragraphs: [
+      'For centuries, documents carried not only information but the authority, responsibilities and processes that govern it.',
+      'As industries move from exchanging documents to sharing authoritative data, that governance fragments across independent systems. The information becomes shared; the logic that governs and acts upon it stays distributed.',
+    ],
+    link: { href: '/start/journey/', label: 'Read the argument' },
+  },
+  {
+    number: '02 / Proposition',
+    heading: 'Bringing intelligence closer to information.',
+    image: {
+      src: '/images/digital-entity-orbit.png',
+      alt: 'Shipper, forwarder, airline and customs converge on a single entity — identity, data and state, relationships, governance and behaviour — which can notify, trigger action and update related entities.',
+      width: 1280, height: 640,
+    },
+    paragraphs: [
+      'What if the information itself could become a more capable participant?',
+      'Active Persistent Entities are independently identifiable digital entities with persistent state, relationships, provenance, governance and executable behaviour — intelligence and authority brought closer to the information they concern.',
+    ],
+    link: { href: '/start/entities/', label: 'Explore Active Persistent Entities' },
+  },
+  {
+    number: '03 / Ambition',
+    heading: 'Beyond organisational boundaries.',
+    image: {
+      src: '/images/home-ecosystem.png',
+      alt: 'An ecosystem network inside a glowing ellipse, joined to Business, Government, Services, People, Applications and AI agents.',
+      width: 1400, height: 700,
+    },
+    paragraphs: [
+      'An open architectural foundation for independently governed, interconnected digital ecosystems — not another centralised platform.',
+    ],
+    link: null,
+  },
+  {
+    number: '04 / Origins',
+    heading: 'Grounded in experience. Open to exploration.',
+    image: {
+      src: '/images/one-record-cargo-network.png',
+      alt: 'A freighter being loaded with a cargo container, its documents becoming a ONE Record layer that connects to a network of air cargo partners.',
+      width: 1280, height: 720,
+    },
+    paragraphs: [
+      'Zeptosphere emerged from practical experience in the digital transformation of global air cargo, particularly the move from document exchange to shared authoritative information through IATA ONE Record.',
+      'That experience raised architectural questions that extend well beyond aviation. Zeptosphere is an independent research and engineering initiative exploring them through architecture, open specifications, experimental implementations and real-world use cases.',
+    ],
+    link: { href: '/participate/about/', label: 'Discover our origins' },
+  },
+];
 ---
 
 <!doctype html>
@@ -24,7 +82,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://zeptosphere
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content={new URL(withBase('/images/home-hero.png'), Astro.site ?? Astro.url).href} />
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'WebSite',
@@ -40,132 +97,49 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://zeptosphere
     <ExperienceShell current="/">
       <div class="home" id="home">
         <section class="home-hero" aria-labelledby="home-title">
-          <img
-            class="hero-art"
-            src={withBase('/images/home-hero.png')}
-            alt=""
-            width="1600"
-            height="900"
-            fetchpriority="high"
-            decoding="async"
-          />
-          <div class="hero-inner">
-            <h1 id="home-title">Software evolves.<br />Digital&nbsp;entities endure.</h1>
-            <p class="home-lead">
-              An open architecture for the emerging world of intelligent, interconnected digital ecosystems.
-            </p>
-          </div>
+          <h1 id="home-title">Software evolves.<br />Digital&nbsp;entities endure.</h1>
+          <p class="home-lead">
+            An open architecture for the emerging world of intelligent, interconnected digital ecosystems.
+          </p>
         </section>
 
-        <section class="home-section two-col" aria-labelledby="s-context">
-          <p class="kicker">01 / Context</p>
-          <div class="col-head">
-            <h2 id="s-context">The unfinished journey of digitisation.</h2>
-          </div>
-          <div class="col-body">
-            <figure class="col-figure">
-              <img
-                src={withBase('/images/home-documents-to-entities.png')}
-                alt="Three stages in a row: Documents, then Shared data as layered planes, then Active entities as a network of linked nodes."
-                width="1200"
-                height="400"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
-            <p>
-              For centuries, documents carried not only information but the authority, responsibilities and
-              processes that govern it.
-            </p>
-            <p>
-              As industries move from exchanging documents to sharing authoritative data, that governance
-              fragments across independent systems. The information becomes shared; the logic that governs and
-              acts upon it stays distributed.
-            </p>
-          </div>
-        </section>
-
-        <section class="home-section two-col" aria-labelledby="s-proposition">
-          <p class="kicker">02 / Proposition</p>
-          <div class="col-head">
-            <h2 id="s-proposition">Bringing intelligence closer to information.</h2>
-          </div>
-          <div class="col-body">
-            <p>What if the information itself could become a more capable participant?</p>
-            <p>
-              Active Persistent Entities are independently identifiable digital entities with persistent state,
-              relationships, provenance, governance and executable behaviour — intelligence and authority
-              brought closer to the information they concern.
-            </p>
-            <p class="more">
-              <a href={withBase('/start/entities/')}>Explore Active Persistent Entities <span aria-hidden="true">→</span></a>
-            </p>
-          </div>
-        </section>
-
-        <section class="home-section two-col" aria-labelledby="s-ambition">
-          <p class="kicker">03 / Ambition</p>
-          <div class="col-head">
-            <h2 id="s-ambition">Beyond organisational boundaries.</h2>
-          </div>
-          <div class="col-body">
-            <figure class="col-figure">
-              <img
-                src={withBase('/images/home-ecosystem.png')}
-                alt="An ecosystem network inside a glowing ellipse, joined to Business, Government, Services, People, Applications and AI agents."
-                width="1400"
-                height="700"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
-            <p>
-              An open architectural foundation for independently governed, interconnected digital ecosystems —
-              not another centralised platform.
-            </p>
-          </div>
-        </section>
-
-        <section class="home-section two-col" aria-labelledby="s-origins">
-          <p class="kicker">04 / Origins</p>
-          <div class="col-head">
-            <h2 id="s-origins">Grounded in experience. Open to exploration.</h2>
-          </div>
-          <div class="col-body">
-            <figure class="col-figure">
-              <img
-                src={withBase('/images/home-connected-cargo.png')}
-                alt="A freighter being loaded with a cargo container, its documents becoming a ONE Record data layer that connects to a network of air cargo partners."
-                width="1200"
-                height="600"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
-            <p>
-              Zeptosphere emerged from practical experience in the digital transformation of global air cargo,
-              particularly the move from document exchange to shared authoritative information through IATA
-              ONE Record.
-            </p>
-            <p>
-              That experience raised architectural questions that extend well beyond aviation. Zeptosphere is
-              an independent research and engineering initiative exploring them through architecture, open
-              specifications, experimental implementations and real-world use cases.
-            </p>
-            <p class="more">
-              <a href={withBase('/participate/about/')}>Discover our origins <span aria-hidden="true">→</span></a>
-            </p>
-          </div>
-        </section>
+        {sections.map((section) => (
+          <section class="home-section" aria-labelledby={`s-${section.number.slice(0, 2)}`}>
+            <p class="kicker">{section.number}</p>
+            <div class="row">
+              <div class="col-left">
+                <h2 id={`s-${section.number.slice(0, 2)}`}>{section.heading}</h2>
+                <figure class="col-figure">
+                  <img
+                    src={withBase(section.image.src)}
+                    alt={section.image.alt}
+                    width={section.image.width}
+                    height={section.image.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              </div>
+              <div class="col-right">
+                {section.paragraphs.map((text) => <p>{text}</p>)}
+                {section.link && (
+                  <p class="more">
+                    <a href={withBase(section.link.href)}>{section.link.label} <span aria-hidden="true">→</span></a>
+                  </p>
+                )}
+              </div>
+            </div>
+          </section>
+        ))}
       </div>
     </ExperienceShell>
   </body>
 </html>
 
 <style>
-  /* An editorial introduction: wide margins, narrow measures, a long breath between sections.
-     The hero illustration sits behind the words rather than above them, so the page opens on the
-     idea rather than on a picture. */
+  /* An editorial introduction. The page opens on the idea, not on a picture: the words sit at the top
+     of the page at their own height, and each section below is a heading with its picture, its
+     argument set to the right. */
   :global(.xp-main) { max-width: none; }
 
   .home {
@@ -177,56 +151,24 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://zeptosphere
     padding: 0 var(--home-gutter) 40px;
   }
 
-  /* ---- hero: art behind, words in front ---- */
-  .home-hero {
-    position: relative;
-    display: flex;
-    align-items: flex-end;
-    min-height: clamp(460px, 72vh, 760px);
-    margin: 0 calc(var(--home-gutter) * -1);
-    padding: clamp(40px, 6vw, 80px) var(--home-gutter) clamp(32px, 4vw, 56px);
-    overflow: hidden;
-    isolation: isolate;
-  }
-  .hero-art {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 55% 45%;
-    opacity: 0.85;
-    z-index: -2;
-  }
-  /* The scrim keeps the type legible where the plate is brightest. */
-  .home-hero::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-      linear-gradient(to top, rgba(11, 30, 42, 0.96) 0%, rgba(11, 30, 42, 0.72) 34%, rgba(11, 30, 42, 0.18) 72%),
-      linear-gradient(to right, rgba(11, 30, 42, 0.85) 0%, rgba(11, 30, 42, 0.25) 55%, rgba(11, 30, 42, 0) 80%);
-  }
-  .hero-inner { position: relative; max-width: min(640px, 52ch); }
-  .home-hero h1 { max-width: 16ch; }
+  .home-hero { padding: clamp(40px, 6vw, 88px) 0 clamp(36px, 4vw, 64px); }
   .home-hero h1 {
-    font-size: clamp(40px, 5.6vw, 82px);
+    font-size: clamp(40px, 5.4vw, 78px);
     line-height: 1.04;
     letter-spacing: -0.02em;
-    margin: 0 0 26px;
+    margin: 0 0 24px;
+    max-width: 16ch;
   }
   .home-lead {
     font-size: clamp(17px, 1.6vw, 21px);
     line-height: 1.55;
-    color: #c7d5da;
-    max-width: 44ch;
+    color: var(--muted, #9fb3ba);
+    max-width: 46ch;
     margin: 0;
   }
 
-  /* ---- sections ---- */
   .home-section {
-    padding: clamp(64px, 9vw, 128px) 0;
+    padding: clamp(56px, 8vw, 112px) 0;
     border-top: var(--hairline, 1px solid rgba(255, 255, 255, 0.09));
   }
   .kicker {
@@ -234,37 +176,35 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://zeptosphere
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--accent, #45ddcf);
-    margin: 0 0 clamp(20px, 3vw, 36px);
+    margin: 0 0 clamp(18px, 2.6vw, 30px);
   }
 
-  .two-col {
+  .row {
     display: grid;
-    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: clamp(32px, 6vw, 88px);
     align-items: start;
   }
-  .two-col .kicker { grid-column: 1 / -1; }
-  .col-head h2 {
+  .col-left h2 {
     font-size: clamp(26px, 2.6vw, 40px);
     line-height: 1.14;
     letter-spacing: -0.015em;
-    margin: 0;
+    margin: 0 0 clamp(24px, 3.4vw, 40px);
     max-width: 18ch;
   }
-  /* The picture may use the whole right-hand column; the words keep their narrow measure. */
-  .col-body { max-width: 100%; }
-  .col-body p { font-size: clamp(16px, 1.35vw, 18.5px); line-height: 1.68; margin: 0 0 1.1em; max-width: var(--home-measure); }
-  .col-figure { margin: 0 0 1.8em; max-width: 640px; }
+  .col-figure { margin: 0; max-width: 640px; }
   .col-figure img { display: block; width: 100%; height: auto; }
+
+  .col-right { max-width: var(--home-measure); }
+  .col-right p { font-size: clamp(16px, 1.35vw, 18.5px); line-height: 1.68; margin: 0 0 1.1em; }
 
   .more { margin-top: 1.4em; }
   .more a { color: var(--accent, #45ddcf); text-decoration: none; border-bottom: 1px solid transparent; }
   .more a:hover, .more a:focus-visible { border-bottom-color: currentColor; }
 
   @media (max-width: 900px) {
-    .two-col { grid-template-columns: minmax(0, 1fr); row-gap: 26px; }
-    .home-section { padding: 56px 0; }
-    .home-hero { min-height: 62vh; }
+    .row { grid-template-columns: minmax(0, 1fr); row-gap: 26px; }
+    .home-section { padding: 52px 0; }
     .home-hero h1 { font-size: clamp(34px, 9vw, 48px); }
   }
 </style>
