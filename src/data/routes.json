@@ -109,6 +109,12 @@
       "title": "Start here"
     },
     {
+      "route": "/start/active-entities/",
+      "kind": "editorial",
+      "source": "editorial/start/active-entities.md",
+      "title": "Bringing intelligence closer to information"
+    },
+    {
       "route": "/start/ai/",
       "kind": "editorial",
       "source": "editorial/start/ai.md",

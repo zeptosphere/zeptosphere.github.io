@@ -57,9 +57,10 @@ const EDITORIAL = {
     takeLead: true,
   },
   '/start/journey/': { section: 'Start here', order: 2 },
-  '/start/entities/': { section: 'Start here', order: 3 },
-  '/start/behaviour/': { section: 'Start here', order: 4 },
-  '/start/structure/': { section: 'Start here', order: 5 },
+  '/start/active-entities/': { section: 'Start here', order: 3 },
+  '/start/entities/': { section: 'Start here', order: 4 },
+  '/start/behaviour/': { section: 'Start here', order: 5 },
+  '/start/structure/': { section: 'Start here', order: 6 },
   '/start/positioning/': {
     layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'Positioning',
     eyebrow: 'Start here / positioning',
@@ -67,7 +68,7 @@ const EDITORIAL = {
     art: false,
   },
   '/start/positioning/': { section: 'Start here', order: 1.5 },
-  '/start/ai/': { section: 'Start here', order: 6 },
+  '/start/ai/': { section: 'Start here', order: 7 },
   '/explore/': { section: 'Explore', order: 0 },
   '/explore/notes/': { section: 'Explore', order: 1 },
   '/explore/collector/': { section: 'Explore', order: 2 },
@@ -128,8 +129,8 @@ const EYEBROWS = {
 /** Reading sequence per section, as the brief's editorial order. */
 const SEQUENCE = {
   Architecture: ['/architecture/'],
-  'Start here': ['/start/', '/start/manifesto/', '/start/journey/', '/start/positioning/', '/start/entities/',
-                 '/start/behaviour/', '/start/structure/', '/start/ai/'],
+  'Start here': ['/start/', '/start/manifesto/', '/start/journey/', '/start/positioning/', '/start/active-entities/',
+                 '/start/entities/', '/start/behaviour/', '/start/structure/', '/start/ai/'],
   Explore: ['/explore/', '/explore/notes/', '/explore/collector/', '/explore/reconstruction/',
             '/explore/research/'],
   Build: ['/build/', '/build/morpheus/', '/build/morpheus/conformance/'],
@@ -249,6 +250,11 @@ const EXPERIENCE = {
     heroNote: 'A 4-minute exploration of persistent identity.',
     art: 'identity', takeLead: true,
   },
+  '/start/active-entities/': {
+    layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'The proposition',
+    eyebrow: 'Start here / the proposition',
+    art: false,
+  },
   '/start/journey/': {
     layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'The argument',
     eyebrow: 'Start here / the argument for a different starting point',
@@ -284,6 +290,7 @@ const DESCRIPTIONS = {
   '/architecture/': 'Understand the computational environment, from persistent identity to execution and governance.',
   '/start/': 'A guided reading sequence through Zeptosphere, from the manifesto to the architecture.',
   '/start/manifesto/': 'Computing beyond applications — a manifesto: computing beyond applications.',
+  '/start/active-entities/': 'Active Persistent Entities and the proximity principle: intelligence and governance brought as close as practical to the information they concern.',
   '/start/journey/': 'Why sharing information is harder than exchanging documents, and what a more capable kind of information would change.',
   '/explore/': 'Three experiments that ask what changes when applications become participants.',
   '/explore/notes/': 'A note that keeps its identity when the application that created it is gone.',

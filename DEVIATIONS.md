@@ -177,3 +177,8 @@ at the places it names (§2.2, start of §3, §4.2, §5.1, §6.4, §7.1) when th
 `/start/journey/` from `editorial/start/journey.md`, written by the owner. It is a route the construction package did not
 contain, so `ROUTES.json` gained an entry (hash `14b9cea1d80e…` → `7c95a072da5d…`) and the page takes its place in
 the Start here section and its reading sequence.
+
+**Two more routes the package did not contain, 12 December 2026.** `/start/active-entities/` (*Bringing intelligence
+closer to information*, the APE and proximity argument) and `/participate/origins/` (*Grounded in experience*, in the
+owner's own words) are published from `editorial/`, each with its own object in the space. `ROUTES.json` gained both
+entries, the reading sequences were extended, and the home page's second and fourth sections now lead to them.

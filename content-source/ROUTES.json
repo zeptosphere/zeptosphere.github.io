@@ -18,6 +18,7 @@
   "/participate/about/": "editorial/participate/about.md",
   "/participate/origins/": "editorial/participate/origins.md",
   "/start/": "editorial/start/index.md",
+  "/start/active-entities/": "editorial/start/active-entities.md",
   "/start/ai/": "editorial/start/ai.md",
   "/start/behaviour/": "editorial/start/behaviour.md",
   "/start/entities/": "editorial/start/entities.md",
