@@ -186,3 +186,12 @@ entries, the reading sequences were extended, and the home page's second and fou
 **And a third, 12 December 2026.** `/start/ambition/` (*Beyond organisational boundaries*) carries the argument for an
 architecture that works across independent organisations, with the ecosystem plate from the home page. It sits between
 the proposition and the essay on identity in the Start here sequence.
+
+**The Explore section was replaced, 12 December 2026.** The landing page now introduces six chapters —
+principles, active persistent entities, the entity space, shared authority, intelligence, and the possibilities — each
+written by the owner and published from `editorial/explore/`. `ROUTES.json` gained six entries and the Explore reading
+sequence was re-cut.
+
+The four earlier Explore pages (notes, collector, reconstruction, research) remain published because Build and
+Participate cite them, but they are filed under **Case studies** and no longer sit in the Explore sequence. They can be
+retired when those citations are rewritten.

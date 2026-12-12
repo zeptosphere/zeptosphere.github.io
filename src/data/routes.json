@@ -58,7 +58,7 @@
       "route": "/explore/",
       "kind": "editorial",
       "source": "editorial/explore/index.md",
-      "title": "Explore the possibilities"
+      "title": "Exploring a different digital architecture"
     },
     {
       "route": "/explore/collector/",
@@ -67,10 +67,40 @@
       "title": "An entity that keeps looking"
     },
     {
+      "route": "/explore/entities/",
+      "kind": "editorial",
+      "source": "editorial/explore/entities.md",
+      "title": "Active Persistent Entities"
+    },
+    {
+      "route": "/explore/governance/",
+      "kind": "editorial",
+      "source": "editorial/explore/governance.md",
+      "title": "Shared authority and governance"
+    },
+    {
+      "route": "/explore/intelligence/",
+      "kind": "editorial",
+      "source": "editorial/explore/intelligence.md",
+      "title": "Intelligence in the entity space"
+    },
+    {
       "route": "/explore/notes/",
       "kind": "editorial",
       "source": "editorial/explore/notes.md",
       "title": "A note that does not belong to a notes app"
+    },
+    {
+      "route": "/explore/possibilities/",
+      "kind": "editorial",
+      "source": "editorial/explore/possibilities.md",
+      "title": "Exploring the possibilities"
+    },
+    {
+      "route": "/explore/principles/",
+      "kind": "editorial",
+      "source": "editorial/explore/principles.md",
+      "title": "Four architectural principles"
     },
     {
       "route": "/explore/reconstruction/",
@@ -83,6 +113,12 @@
       "kind": "editorial",
       "source": "editorial/explore/research.md",
       "title": "Questions worth investigating"
+    },
+    {
+      "route": "/explore/space/",
+      "kind": "editorial",
+      "source": "editorial/explore/space.md",
+      "title": "The entity space"
     },
     {
       "route": "/participate/",

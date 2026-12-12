@@ -71,10 +71,18 @@ const EDITORIAL = {
   '/start/positioning/': { section: 'Start here', order: 1.5 },
   '/start/ai/': { section: 'Start here', order: 7 },
   '/explore/': { section: 'Explore', order: 0 },
-  '/explore/notes/': { section: 'Explore', order: 1 },
-  '/explore/collector/': { section: 'Explore', order: 2 },
-  '/explore/reconstruction/': { section: 'Explore', order: 3 },
-  '/explore/research/': { section: 'Explore', order: 4 },
+  '/explore/principles/': { section: 'Explore', order: 1 },
+  '/explore/entities/': { section: 'Explore', order: 2 },
+  '/explore/space/': { section: 'Explore', order: 3 },
+  '/explore/governance/': { section: 'Explore', order: 4 },
+  '/explore/intelligence/': { section: 'Explore', order: 5 },
+  '/explore/possibilities/': { section: 'Explore', order: 6 },
+  // Published case studies, still linked from Build and Participate, but no longer part of the
+  // Explore reading sequence.
+  '/explore/notes/': { section: 'Case studies', order: 0 },
+  '/explore/collector/': { section: 'Case studies', order: 1 },
+  '/explore/reconstruction/': { section: 'Case studies', order: 2 },
+  '/explore/research/': { section: 'Case studies', order: 3 },
   '/build/': { section: 'Build', order: 0 },
   '/build/morpheus/': { section: 'Build', order: 1 },
   '/build/morpheus/conformance/': { section: 'Build', order: 2 },
@@ -132,10 +140,12 @@ const SEQUENCE = {
   Architecture: ['/architecture/'],
   'Start here': ['/start/', '/start/manifesto/', '/start/journey/', '/start/positioning/', '/start/active-entities/', '/start/ambition/',
                  '/start/entities/', '/start/behaviour/', '/start/structure/', '/start/ai/'],
-  Explore: ['/explore/', '/explore/notes/', '/explore/collector/', '/explore/reconstruction/',
-            '/explore/research/'],
+  Explore: ['/explore/', '/explore/principles/', '/explore/entities/', '/explore/space/',
+            '/explore/governance/', '/explore/intelligence/', '/explore/possibilities/'],
   Build: ['/build/', '/build/morpheus/', '/build/morpheus/conformance/'],
   Participate: ['/participate/', '/participate/about/', '/participate/origins/'],
+  // Published case studies: quoted from Build and Participate, outside the Explore sequence.
+  'Case studies': ['/explore/notes/', '/explore/collector/', '/explore/reconstruction/', '/explore/research/'],
 };
 
 
@@ -160,8 +170,38 @@ const EXPERIENCE = {
   },
   '/explore/': {
     layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'Explore',
-    eyebrow: 'Explore / examples and experiments',
-    heroNote: 'Illustrative scenarios and reported experiments, each with what it does not establish.',
+    eyebrow: 'Explore / six chapters',
+    heroNote: 'The ideas developed without the implementation: principles, entities, spaces, authority, intelligence, possibilities.',
+    art: false,
+  },
+  '/explore/principles/': {
+    layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'Principles',
+    eyebrow: 'Explore / 01 — the principles',
+    art: false,
+  },
+  '/explore/entities/': {
+    layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'Entities',
+    eyebrow: 'Explore / 02 — active persistent entities',
+    art: false,
+  },
+  '/explore/space/': {
+    layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'The entity space',
+    eyebrow: 'Explore / 03 — the entity space',
+    art: false,
+  },
+  '/explore/governance/': {
+    layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'Governance',
+    eyebrow: 'Explore / 04 — shared authority',
+    art: false,
+  },
+  '/explore/intelligence/': {
+    layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'Intelligence',
+    eyebrow: 'Explore / 05 — intelligence in the space',
+    art: false,
+  },
+  '/explore/possibilities/': {
+    layout: 'src/layouts/Experience.astro', experience: 'chapters', chapterLabel: 'Possibilities',
+    eyebrow: 'Explore / 06 — the possibilities',
     art: false,
   },
   '/participate/': {
@@ -299,7 +339,13 @@ const DESCRIPTIONS = {
   '/start/ambition/': 'Why the architecture has to work beyond one organisation: assets that outlive their makers, and entities hosted across independent providers.',
   '/start/active-entities/': 'Active Persistent Entities and the proximity principle: intelligence and governance brought as close as practical to the information they concern.',
   '/start/journey/': 'Why sharing information is harder than exchanging documents, and what a more capable kind of information would change.',
-  '/explore/': 'Three experiments that ask what changes when applications become participants.',
+  '/explore/': 'What happens when we give information an existence of its own: six chapters on the architecture behind Zeptosphere.',
+  '/explore/principles/': 'Continuity, granularity, proximity and independence — the four ideas the architecture rests on.',
+  '/explore/entities/': 'What makes a digital entity persistent, and what makes it active.',
+  '/explore/space/': 'How larger digital structures emerge from entities that discover and relate to one another.',
+  '/explore/governance/': 'Different rights, responsibilities and interests inside one shared digital environment.',
+  '/explore/intelligence/': 'Intelligent agents in an environment whose entities have capabilities of their own.',
+  '/explore/possibilities/': 'From personal information to industrial ecosystems: what the architecture would have to survive.',
   '/explore/notes/': 'A note that keeps its identity when the application that created it is gone.',
   '/explore/collector/': 'An entity whose behaviour can be activated periodically, and whose results persist.',
   '/explore/reconstruction/': 'A behavioural contract that outlives the server that implemented it.',
