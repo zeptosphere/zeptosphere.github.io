@@ -59,7 +59,8 @@ const after = parts.slice(1).join('<!--xp-lab-->');
     <title>{title} · Zeptosphere</title>
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href={withBase('/assets/brand/mark.svg')} type="image/svg+xml" />
+    <link rel="icon" type="image/png" href={withBase('/images/favicon.png')} />
+    <link rel="apple-touch-icon" href={withBase('/images/apple-touch-icon.png')} />
     <meta name="theme-color" content="#0b1e2a" />
   </head>
   <body class="xp">
