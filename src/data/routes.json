@@ -121,6 +121,12 @@
       "title": "A place for artificial intelligence"
     },
     {
+      "route": "/start/ambition/",
+      "kind": "editorial",
+      "source": "editorial/start/ambition.md",
+      "title": "Beyond organisational boundaries"
+    },
+    {
       "route": "/start/behaviour/",
       "kind": "editorial",
       "source": "editorial/start/behaviour.md",

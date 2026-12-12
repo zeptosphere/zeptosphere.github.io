@@ -182,3 +182,7 @@ the Start here section and its reading sequence.
 closer to information*, the APE and proximity argument) and `/participate/origins/` (*Grounded in experience*, in the
 owner's own words) are published from `editorial/`, each with its own object in the space. `ROUTES.json` gained both
 entries, the reading sequences were extended, and the home page's second and fourth sections now lead to them.
+
+**And a third, 12 December 2026.** `/start/ambition/` (*Beyond organisational boundaries*) carries the argument for an
+architecture that works across independent organisations, with the ecosystem plate from the home page. It sits between
+the proposition and the essay on identity in the Start here sequence.
