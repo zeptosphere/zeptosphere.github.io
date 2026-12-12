@@ -2,50 +2,14 @@
 import '../styles/tokens.css';
 import '../styles/experience.css';
 import ExperienceShell from '../components/experience/ExperienceShell.astro';
-import EntityField from '../components/experience/EntityField.astro';
-import PortalMotif from '../components/experience/PortalMotif.astro';
 import { withBase } from '../lib/url';
 
-const title = 'Zeptosphere — Computing beyond applications';
+const title = 'Zeptosphere — Software evolves. Digital entities endure.';
 const description =
-  'Zeptosphere is an open technology initiative exploring digital entities with identities of their own, information that can evolve, and behaviour that can be activated when needed.';
+  'An open architecture for the emerging world of intelligent, interconnected digital ecosystems: Active Persistent Entities that carry identity, state, governance and behaviour with the information itself.';
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://zeptosphere.org').href;
-
-const portals = [
-  {
-    href: '/start/entities/',
-    number: '01 / Identity',
-    title: 'Things that endure',
-    body: 'Change the state. Remove the application. Observe what remains.',
-    kind: 'identity',
-    label: 'Three moments of one entity on a time line',
-  },
-  {
-    href: '/start/behaviour/',
-    number: '02 / Behaviour',
-    title: 'When information can do something',
-    body: 'Operate a collector and see what happens when its application disappears.',
-    kind: 'behaviour',
-    label: 'One entity with six signals radiating from it',
-  },
-  {
-    href: '/start/structure/',
-    number: '03 / Emergence',
-    title: 'Structure through use',
-    body: 'Create entities and discover when a shared contract becomes useful.',
-    kind: 'emergence',
-    label: 'A cloud of separate properties with no shared contract yet',
-  },
-  {
-    href: '/architecture/atlas/',
-    number: '04 / Architecture',
-    title: 'Explore the architecture',
-    body: 'Navigate the responsibilities that sustain a persistent entity space, and what depends on what.',
-    kind: 'architecture',
-    label: 'Participants above a band of entities, with two outputs below',
-  },
-];
 ---
+
 <!doctype html>
 <html lang="en-GB" data-theme="dark">
   <head>
@@ -54,11 +18,13 @@ const portals = [
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href={withBase('/assets/brand/mark.svg')} type="image/svg+xml" />
+    <link rel="icon" type="image/png" href={withBase('/images/favicon.png')} />
+    <link rel="apple-touch-icon" href={withBase('/images/apple-touch-icon.png')} />
     <meta name="theme-color" content="#0b1e2a" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content={new URL(withBase('/images/home-hero.png'), Astro.site ?? Astro.url).href} />
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'WebSite',
@@ -72,120 +38,206 @@ const portals = [
     <a class="skip-link" href="#main">Skip to content</a>
 
     <ExperienceShell current="/">
-      <section class="xp-hero" aria-labelledby="hero-title">
-        <div>
-          <p class="eyebrow">Persistent Entity Computing</p>
-          <h1 id="hero-title">Computing<br />beyond<br />applications.</h1>
-          <p class="xp-hero-lead">
-            What if the things we create in the digital world could have an existence of their own?
+      <div class="home" id="home">
+        <section class="home-hero" aria-labelledby="home-title">
+          <h1 id="home-title">Software evolves.<br />Digital&nbsp;entities endure.</h1>
+          <p class="home-lead">
+            An open architecture for the emerging world of intelligent, interconnected digital ecosystems.
           </p>
-          <p>
-            <a class="xp-cta" href="#experiences">Enter the exploration ↓</a>
-            <a class="xp-secondary" href={withBase('/architecture/')}>Architecture</a>
-          </p>
-        </div>
+          <figure class="home-figure hero-figure">
+            <img
+              src={withBase('/images/home-hero.png')}
+              alt="Documents dissolving into orbit: layered pages on the left gather into a luminous point, from which orbits, nodes, a sun and a moon extend to the right."
+              width="1600"
+              height="900"
+              loading="eager"
+              decoding="async"
+            />
+          </figure>
+        </section>
 
-        <div class="xp-hero-art" id="field">
-          <EntityField variant="space" />
-          <div class="xp-readout">
-            <span>ENTITY SPACE / CONCEPTUAL VIEW</span>
-            <button id="motion" type="button" aria-pressed="false">Pause motion</button>
+        <section class="home-section two-col" aria-labelledby="s-context">
+          <p class="kicker">01 / Context</p>
+          <div class="col-head">
+            <h2 id="s-context">The unfinished journey of digitisation.</h2>
           </div>
-        </div>
-      </section>
+          <div class="col-text">
+            <p>
+              For centuries, documents carried not only information but the authority, responsibilities and
+              processes that govern it.
+            </p>
+            <p>
+              As industries move from exchanging documents to sharing authoritative data, that governance
+              fragments across independent systems. The information becomes shared; the logic that governs and
+              acts upon it stays distributed.
+            </p>
+          </div>
+        </section>
 
-      <section class="xp-intro" aria-labelledby="intro-title">
-        <div>
-          <p class="eyebrow">A different starting point</p>
-          <h2 class="xp-h2" id="intro-title">Begin with the things that matter.</h2>
-        </div>
-        <div>
-          <p class="xp-serif">
-            Imagine digital entities with identities of their own, information that can evolve, and
-            behaviour that can be activated when needed.
-          </p>
-          <p class="xp-serif">
-            Applications and AI agents can interact with those entities without being the sole reason
-            for their existence.
-          </p>
-          <p class="xp-serif">
-            We explore this possibility through working software, published architectures,
-            precise specifications and independent implementations.
-          </p>
-        </div>
-      </section>
+        <section class="home-section two-col" aria-labelledby="s-proposition">
+          <p class="kicker">02 / Proposition</p>
+          <div class="col-media">
+            <img
+              src={withBase('/images/home-documents-to-entities.png')}
+              alt="Three stages in a row: Documents, then Shared data as layered planes, then Active entities as a network of linked nodes."
+              width="1200"
+              height="400"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="col-text">
+            <h2 id="s-proposition">Bringing intelligence closer to information.</h2>
+            <p>What if the information itself could become a more capable participant?</p>
+            <p>
+              Active Persistent Entities are independently identifiable digital entities with persistent state,
+              relationships, provenance, governance and executable behaviour — intelligence and authority
+              brought closer to the information they concern.
+            </p>
+            <p class="more">
+              <a href={withBase('/start/entities/')}>Explore Active Persistent Entities <span aria-hidden="true">→</span></a>
+            </p>
+          </div>
+        </section>
 
-      <section id="experiences" aria-labelledby="experiences-title">
-        <p class="eyebrow" style="margin-top: 55px;">Four ways into the idea</p>
-        <h2 class="xp-h2" id="experiences-title">Don't just read about it.<br />Explore it.</h2>
+        <section class="home-section centred" aria-labelledby="s-ambition">
+          <p class="kicker">03 / Ambition</p>
+          <h2 id="s-ambition">Beyond organisational boundaries.</h2>
+          <p class="centred-lead">
+            An open architectural foundation for independently governed, interconnected digital ecosystems —
+            not another centralised platform.
+          </p>
+          <figure class="home-figure">
+            <img
+              src={withBase('/images/home-ecosystem.png')}
+              alt="An ecosystem network inside a glowing ellipse, joined to Business, Government, Services, People, Applications and AI agents."
+              width="1400"
+              height="700"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </section>
 
-        <div class="xp-atlas">
-          {portals.map((portal) => (
-            <a class="xp-portal" href={withBase(portal.href)}>
-              <div>
-                <p class="eyebrow">{portal.number}</p>
-                <h3>{portal.title}</h3>
-                <p>{portal.body}</p>
-                <span class="go">Enter exploration →</span>
-              </div>
-              <PortalMotif kind={portal.kind} label={portal.label} />
-            </a>
-          ))}
-        </div>
-      </section>
-
-      <section class="xp-essay" aria-labelledby="essay-title">
-        <div>
-          <p class="eyebrow">The work that remains</p>
-          <strong id="essay-title">Identity persists.<br />State evolves.<br />Entities can act.</strong>
-        </div>
-        <div>
-          <p class="xp-serif">
-            What useful, intelligible and governed digital environment can intelligent activity leave
-            behind?
-          </p>
-          <p class="xp-serif">
-            This work is an exploration, not a finished answer. Its experimental foundations include
-            persistent entities, independent applications and the reconstruction of software from
-            behavioural specifications.
-          </p>
-          <p>
-            <a class="xp-secondary" href={withBase('/architecture/')}>Investigate the architecture →</a>
-          </p>
-        </div>
-      </section>
+        <section class="home-section two-col" aria-labelledby="s-origins">
+          <p class="kicker">04 / Origins</p>
+          <div class="col-head">
+            <h2 id="s-origins">Grounded in experience. Open to exploration.</h2>
+          </div>
+          <div class="col-text">
+            <p>
+              Zeptosphere emerged from practical experience in the digital transformation of global air cargo,
+              particularly the move from document exchange to shared authoritative information through IATA
+              ONE Record.
+            </p>
+            <p>
+              That experience raised architectural questions that extend well beyond aviation. Zeptosphere is
+              an independent research and engineering initiative exploring them through architecture, open
+              specifications, experimental implementations and real-world use cases.
+            </p>
+            <p class="more">
+              <a href={withBase('/participate/about/')}>Discover our origins <span aria-hidden="true">→</span></a>
+            </p>
+          </div>
+        </section>
+      </div>
     </ExperienceShell>
-
-    <script is:inline>
-      (() => {
-        const button = document.getElementById('motion');
-        const field = document.getElementById('field');
-        if (!button || !field) return;
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          field.classList.add('is-paused');
-          button.hidden = true;
-          return;
-        }
-        button.addEventListener('click', () => {
-          const paused = field.classList.toggle('is-paused');
-          button.textContent = paused ? 'Resume motion' : 'Pause motion';
-          button.setAttribute('aria-pressed', String(paused));
-        });
-      })();
-    </script>
   </body>
 </html>
 
 <style>
-  .skip-link {
-    position: absolute;
-    left: 16px;
-    top: -100px;
-    z-index: 100;
-    background: #45ddcf;
-    color: #0b1e2a;
-    padding: 12px 16px;
-    font: 500 15px/1 system-ui, sans-serif;
+  /* The home page is an editorial introduction: wide margins, narrow measures, and a long breath
+     between the sections. Nothing here is a product page — no cards, no buttons beyond a link. */
+  /* The shell centres the publication in a narrow column; the home page asks for more room and
+     takes it here, while every other page keeps the shell's measure. */
+  :global(.xp-main) { max-width: none; }
+
+  .home {
+    --home-width: 1408px;
+    --home-gutter: clamp(20px, 5vw, 64px);
+    --home-measure: 520px;
+    max-width: var(--home-width);
+    margin: 0 auto;
+    padding: 0 var(--home-gutter) 40px;
   }
-  .skip-link:focus { top: 16px; }
+
+  .home-hero { padding: clamp(48px, 8vw, 104px) 0 clamp(48px, 7vw, 96px); }
+  .home-hero h1 {
+    font-size: clamp(40px, 5.6vw, 82px);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    margin: 0 0 28px;
+    max-width: 16ch;
+  }
+  .home-lead {
+    font-size: clamp(17px, 1.6vw, 21px);
+    line-height: 1.55;
+    color: var(--muted, #9fb3ba);
+    max-width: 46ch;
+    margin: 0 0 clamp(40px, 6vw, 72px);
+  }
+
+  .home-figure { margin: 0; }
+  .home-figure img { display: block; width: 100%; height: auto; }
+  .hero-figure img { margin-bottom: -3.5%; }
+
+  .home-section {
+    padding: clamp(64px, 9vw, 128px) 0;
+    border-top: var(--hairline, 1px solid rgba(255, 255, 255, 0.09));
+  }
+  .kicker {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent, #45ddcf);
+    margin: 0 0 clamp(20px, 3vw, 36px);
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(32px, 6vw, 88px);
+    align-items: start;
+  }
+  /* The number spans the row; the picture or the words then take one column each. */
+  .two-col .kicker { grid-column: 1 / -1; }
+  .col-text { max-width: var(--home-measure); }
+  .col-head h2,
+  .col-text h2 {
+    font-size: clamp(26px, 2.6vw, 40px);
+    line-height: 1.14;
+    letter-spacing: -0.015em;
+    margin: 0 0 0.8em;
+    max-width: 18ch;
+  }
+  .col-head h2 { margin-bottom: 0; }
+  .col-text p { font-size: clamp(16px, 1.35vw, 18.5px); line-height: 1.68; margin: 0 0 1.1em; }
+  .col-media img { display: block; width: 100%; height: auto; }
+
+  .more { margin-top: 1.6em; }
+  .more a { color: var(--accent, #45ddcf); text-decoration: none; border-bottom: 1px solid transparent; }
+  .more a:hover, .more a:focus-visible { border-bottom-color: currentColor; }
+
+  .centred { text-align: center; }
+  .centred h2 {
+    font-size: clamp(30px, 3.4vw, 52px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 0 auto 24px;
+    max-width: 20ch;
+  }
+  .centred-lead {
+    max-width: 58ch;
+    margin: 0 auto clamp(40px, 6vw, 72px);
+    font-size: clamp(16px, 1.5vw, 20px);
+    line-height: 1.6;
+    color: var(--muted, #9fb3ba);
+  }
+
+  @media (max-width: 900px) {
+    .two-col { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+    .col-media img { max-width: 560px; }
+    .home-section { padding: 56px 0; }
+    .home-hero h1 { font-size: clamp(34px, 9vw, 48px); }
+  }
 </style>

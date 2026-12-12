@@ -265,44 +265,43 @@ const page = await context.newPage();
     problems.length ? problems.join('; ') : 'add · switch · disconnect · reset behave; id N-001 constant throughout');
 }
 
-/* ---------------- V07: motion control and reduced-motion ---------------- */
+/* ---------------- V07: motion, and what it does without permission ---------------- */
 {
+  // The home page used to carry an animated field with its own pause control. The redesigned page is
+  // still, so the test asks the question that matters for any page: nothing animates indefinitely,
+  // and with reduced motion asked for up front, nothing animates at all.
   const problems = [];
+  const scan = () => page.evaluate(() => {
+    const moving = [];
+    for (const el of document.querySelectorAll('body *')) {
+      const style = getComputedStyle(el);
+      if (style.animationName && style.animationName !== 'none' && style.animationIterationCount === 'infinite') {
+        moving.push(`${el.tagName.toLowerCase()}.${(el.className || '').toString().split(' ')[0]}`);
+      }
+    }
+    return moving;
+  });
+
   await page.goto(ORIGIN + '/', { waitUntil: 'networkidle' });
-  const signals = await page.locator('#field .signal').count();
-  if (signals === 0) problems.push('the field has no animated signals');
+  const running = await scan();
+  if (running.length) problems.push(`animates without a control: ${running.slice(0, 3).join(', ')}`);
 
-  const before = await page.evaluate(() => getComputedStyle(document.querySelector('#field .signal')).animationPlayState);
-  if (before !== 'running') problems.push(`signals are "${before}" before pausing`);
-
-  await page.locator('#motion').click();
-  const after = await page.evaluate(() => getComputedStyle(document.querySelector('#field .signal')).animationPlayState);
-  if (after !== 'paused') problems.push(`signals are "${after}" after pausing`);
-  if ((await page.locator('#motion').getAttribute('aria-pressed')) !== 'true') problems.push('pause button does not report pressed');
-
-  await page.locator('#motion').click();
-  const resumed = await page.evaluate(() => getComputedStyle(document.querySelector('#field .signal')).animationPlayState);
-  if (resumed !== 'running') problems.push(`signals are "${resumed}" after resuming`);
-
-  // With reduced motion requested up front, the animation is off and the control is not offered.
   const reduced = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1280, height: 900 } });
   const quiet = await reduced.newPage();
   await quiet.goto(ORIGIN + '/', { waitUntil: 'networkidle' });
   const still = await quiet.evaluate(() => {
-    const signal = document.querySelector('#field .signal');
-    const button = document.getElementById('motion');
-    return {
-      state: signal ? getComputedStyle(signal).animationPlayState : 'missing',
-      name: signal ? getComputedStyle(signal).animationName : 'missing',
-      hidden: button ? button.hidden : false,
-    };
+    const moving = [];
+    for (const el of document.querySelectorAll('body *')) {
+      const style = getComputedStyle(el);
+      if (style.animationName && style.animationName !== 'none') moving.push(style.animationName);
+    }
+    return moving;
   });
-  if (still.name !== 'none') problems.push(`reduced motion still animates (${still.name})`);
-  if (!still.hidden) problems.push('pause control is offered when there is nothing to pause');
   await reduced.close();
+  if (still.length) problems.push(`reduced motion still animates: ${still.slice(0, 3).join(', ')}`);
 
-  record('V07', 'Motion can be paused; reduced motion removes it and the control', problems.length ? 'FAIL' : 'PASS',
-    problems.length ? problems.join('; ') : 'pause and resume change animation-play-state; prefers-reduced-motion stops it and hides the control');
+  record('V07', 'The home page is still; reduced motion leaves nothing animating', problems.length ? 'FAIL' : 'PASS',
+    problems.length ? problems.join('; ') : 'no element animates indefinitely; prefers-reduced-motion leaves no animation at all');
 }
 
 /* ---------------- V04: the collector ---------------- */
@@ -463,7 +462,9 @@ const page = await context.newPage();
   for (const route of ['/', '/start/manifesto/', '/architecture/principles/']) {
     await plain.goto(ORIGIN + route, { waitUntil: 'domcontentloaded' });
     const text = (await plain.locator('main').innerText()).trim();
-    const links = await plain.locator('main a').count();
+    // Navigation lives in the header, the onward links in the body: count both, because the claim
+    // is that a reader can read and move without JavaScript.
+    const links = await plain.locator('a[href]').count();
     if (text.length < 400) problems.push(`${route}: only ${text.length} characters visible`);
     if (links < 3) problems.push(`${route}: ${links} links`);
   }
